@@ -8,7 +8,7 @@
 // @name:id            PikPak Enhancement Master
 // @name:ms            PikPak Enhancement Master
 // @namespace          https://github.com/digbug82/
-// @version            5.3.0
+// @version            5.4.0
 // @author             digbug82
 // @license            AGPL-3.0-or-later
 // @description        PikPak 网盘增强：集成 Aria2/Gopeed/ABDM/IDM 下载、下载加速、下载过滤、分享链接解析、文件/文件夹查重、批量重命名、资源清理、批量解压、PotPlayer 直达、M3U 导出、排序与搜索增强、TXT 磁链提取、云归档、数据迁移、目录树导出、以图搜图、视音频播放增强等。
@@ -37,6 +37,8 @@
 // @connect            catbox.moe
 // @connect            litterbox.catbox.moe
 // @connect            uguu.se
+// @connect            imgdb.io
+// @connect            img4.you
 // @connect            mypikpak.com
 // @connect            upload.pikpak.site
 // @connect            *.upload.pikpak.site
@@ -197,6 +199,8 @@ entries: [
 { key: 'pk_sort_independent', type: 'boolean', defaultValue: false, localLimit: {}, isPrefix: false, lru: false, ttl: false, cloudSync: 'default', mergeStrategy: 'localDefaultOnly' },
 { key: 'pk_folder_first', type: 'boolean', defaultValue: false, localLimit: {}, isPrefix: false, lru: false, ttl: false, cloudSync: 'default', mergeStrategy: 'localDefaultOnly' },
 { key: 'pk_play_mode', type: 'enum', defaultValue: 'stop', localLimit: { allowed: ['stop', 'list_loop', 'single_loop'], aliases: { loop: 'single_loop', next: 'list_loop' }, maxLen: 16 }, isPrefix: false, lru: false, ttl: false, cloudSync: 'default', mergeStrategy: 'localDefaultOnly' },
+{ key: 'pk_mobile_double_tap_mode', type: 'enum', defaultValue: 'pause', localLimit: { allowed: ['pause', 'standard', 'reversed'], maxLen: 16 }, isPrefix: false, lru: false, ttl: false, cloudSync: 'strict-local', mergeStrategy: 'none' },
+{ key: 'pk_mobile_vertical_gesture_mode', type: 'enum', defaultValue: 'brightness_left', localLimit: { allowed: ['brightness_left', 'brightness_right'], maxLen: 24 }, isPrefix: false, lru: false, ttl: false, cloudSync: 'strict-local', mergeStrategy: 'none' },
 { key: 'pk_skip_intro', type: 'number', defaultValue: 0, localLimit: { min: 0, max: 3600 }, isPrefix: false, lru: false, ttl: false, cloudSync: 'default', mergeStrategy: 'localDefaultOnly' },
 { key: 'pk_skip_outro', type: 'number', defaultValue: 0, localLimit: { min: 0, max: 3600 }, isPrefix: false, lru: false, ttl: false, cloudSync: 'default', mergeStrategy: 'localDefaultOnly' },
 { key: 'pk_vol_level', type: 'number', defaultValue: 1, localLimit: { min: 0, max: 1 }, isPrefix: false, lru: false, ttl: false, cloudSync: 'default', mergeStrategy: 'localDefaultOnly' },
@@ -261,6 +265,7 @@ entries: [
 { key: 'pk_gopeed_dir', type: 'string', defaultValue: '', localLimit: { maxLen: 2048 }, isPrefix: false, lru: false, ttl: false, cloudSync: 'strict-local', mergeStrategy: 'none' },
 { key: 'pk_gopeed_keep_structure', type: 'boolean', defaultValue: true, localLimit: {}, isPrefix: false, lru: false, ttl: false, cloudSync: 'strict-local', mergeStrategy: 'none' },
 { key: 'pk_abdm_url', type: 'string', defaultValue: '', localLimit: { maxLen: 2048 }, isPrefix: false, lru: false, ttl: false, cloudSync: 'strict-local', mergeStrategy: 'none' },
+{ key: 'pk_abdm_token', type: 'string', defaultValue: '', localLimit: { maxLen: 4096 }, isPrefix: false, lru: false, ttl: false, cloudSync: 'strict-local', mergeStrategy: 'none' },
 { key: 'pk_abdm_dir', type: 'string', defaultValue: '', localLimit: { maxLen: 2048 }, isPrefix: false, lru: false, ttl: false, cloudSync: 'strict-local', mergeStrategy: 'none' },
 { key: 'pk_idm_export_mode', type: 'enum', defaultValue: 'url', localLimit: { allowed: ['url', 'ef2', 'bat'], maxLen: 16 }, isPrefix: false, lru: false, ttl: false, cloudSync: 'strict-local', mergeStrategy: 'none' },
 { key: 'pk_idm_url_export_type', type: 'enum', defaultValue: 'txt', localLimit: { allowed: ['txt', 'ef2'], maxLen: 16 }, isPrefix: false, lru: false, ttl: false, cloudSync: 'strict-local', mergeStrategy: 'none' },
@@ -278,6 +283,7 @@ entries: [
 { key: 'pk_i18n_manifest', type: 'i18nCache', defaultValue: '', localLimit: { maxSize: 512 * CONFIG_SIZE.KB, ttlMs: 7 * 24 * 60 * 60 * 1000 }, isPrefix: false, lru: false, ttl: true, cloudSync: 'strict-local', mergeStrategy: 'none' },
 { key: 'pk_migration_stub', type: 'string', defaultValue: '', localLimit: { maxLen: CONFIG_SIZE.MB }, isPrefix: false, lru: false, ttl: false, cloudSync: 'strict-local', mergeStrategy: 'none' },
 { key: 'pk_cfg_sync_last_remote_hash', type: 'string', defaultValue: '', localLimit: { maxLen: 128, maxSize: 64 * CONFIG_SIZE.KB }, isPrefix: false, lru: false, ttl: false, cloudSync: 'strict-local', mergeStrategy: 'none' },
+{ key: 'pk_cfg_sync_account_id', type: 'string', defaultValue: '', localLimit: { maxLen: 128, maxSize: 64 * CONFIG_SIZE.KB }, isPrefix: false, lru: false, ttl: false, cloudSync: 'strict-local', mergeStrategy: 'none' },
 { key: 'pk_cfg_sync_last_local_hash', type: 'string', defaultValue: '', localLimit: { maxLen: 128, maxSize: 64 * CONFIG_SIZE.KB }, isPrefix: false, lru: false, ttl: false, cloudSync: 'strict-local', mergeStrategy: 'none' },
 { key: 'pk_cfg_sync_last_conflict_hash', type: 'string', defaultValue: '', localLimit: { maxLen: 128, maxSize: 64 * CONFIG_SIZE.KB }, isPrefix: false, lru: false, ttl: false, cloudSync: 'strict-local', mergeStrategy: 'none' },
 { key: 'pk_cfg_auto_sync_enabled', type: 'boolean', defaultValue: false, localLimit: {}, isPrefix: false, lru: false, ttl: false, cloudSync: 'strict-local', mergeStrategy: 'none' },
@@ -285,6 +291,9 @@ entries: [
 { key: 'pk_cfg_sync_last_report', type: 'jsonObject', defaultValue: '{}', localLimit: { maxItems: 80, maxFieldLen: 4096, maxSize: 64 * CONFIG_SIZE.KB }, isPrefix: false, lru: false, ttl: false, cloudSync: 'strict-local', mergeStrategy: 'none' },
 { prefix: 'pk_archive_pwd_', type: 'archivePwd', defaultValue: '', localLimit: { maxItems: 1000, maxItemLen: 512, maxSize: 256 * CONFIG_SIZE.KB }, isPrefix: true, lru: true, ttl: false, cloudSync: 'default', mergeStrategy: 'fillOnly' },
 { prefix: 'pk_duration_', type: 'duration', defaultValue: 0, localLimit: { maxItems: 10000, maxSize: CONFIG_SIZE.MB }, isPrefix: true, lru: true, ttl: false, cloudSync: 'default', mergeStrategy: 'fillOnly' },
+{ prefix: 'pk_duration_probe_skip_', type: 'prefixValue', defaultValue: '', localLimit: { maxItems: 1000, maxItemLen: 512, maxSize: 256 * CONFIG_SIZE.KB }, isPrefix: true, lru: true, ttl: false, cloudSync: 'default', mergeStrategy: 'fillOnly' },
+{ prefix: 'pk_duration_probe_local_', type: 'prefixValue', defaultValue: '', localLimit: { maxItems: 1000, maxItemLen: 512, maxSize: 256 * CONFIG_SIZE.KB }, isPrefix: true, lru: true, ttl: false, cloudSync: 'strict-local', mergeStrategy: 'none' },
+{ prefix: 'pk_duration_probe_cooldown_', type: 'prefixValue', defaultValue: '', localLimit: { maxItems: 1000, maxItemLen: 512, maxSize: 256 * CONFIG_SIZE.KB }, isPrefix: true, lru: true, ttl: false, cloudSync: 'strict-local', mergeStrategy: 'none' },
 { prefix: 'pk_scan_last_', type: 'prefixValue', defaultValue: '', localLimit: { maxItems: 500, maxItemLen: 2048, maxSize: 128 * CONFIG_SIZE.KB }, isPrefix: true, lru: true, ttl: false, cloudSync: 'strict-local', mergeStrategy: 'none' },
 { prefix: 'pk_analyze_last_', type: 'prefixValue', defaultValue: '', localLimit: { maxItems: 500, maxItemLen: 2048, maxSize: 128 * CONFIG_SIZE.KB }, isPrefix: true, lru: true, ttl: false, cloudSync: 'strict-local', mergeStrategy: 'none' },
 { prefix: 'pk_fmod_', type: 'prefixValue', defaultValue: '', localLimit: { maxItems: 5000, maxKeyLen: 128, maxItemLen: 2048, maxSize: 512 * CONFIG_SIZE.KB }, isPrefix: true, lru: true, ttl: false, cloudSync: 'strict-local', mergeStrategy: 'none' },
@@ -1004,7 +1013,7 @@ return fallbackRank;
 }
 
 function cleanupPrefixKeys(prefix, options = {}) {
-const keys = getStoredConfigKeys().filter(k => k.startsWith(prefix));
+const keys = getStoredConfigKeys().filter(k => k.startsWith(prefix) && !(options.excludePrefixes || []).some(excluded => k.startsWith(excluded)));
 const entries = [];
 keys.forEach((key, index) => {
 if (options.maxKeyLen && key.length > prefix.length + options.maxKeyLen) {
@@ -1075,7 +1084,10 @@ return;
 if (!configValueEquals(raw, normalized)) setStoredConfigRaw(entry.key, normalized);
 });
 cleanupLruPrefixKeys('pk_archive_pwd_', { maxItems: 1000, maxItemLen: 512, maxSize: 256 * CONFIG_SIZE.KB, removeEmpty: true });
-cleanupLruPrefixKeys('pk_duration_', { maxItems: 10000, maxSize: CONFIG_SIZE.MB });
+cleanupLruPrefixKeys('pk_duration_', { maxItems: 10000, maxSize: CONFIG_SIZE.MB, excludePrefixes: ['pk_duration_probe_'] });
+cleanupLruPrefixKeys('pk_duration_probe_skip_', { maxItems: 1000, maxItemLen: 512, maxSize: 256 * CONFIG_SIZE.KB });
+cleanupLruPrefixKeys('pk_duration_probe_local_', { maxItems: 1000, maxItemLen: 512, maxSize: 256 * CONFIG_SIZE.KB });
+cleanupLruPrefixKeys('pk_duration_probe_cooldown_', { maxItems: 1000, maxItemLen: 512, maxSize: 256 * CONFIG_SIZE.KB });
 cleanupLruPrefixKeys('pk_scan_last_', { maxItems: 500, maxItemLen: 2048, maxSize: 128 * CONFIG_SIZE.KB });
 cleanupLruPrefixKeys('pk_analyze_last_', { maxItems: 500, maxItemLen: 2048, maxSize: 128 * CONFIG_SIZE.KB });
 cleanupLruPrefixKeys('pk_fmod_', { maxItems: 5000, maxKeyLen: 128, maxItemLen: 2048, maxSize: 512 * CONFIG_SIZE.KB });
@@ -3224,6 +3236,10 @@ if (target.hasPointerCapture && target.hasPointerCapture(pointerId)) target.rele
 } catch (e) {}
 };
 const onPointerDown = (event) => {
+if (pointerId !== null && isTouchPointer(event) && options.cancelOnMultiTouch) {
+onPointerCancel();
+return;
+}
 if (!isMobileManagerEnvironment() || !isTouchPointer(event) || pointerId !== null || isIgnoredTarget(event) || !canStart(event)) return;
 pointerId = event.pointerId;
 startX = event.clientX;
@@ -4189,6 +4205,8 @@ html.pk-txt-preview-fullscreen-lock, body.pk-txt-preview-fullscreen-lock { overf
 .pk-ov.pk-auto-hide-toolbar-text .pk-tb #pk-dup-folder-sel-wrap { width:220px!important; max-width:220px!important; }
 .pk-ov.pk-auto-hide-toolbar-text .pk-tb .pk-btn:not(#pk-filter-btn):not(#pk-filter-exit-btn):not(#pk-share-parse-back-list) > span { display:none!important; }
 .pk-ov.pk-auto-hide-toolbar-text .pk-tb .pk-btn:not(#pk-filter-btn):not(#pk-filter-exit-btn):not(#pk-share-parse-back-list) { padding:0 8px!important; min-width:32px; width:32px; justify-content:center; gap:0!important; }
+.pk-ov:not(.pk-mobile):is(.pk-hide-btn-text,.pk-auto-hide-toolbar-text) #pk-top-bar :is(#pk-dup-smart-btn,#pk-dup-sort-btn,#pk-ana-select-btn,#pk-ana-sort-btn,.pk-folder-merge-entry) > span { display:none!important; }
+.pk-ov:not(.pk-mobile):is(.pk-hide-btn-text,.pk-auto-hide-toolbar-text) #pk-top-bar :is(#pk-dup-smart-btn,#pk-dup-sort-btn,#pk-ana-select-btn,#pk-ana-sort-btn,.pk-folder-merge-entry) { box-sizing:border-box; width:32px!important; min-width:32px!important; max-width:32px!important; padding:0 8px!important; justify-content:center!important; gap:0!important; }
 .pk-ov.pk-auto-hide-toolbar-text #pk-share-parse-back-list > span { display:none!important; }
 .pk-ov.pk-auto-hide-toolbar-text #pk-share-parse-back-list { padding:0 8px!important; min-width:32px; justify-content:center; gap:0!important; }
 .pk-ov.pk-auto-hide-toolbar-text #pk-empty-trash { width:32px!important; min-width:32px!important; height:32px!important; padding:0!important; justify-content:center!important; gap:0!important; }
@@ -4205,6 +4223,9 @@ html.pk-txt-preview-fullscreen-lock, body.pk-txt-preview-fullscreen-lock { overf
 .pk-btn-toggle span { font-weight: 700; color: var(--pk-pri); }
 #pk-dup-exit { flex-shrink: 0; }
 .pk-nav { display: flex !important; align-items: center !important; gap: 4px; overflow: hidden; white-space: nowrap; font-size: 13px; color: #666; margin: 0 8px; height: 100%; max-width: 60%; }
+.pk-nav.pk-crumb-overflow-left { -webkit-mask-image: linear-gradient(to right, transparent 0, #000 16px); mask-image: linear-gradient(to right, transparent 0, #000 16px); }
+.pk-nav.pk-crumb-overflow-right { -webkit-mask-image: linear-gradient(to left, transparent 0, #000 16px); mask-image: linear-gradient(to left, transparent 0, #000 16px); }
+.pk-nav.pk-crumb-overflow-left.pk-crumb-overflow-right { -webkit-mask-image: linear-gradient(to right, transparent 0, #000 16px, #000 calc(100% - 16px), transparent 100%); mask-image: linear-gradient(to right, transparent 0, #000 16px, #000 calc(100% - 16px), transparent 100%); }
 .pk-nav span { cursor: pointer; padding: 2px 6px; border-radius: 4px; }
 @media (hover:hover) and (pointer:fine){.pk-nav span:hover { background: var(--pk-hl); color: var(--pk-fg); }}
 .pk-nav span.act { font-weight: 600; color: var(--pk-fg); cursor: pointer; }
@@ -4341,6 +4362,10 @@ html.pk-txt-preview-fullscreen-lock, body.pk-txt-preview-fullscreen-lock { overf
 .pk-vp::-webkit-scrollbar-track, .pk-modal::-webkit-scrollbar-track, .pk-prev-list::-webkit-scrollbar-track, .pk-scroll::-webkit-scrollbar-track, #pk-rn-vp::-webkit-scrollbar-track, .pk-bl-area::-webkit-scrollbar-track, textarea::-webkit-scrollbar-track, .pk-sub-pane::-webkit-scrollbar-track, #pk_sub_search_list::-webkit-scrollbar-track, .pk-p-pop::-webkit-scrollbar-track { background: var(--pk-sb-bg); }
 .pk-vp::-webkit-scrollbar-thumb, .pk-modal::-webkit-scrollbar-thumb, .pk-prev-list::-webkit-scrollbar-thumb, .pk-scroll::-webkit-scrollbar-thumb, #pk-rn-vp::-webkit-scrollbar-thumb, .pk-bl-area::-webkit-scrollbar-thumb, textarea::-webkit-scrollbar-thumb, .pk-sub-pane::-webkit-scrollbar-thumb, #pk_sub_search_list::-webkit-scrollbar-thumb, .pk-p-pop::-webkit-scrollbar-thumb { background: var(--pk-sb-th); border-radius: 3px; }
 @media (hover:hover) and (pointer:fine){.pk-vp::-webkit-scrollbar-thumb:hover, .pk-modal::-webkit-scrollbar-thumb:hover, .pk-prev-list::-webkit-scrollbar-thumb:hover, .pk-scroll::-webkit-scrollbar-thumb:hover { background: var(--pk-sb-hov); }} ::-webkit-scrollbar { cursor: default; }
+@media (hover:hover) and (pointer:fine) {
+:is(.pk-modal,.pk-vp,.pk-prev-list,.pk-scroll,#pk-rn-vp,.pk-bl-area,.pk-sub-pane,#pk_sub_search_list,.pk-p-pop,.pk-share-modal,.pk-txt-preview-body,.pk-audio-playlist-body,.pk-lbm-folder-list,.pk-lbm-grid,.pk-img-view-port.pk-long-image-mode) { scrollbar-width:thin; scrollbar-color:var(--pk-sb-th) var(--pk-sb-bg); }
+:is(.pk-ov,.pk-modal-ov,#pk-player-ov,#pk-audio-ov,.pk-img-ov) textarea { scrollbar-width:thin; scrollbar-color:var(--pk-sb-th) var(--pk-sb-bg); }
+}
 .pk-vp { flex: 1; overflow-y: auto; position: relative; background: var(--pk-bg); scrollbar-gutter: stable; }
 .pk-in { position: absolute; width: 100%; top: 0; }
 .pk-link-bookmark-mode .pk-grid-hd { display:none !important; }
@@ -4352,12 +4377,16 @@ html.pk-txt-preview-fullscreen-lock, body.pk-txt-preview-fullscreen-lock { overf
 .pk-link-bookmark-mode .pk-in { position:absolute !important; inset:0; height:100% !important; transform:none !important; }
 .pk-lbm { height:100%; display:grid; grid-template-columns:260px minmax(0,1fr); gap:12px; padding:12px; box-sizing:border-box; background:linear-gradient(135deg,rgba(var(--pk-bg-rgb),1),rgba(0,103,192,.035)); overflow:hidden; }
 .pk-lbm-panel { min-width:0; min-height:0; border:1px solid var(--pk-bd); border-radius:8px; background:rgba(var(--pk-bg-rgb),.78); display:flex; flex-direction:column; overflow:hidden; box-shadow:0 8px 24px rgba(0,0,0,.06); }
-.pk-lbm-side { padding:20px 14px 16px; gap:12px; }
+.pk-lbm-side { position:relative; padding:20px 14px 16px; gap:12px; }
 .pk-lbm-side-head { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:12px; }
 .pk-lbm-side-title { font-size:16px; font-weight:800; color:var(--pk-fg); }
 .pk-lbm-side-add { border:0; background:transparent; color:var(--pk-pri); height:30px; padding:0 4px; display:inline-flex; align-items:center; gap:6px; font-size:13px; font-weight:700; cursor:default; white-space:nowrap; }
 .pk-lbm-side-add svg { width:16px !important; height:16px !important; flex-shrink:0; }
-.pk-lbm-folder-list { display:flex; flex-direction:column; gap:10px; min-height:0; flex:1 1 auto; overflow:hidden; padding-right:2px; }
+.pk-lbm-folder-list { display:flex; flex-direction:column; gap:10px; min-height:0; flex:1 1 auto; overflow-x:hidden; overflow-y:auto; padding-right:2px; scrollbar-width:thin; scrollbar-color:var(--pk-sb-th) var(--pk-sb-bg); }
+.pk-lbm-folder-list::-webkit-scrollbar { width:6px; }
+.pk-lbm-folder-list::-webkit-scrollbar-track { background:var(--pk-sb-bg); }
+.pk-lbm-folder-list::-webkit-scrollbar-thumb { background:var(--pk-sb-th); border-radius:3px; }
+.pk-lbm-folder-list.is-virtual { display:block; }
 .pk-link-bookmark-mode .pk-lbm-pager { flex:0 0 auto; min-height:32px; display:flex; align-items:center; justify-content:center; gap:8px; padding:8px 2px 0; border-top:1px solid var(--pk-bd); color:var(--pk-fg); box-sizing:border-box; }
 .pk-link-bookmark-mode .pk-lbm-pager[hidden] { display:none !important; }
 .pk-link-bookmark-mode .pk-lbm-folder-pager,.pk-link-bookmark-mode .pk-lbm-link-pager { justify-content:space-between; padding:8px 2px 0; }
@@ -4389,7 +4418,7 @@ html.pk-txt-preview-fullscreen-lock, body.pk-txt-preview-fullscreen-lock { overf
 .pk-lbm-badge { height:22px; padding:0 9px; border-radius:999px; background:rgba(0,103,192,.14); color:var(--pk-pri); display:inline-flex; align-items:center; justify-content:center; font-size:12px; font-weight:800; flex-shrink:0; }
 .pk-lbm-badge.dup { background:rgba(245,158,11,.16); color:#b45309; }
 .pk-lbm-sync-tip { margin-top:10px; color:var(--pk-fg); opacity:.68; display:flex; align-items:flex-start; gap:7px; font-size:12px; line-height:1.5; }
-.pk-lbm-main { padding:16px; gap:14px; }
+.pk-lbm-main { position:relative; padding:16px; gap:14px; }
 .pk-lbm-toolbar { display:flex; align-items:center; gap:10px; flex:0 0 auto; min-width:0; }
 .pk-lbm-search { width:min(330px,32%); min-width:220px; height:36px; border:1px solid var(--pk-bd); border-radius:6px; display:flex; align-items:center; gap:6px; padding:0 8px 0 12px; color:var(--pk-fg); background:rgba(var(--pk-bg-rgb),.72); box-sizing:border-box; }
 .pk-lbm-search:focus-within { border-color:var(--pk-pri); box-shadow:none; }
@@ -4423,7 +4452,15 @@ html.pk-txt-preview-fullscreen-lock, body.pk-txt-preview-fullscreen-lock { overf
 .pk-link-bookmark-mode .pk-lbm-alert.verify { border-color:rgba(217,48,37,.24); background:rgba(217,48,37,.1); color:#b91c1c; }
 .pk-link-bookmark-mode .pk-lbm-duplicate-warning { border:1px solid rgba(245,158,11,.35); background:rgba(245,158,11,.12); color:#92400e; border-radius:6px; padding:10px 12px; font-size:13px; font-weight:700; line-height:1.45; display:none; align-items:center; justify-content:space-between; gap:12px; }
 .pk-link-bookmark-mode .pk-lbm-merge-btn { height:28px; border:1px solid rgba(180,83,9,.28); border-radius:6px; background:#fff7ed; color:#b45309; display:inline-flex; align-items:center; justify-content:center; padding:0 10px; font-size:12px; font-weight:800; cursor:pointer; white-space:nowrap; }
-.pk-lbm-grid { flex:1 1 auto; min-height:0; overflow:auto; display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:14px; padding:2px 2px 4px; align-content:start; scrollbar-gutter:stable; }
+.pk-lbm-grid { flex:1 1 auto; min-height:0; overflow-x:hidden; overflow-y:auto; display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:14px; padding:2px 2px 4px; align-content:start; scrollbar-gutter:stable; scrollbar-width:thin; scrollbar-color:var(--pk-sb-th) var(--pk-sb-bg); }
+.pk-lbm-grid::-webkit-scrollbar { width:6px; }
+.pk-lbm-grid::-webkit-scrollbar-track { background:var(--pk-sb-bg); }
+.pk-lbm-grid::-webkit-scrollbar-thumb { background:var(--pk-sb-th); border-radius:3px; }
+.pk-lbm-mobile-scroll { scrollbar-width:none; scrollbar-gutter:auto; }
+.pk-lbm-mobile-scroll::-webkit-scrollbar { display:none; width:0; }
+.pk-lbm-scroll-indicator { position:absolute; right:10px; width:5px; pointer-events:none; z-index:2; display:none; }
+.pk-lbm-scroll-indicator > span { position:absolute; left:0; width:5px; border-radius:999px; background:var(--pk-sb-th); }
+.pk-lbm-grid.is-virtual { display:block; overflow-x:hidden; overflow-y:auto; }
 .pk-link-bookmark-mode .pk-lbm-grid.is-empty { display:flex; align-items:center; justify-content:center; }
 .pk-link-bookmark-mode .pk-lbm-empty { width:100%; min-height:220px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:0; color:var(--pk-fg); text-align:center; padding:24px; padding-bottom:10vh; box-sizing:border-box; }
 .pk-link-bookmark-mode .pk-lbm-empty-icon { width:auto; height:auto; display:flex; align-items:center; justify-content:center; opacity:1; }
@@ -4540,6 +4577,10 @@ html.pk-txt-preview-fullscreen-lock, body.pk-txt-preview-fullscreen-lock { overf
 .pk-snapshot-save-modal .pk-snapshot-help svg { display:block; width:14px!important; height:14px!important; margin:0!important; }
 .pk-modal-head { display:contents; }
 .pk-modal-head-close { display:none; }
+.pk-folder-merge-modal .pk-modal-head { display:grid; grid-template-columns:minmax(0,1fr) 36px; align-items:center; column-gap:8px; width:100%; min-height:36px; }
+.pk-folder-merge-modal .pk-modal-head > .pk-modal-title { display:flex; align-items:center; min-height:36px; margin:0!important; padding:0!important; line-height:1.35!important; }
+.pk-folder-merge-modal .pk-modal-head-close { display:flex; position:static; align-items:center; justify-content:center; justify-self:end; width:36px; height:36px; padding:0; border:0; border-radius:6px; background:transparent; color:var(--pk-icon-c); cursor:pointer; }
+.pk-folder-merge-modal .pk-modal-head-close svg { display:block; width:18px; height:18px; }
 .pk-field { display: flex; flex-direction: column; gap: 5px; font-size: 13px; }
 .pk-field input, .pk-field select { padding: 6px; border: 1px solid var(--pk-bd); border-radius: 4px; background: var(--pk-bg); color: var(--pk-fg); }
 .pk-field select { appearance: none; -webkit-appearance: none; -moz-appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23999' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 10px center; background-size: 16px; padding-right: 32px !important; cursor: pointer; }
@@ -4592,6 +4633,8 @@ html.pk-txt-preview-fullscreen-lock, body.pk-txt-preview-fullscreen-lock { overf
 .pk-media-more-item svg { width:18px!important; height:18px!important; flex:0 0 18px; filter:none!important; }
 #pk_sub_trigger .pk-p-btn svg { width: 21px; height: 21px; }
 #pk_p_full svg { width: 28px; height: 28px; }
+#pk_p_mobile_full { display:none; }
+#pk_p_zoom_reset { display:none; }
 .pk-p-time { color: #ddd; font-size: 13px; font-family: "Segoe UI", Roboto, monospace; min-width: 90px; text-align: center; font-variant-numeric: tabular-nums; margin: 0 5px; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5); }
 .pk-p-menu-con { position: relative; display: flex; align-items: center; justify-content: center; height: 40px; cursor: pointer; font-size: 15px; color: #ddd; font-weight: 600; padding: 0; min-width: 50px; transition: color 0.2s; border-radius: 4px; }
 .pk-p-menu-con.pk-p-menu-disabled { color:#777; cursor:default; }
@@ -4812,16 +4855,17 @@ body.pk-dragging { cursor: pointer !important; user-select: none !important; -we
 #pk_img_plist_tab { pointer-events: auto !important; z-index: 30; cursor: pointer; }
 #pk_img_plist_scroll { pointer-events: auto !important; }
 .pk-img-obj:active { cursor: grabbing; }
-.pk-img-bar { position: absolute; top: 0; left: 0; right: 0; height: 50px; background: linear-gradient(to bottom, rgba(0, 0, 0, 0.6), transparent); display: flex; align-items: center; justify-content: space-between; padding: 0 20px; z-index: 20; opacity: 0; transition: opacity 0.3s; pointer-events: none; }
+.pk-img-bar { position: absolute; top: 0; left: 0; right: 0; height: 64px; background: linear-gradient(to bottom, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.3) 60%, transparent 100%); display: flex; align-items: center; justify-content: space-between; padding: 0 24px; z-index: 20; opacity: 0; transition: opacity 0.3s; pointer-events: none; }
 .pk-img-bar > * { pointer-events: auto; }
-.pk-img-title { color: #fff; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: bold; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8); }
+.pk-img-title { color: #fff; font-size: 16px; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5); letter-spacing: 0.5px; min-width: 0; flex: 1 1 auto; }
 .pk-img-actions { display: flex; gap: 10px; }
 .pk-img-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 50px; height: 100px; display: flex; align-items: center; justify-content: center; color: rgba(255, 255, 255, 0.5); cursor: pointer; z-index: 5; transition: background 0.2s, color 0.2s; border-radius: 4px; opacity: 0; }
 .pk-img-prev { left: 10px; }
 .pk-img-next { right: 10px; }
 .pk-img-nav svg { width: 36px; height: 36px; stroke-width: 3; }
-.pk-img-btn { width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; color: #eee; cursor: pointer; border-radius: 50%; background: transparent; transition: all 0.2s ease; flex-shrink: 0; }
-.pk-img-btn svg { width: 20px; height: 20px; }
+.pk-img-btn { width: 50px; height: 40px; display: flex; align-items: center; justify-content: center; color: #eee; cursor: pointer; border-radius: 4px; background: transparent; transition: all 0.2s ease; flex-shrink: 0; }
+#pk_img_close { width: 40px; margin: 0 4px; border-radius: 50%; }
+.pk-img-btn svg { width: 24px; height: 24px; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.3)); }
 .pk-img-actions .pk-media-more-item svg { width:18px; height:18px; }
 .pk-tag-default { margin-top: -1px; margin-left: 10px; flex-shrink: 0; min-width: 32px; box-sizing: border-box; font-size: 10px; height: 18px; padding: 1px 6px 0 6px !important; border-radius: 20px; font-weight: normal; white-space: nowrap; cursor: default; display: inline-flex; align-items: center; justify-content: center; user-select: none; background-color: transparent; color: #999; border: 1px solid #ccc; }
 .pk-ov.pk-dark .pk-tag-default { background-color: transparent; color: #888; border-color: #555; text-shadow: none; }
@@ -4864,9 +4908,25 @@ body.pk-dragging .pk-tooltip { display: none !important; opacity: 0 !important; 
 .pk-selection-box { position: fixed; inset: 0 auto auto 0; background: rgba(0, 103, 192, 0.1); border: 1px solid rgba(0, 103, 192, 0.4); z-index: 2147483647 !important; pointer-events: none; display: none; will-change: transform; box-sizing: border-box; }
 .pk-p-vol-indicator { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: rgba(0,0,0,0.75); color: #fff; padding: 12px 24px; border-radius: 12px; font-size: 20px; font-weight: bold; z-index: 120; display: none; align-items: center; gap: 10px; backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,0.15); pointer-events: none; font-family: "Inter", sans-serif; }
 .pk-p-vol-indicator svg { fill: #fff !important; width: 100%; height: 100%; filter: drop-shadow(0 1px 2px rgba(0,0,0,0.3)); }
-.pk-p-hold-speed-indicator { position:absolute; top:max(64px,calc(env(safe-area-inset-top,0px) + 18px)); left:50%; transform:translate(-50%,-6px); z-index:121; display:inline-flex; align-items:center; justify-content:center; gap:5px; min-width:48px; height:28px; padding:0 11px; box-sizing:border-box; border:1px solid rgba(255,255,255,.16); border-radius:999px; background:rgba(16,16,16,.66); color:#fff; font-size:13px; font-weight:700; font-variant-numeric:tabular-nums; box-shadow:0 5px 18px rgba(0,0,0,.28); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); opacity:0; visibility:hidden; pointer-events:none; transition:opacity .14s ease,transform .14s ease,visibility 0s linear .14s; }
-.pk-p-hold-speed-indicator svg { width:16px; height:16px; flex:0 0 16px; fill:currentColor; }
-.pk-player-box.pk-mobile-video-hold-speed .pk-p-hold-speed-indicator { opacity:1; visibility:visible; transform:translate(-50%,0); transition:opacity .14s ease,transform .14s ease,visibility 0s; }
+.pk-p-brightness-indicator { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); z-index:122; display:flex; align-items:center; justify-content:center; gap:8px; min-width:88px; height:40px; padding:0 12px; border:1px solid rgba(255,255,255,.15); border-radius:10px; background:rgba(0,0,0,.72); color:#fff; font-size:16px; font-weight:700; font-variant-numeric:tabular-nums; opacity:0; visibility:hidden; pointer-events:none; transition:opacity .16s ease,visibility 0s linear .16s; }
+.pk-p-brightness-indicator svg { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+.pk-player-box.pk-mobile-video-brightness-active .pk-p-brightness-indicator { opacity:1; visibility:visible; transition:opacity .16s ease,visibility 0s; }
+#pk-player-ov.pk-mobile-media-viewer #pk_p_box #pk_video,#pk-player-ov.pk-mobile-media-viewer #pk_p_box #pk_p_poster,#pk-player-ov.pk-mobile-media-viewer #pk_p_box #pk_p_swipe_stage { filter:brightness(var(--pk-mobile-video-brightness,1)); }
+.pk-p-hold-speed-indicator { position:absolute; top:max(64px,calc(env(safe-area-inset-top,0px) + 18px)); left:50%; transform:translate(-50%,-6px); z-index:121; display:inline-flex; align-items:center; justify-content:center; gap:5px; width:80px; height:30px; padding:0 10px; box-sizing:border-box; border:1px solid rgba(255,255,255,.16); border-radius:999px; background:rgba(16,16,16,.66); color:#fff; font-size:13px; font-weight:700; font-variant-numeric:tabular-nums; box-shadow:0 5px 18px rgba(0,0,0,.28); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); opacity:0; visibility:hidden; pointer-events:none; transition:opacity .14s ease,transform .14s ease,visibility 0s linear .14s; }
+.pk-p-hold-speed-indicator > svg:not(.pk-hold-speed-ring) { width:16px; height:16px; flex:0 0 16px; fill:currentColor; }
+.pk-p-hold-speed-indicator .pk-hold-speed-lock-icon { display:none; order:-1; }
+.pk-p-hold-speed-indicator .pk-hold-speed-ring { position:absolute; inset:-1px; width:calc(100% + 2px); height:calc(100% + 2px); fill:none; overflow:visible; }
+.pk-p-hold-speed-indicator .pk-hold-speed-ring path { fill:none; stroke:#39b9ff; stroke-width:2; stroke-linecap:round; stroke-dasharray:100; stroke-dashoffset:100; }
+@keyframes pkHoldSpeedRing { from { stroke-dashoffset:100; } to { stroke-dashoffset:0; } }
+.pk-player-box.pk-mobile-video-hold-charging .pk-hold-speed-ring path { animation:pkHoldSpeedRing 1.5s linear forwards; }
+.pk-player-box.pk-mobile-video-hold-locked .pk-hold-speed-ring path { stroke-dashoffset:0; }
+.pk-player-box.pk-mobile-video-hold-locked .pk-p-hold-speed-indicator > svg:not(.pk-hold-speed-ring):not(.pk-hold-speed-lock-icon) { display:none; }
+.pk-player-box.pk-mobile-video-hold-locked .pk-hold-speed-lock-icon { display:block; }
+.pk-player-box.pk-mobile-video-hold-speed .pk-p-hold-speed-indicator,.pk-player-box.pk-mobile-video-hold-locked .pk-p-hold-speed-indicator { opacity:1; visibility:visible; transform:translate(-50%,0); transition:opacity .14s ease,transform .14s ease,visibility 0s; }
+.pk-player-box.pk-mobile-video-hold-unlocking .pk-p-hold-speed-indicator { opacity:0!important; visibility:visible!important; transform:translate(-50%,0)!important; transition:opacity .18s ease!important; }
+.pk-player-box.pk-mobile-video-hold-unlocking .pk-hold-speed-ring path { stroke-dashoffset:0; }
+.pk-player-box.pk-mobile-video-hold-unlocking .pk-p-hold-speed-indicator > svg:not(.pk-hold-speed-ring):not(.pk-hold-speed-lock-icon) { display:none; }
+.pk-player-box.pk-mobile-video-hold-unlocking .pk-hold-speed-lock-icon { display:block; }
 .pk-is-vol-active .pk-p-center-play, .pk-is-vol-active .pk-p-loading { display: none !important; opacity: 0 !important; }
 .pk-input-err-msg { color: #ff4d4f; font-size: 12px; margin-top: 8px; min-height: 18px; visibility: hidden; transition: opacity 0.2s; }
 .pk-ana-select { position: relative; width: 85px; flex-shrink: 0; }
@@ -5171,7 +5231,7 @@ body.pk-body-max .pk-crumb-pop .pk-crumb-name-wrap .pk-tag-default { font-size:1
 #pk-nav-link-bookmark svg { width:26px !important; height:26px !important; }
 .pk-maximized #pk-nav-share-parse svg { width:26px !important; height:26px !important; }
 .pk-maximized #pk-nav-link-bookmark svg { width:31px !important; height:31px !important; }
-body:not(.pk-body-max):has(.pk-modal-ov) #pk-launch { filter: grayscale(1) brightness(0.6) !important; opacity: 0.5 !important; pointer-events: none !important; cursor: not-allowed !important; transition: filter 0.3s, opacity 0.3s; }
+body:not(.pk-body-max):has(> .pk-modal-ov:not([hidden]):not([style*="display: none"])) #pk-launch { filter: grayscale(1) brightness(0.6) !important; opacity: 0.5 !important; pointer-events: none !important; cursor: not-allowed !important; transition: filter 0.3s, opacity 0.3s; }
 body:has(.pk-ov:not([style*="display: none"])), body:has(.pk-img-ov), body:has(#pk-player-ov), body:has(#pk-audio-ov) { #pk-launch { display: none !important; visibility: hidden !important; opacity: 0 !important; pointer-events: none !important; } }
 .pk-maximized .pk-search input { height: 40px !important; font-size: 15px !important; padding: 0 70px 0 15px !important; }
 .pk-maximized #pk-search-btn { width: 18px !important; height: 18px !important; right: 14px !important; }
@@ -5322,6 +5382,7 @@ body.pk-hide-all-ui #pk-launch, body.pk-hide-all-ui .pk-ov, body.pk-hide-all-ui 
 .pk-p-menu-con:hover .pk-p-sub-pop,.pk-p-sub-pop:hover { display:flex; }
 }
 .pk-sub-tabs { display: flex; border-bottom: 1px solid #333; margin-bottom: 15px; flex-shrink: 0; }
+#pk-player-ov:not(.pk-mobile-media-viewer) .pk-mobile-gesture-tab { display:none; }
 .pk-sub-tab { padding: 8px 12px; color: #aaa; cursor: pointer; font-size: 13px; position: relative; }
 .pk-sub-tab.active { color: #4aa1ff; font-weight: bold; border-bottom: 2px solid #4aa1ff; }
 .pk-sub-tab.active::after { content: ''; position: absolute; bottom: -1px; left: 0; right: 0; height: 2px; background: #4aa1ff; }
@@ -5559,7 +5620,7 @@ html.pk-player-web-fullscreen-lock, body.pk-player-web-fullscreen-lock { overflo
 .pk-win.pk-mobile-dup-mode #pk-top-bar {
   display:grid!important;
   grid-template-columns:minmax(0,1fr) 40px 40px;
-  grid-template-rows:40px 36px;
+  grid-template-rows:40px 110px;
   grid-auto-rows:0!important;
   height:auto!important;
   min-height:48px!important;
@@ -5574,7 +5635,7 @@ html.pk-player-web-fullscreen-lock, body.pk-player-web-fullscreen-lock { overflo
 .pk-ov.pk-mobile-search-active .pk-win.pk-mobile-dup-mode #pk-top-bar {
   height:auto!important;
   min-height:48px!important;
-  grid-template-rows:40px 36px;
+  grid-template-rows:40px 110px;
   grid-auto-rows:0!important;
   gap:4px 6px!important;
   padding:4px 8px!important;
@@ -5601,11 +5662,11 @@ html.pk-player-web-fullscreen-lock, body.pk-player-web-fullscreen-lock { overflo
 .pk-win.pk-mobile-folder-dup-mode #pk-top-bar {
   display:grid!important;
   grid-template-columns:minmax(0,1fr) 40px 40px;
-  grid-template-rows:40px 32px;
+  grid-template-rows:40px 70px;
   grid-auto-rows:0!important;
   width:100%!important;
-  height:84px!important;
-  min-height:84px!important;
+  height:122px!important;
+  min-height:122px!important;
   padding:4px 8px!important;
   gap:4px 6px!important;
   align-content:start!important;
@@ -5645,15 +5706,17 @@ html.pk-player-web-fullscreen-lock, body.pk-player-web-fullscreen-lock { overflo
   grid-row:2;
   display:grid!important;
   grid-template-columns:repeat(2,minmax(0,1fr));
+  grid-template-rows:32px 32px;
   align-items:center!important;
   gap:6px!important;
   width:100%!important;
   min-width:0!important;
-  height:32px!important;
+  height:70px!important;
   overflow-x:hidden!important;
   overflow-y:hidden!important;
   box-sizing:border-box!important;
 }
+.pk-win.pk-mobile-folder-dup-mode .pk-ana-tools-host .pk-folder-merge-entry[data-merge-mode="folder"] { grid-column:1 / -1; grid-row:2; }
 .pk-win.pk-mobile-folder-dup-mode .pk-ana-tools-host .pk-ana-select-btn {
   width:100%!important;
   min-width:0!important;
@@ -5669,9 +5732,9 @@ html.pk-player-web-fullscreen-lock, body.pk-player-web-fullscreen-lock { overflo
   white-space:nowrap!important;
 }
 .pk-ov.pk-mobile-search-active .pk-win.pk-mobile-folder-dup-mode #pk-top-bar {
-  height:84px!important;
-  min-height:84px!important;
-  grid-template-rows:40px 32px;
+  height:122px!important;
+  min-height:122px!important;
+  grid-template-rows:40px 70px;
   padding:4px 8px!important;
   gap:4px 6px!important;
 }
@@ -5967,13 +6030,15 @@ html.pk-player-web-fullscreen-lock, body.pk-player-web-fullscreen-lock { overflo
 .pk-win.pk-mobile-dup-mode #pk-dup-tools {
   grid-column:1 / -1;
   grid-row:2;
-  display:flex!important;
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  grid-template-rows:34px 32px 32px;
   align-items:center!important;
-  gap:4px!important;
+  gap:6px!important;
   width:100%!important;
   min-width:0!important;
-  height:36px!important;
-  min-height:36px!important;
+  height:110px!important;
+  min-height:110px!important;
   margin:0!important;
   padding:0!important;
   border:0!important;
@@ -5981,13 +6046,15 @@ html.pk-player-web-fullscreen-lock, body.pk-player-web-fullscreen-lock { overflo
   box-sizing:border-box!important;
 }
 .pk-win.pk-mobile-dup-mode #pk-dup-folder-sel-wrap {
-  flex:1 1 auto!important;
-  width:auto!important;
+  grid-column:1 / -1;
+  grid-row:1;
+  width:100%!important;
   min-width:100px!important;
   max-width:none!important;
   height:34px!important;
   margin:0!important;
 }
+.pk-win.pk-mobile-dup-mode #pk-dup-tools:has(#pk-dup-scope:not([hidden])) #pk-dup-folder-sel-wrap { grid-column:1; }
 .pk-win.pk-mobile-dup-mode #pk-dup-folder-btn { width:100%!important; min-width:0!important; height:34px!important; padding:0 25px 0 9px!important; font-size:12px!important; }
 .pk-win.pk-mobile-dup-mode #pk-dup-folder-btn::after { right:8px; }
 .pk-dup-folder-pop.pk-mobile {
@@ -6011,9 +6078,10 @@ html.pk-player-web-fullscreen-lock, body.pk-player-web-fullscreen-lock { overflo
   touch-action:manipulation;
 }
 .pk-win.pk-mobile-dup-mode #pk-dup-scope {
-  flex:0 0 132px!important;
-  width:132px!important;
-  min-width:132px!important;
+  grid-column:2;
+  grid-row:1;
+  width:100%!important;
+  min-width:0!important;
   height:34px!important;
   display:grid!important;
   grid-template-columns:repeat(2,minmax(0,1fr));
@@ -6071,25 +6139,31 @@ html.pk-player-web-fullscreen-lock, body.pk-player-web-fullscreen-lock { overflo
 .pk-win.pk-mobile-dup-mode #pk-dup-tools > label .pk-txt-short { display:inline!important; }
 .pk-win.pk-mobile-dup-mode #pk-dup-smart-btn,
 .pk-win.pk-mobile-dup-mode #pk-dup-sort-btn {
-  flex:0 0 36px!important;
-  width:36px!important;
-  min-width:36px!important;
-  max-width:36px!important;
-  height:34px!important;
-  min-height:34px!important;
+  grid-row:2;
+  width:100%!important;
+  min-width:0!important;
+  max-width:none!important;
+  height:32px!important;
+  min-height:32px!important;
   margin:0!important;
-  padding:0!important;
-  gap:0!important;
+  padding:0 10px!important;
+  gap:6px!important;
   justify-content:center!important;
-  border-radius:7px!important;
+  border-radius:6px!important;
+  font-size:13px!important;
 }
+.pk-win.pk-mobile-dup-mode #pk-dup-smart-btn { grid-column:1; }
+.pk-win.pk-mobile-dup-mode #pk-dup-sort-btn { grid-column:2; }
 .pk-win.pk-mobile-dup-mode #pk-dup-smart-btn > span,
-.pk-win.pk-mobile-dup-mode #pk-dup-sort-btn > span { display:none!important; }
+.pk-win.pk-mobile-dup-mode #pk-dup-sort-btn > span { display:inline!important; min-width:0; white-space:normal!important; line-height:1.2; }
 .pk-win.pk-mobile-dup-mode #pk-dup-smart-btn > svg,
-.pk-win.pk-mobile-dup-mode #pk-dup-sort-btn > svg { width:16px!important; height:16px!important; margin:0!important; }
+.pk-win.pk-mobile-dup-mode #pk-dup-sort-btn > svg { width:14px!important; height:14px!important; margin:0!important; }
+.pk-win.pk-mobile-dup-mode .pk-folder-merge-entry[data-merge-mode="file"] { grid-column:1 / -1; grid-row:3; width:100%!important; min-width:0!important; max-width:none!important; height:32px!important; min-height:32px!important; margin:0!important; padding:0 10px!important; gap:6px!important; justify-content:center!important; border-radius:6px!important; font-size:13px!important; }
+.pk-win.pk-mobile-dup-mode .pk-folder-merge-entry[data-merge-mode="file"] > span { display:inline!important; min-width:0; white-space:normal!important; }
+.pk-win.pk-mobile-dup-mode .pk-folder-merge-entry[data-merge-mode="file"] > svg { width:14px!important; height:14px!important; margin:0!important; }
 @media (max-width:360px) {
-  .pk-win.pk-mobile-dup-mode #pk-dup-folder-sel-wrap { min-width:76px!important; }
-  .pk-win.pk-mobile-dup-mode #pk-dup-scope { flex-basis:124px!important; width:124px!important; min-width:124px!important; }
+  .pk-win.pk-mobile-dup-mode #pk-dup-folder-sel-wrap { min-width:0!important; }
+  .pk-win.pk-mobile-dup-mode #pk-dup-scope { min-width:0!important; }
   .pk-win.pk-mobile-dup-mode #pk-dup-scope > button { padding:0 2px!important; font-size:10.5px!important; }
   .pk-win.pk-mobile-dup-mode #pk-dup-tools > label { padding:0 2px!important; }
 }
@@ -6419,9 +6493,9 @@ body.pk-body-max .pk-crumb-pop .pk-crumb-name-wrap .pk-tag-default { font-size:1
 .pk-file-analysis-modal .pk-file-analysis-range .pk-ana-menu { top:auto; bottom:100%; margin:0 0 6px; }
 .pk-file-analysis-modal .pk-file-analysis-dup-pane { gap:10px!important; }
 .pk-file-analysis-modal .pk-file-analysis-option { min-width:0; }
-.pk-file-analysis-modal .pk-file-analysis-option-label { width:100%; min-width:0; min-height:52px; height:auto!important; padding:9px 12px!important; align-items:center!important; box-sizing:border-box; }
+.pk-file-analysis-modal .pk-file-analysis-option-label { width:100%; min-width:0; min-height:44px; height:auto!important; padding:8px 10px!important; align-items:center!important; border:1px solid var(--pk-bd)!important; border-radius:8px!important; box-sizing:border-box; }
 .pk-file-analysis-modal .pk-file-analysis-option-label input[type="checkbox"] { flex:0 0 18px; margin:0 10px 0 0!important; }
-.pk-file-analysis-modal .pk-file-analysis-option-text { flex:1 1 auto; min-width:0; white-space:normal; overflow-wrap:anywhere; word-break:normal; line-height:1.4; }
+.pk-file-analysis-modal .pk-file-analysis-option-text { flex:1 1 auto; min-width:0; font-size:13px!important; font-weight:500!important; white-space:normal; overflow-wrap:anywhere; word-break:normal; line-height:1.35; }
 .pk-file-analysis-modal #cs_sc_strict { flex:0 0 auto; min-width:0; margin-top:4px!important; }
 .pk-file-analysis-modal #cs_sc_strict .pk-select-menu { top:auto!important; bottom:calc(100% + 6px)!important; max-height:min(180px,32dvh); overflow-y:auto; }
 .pk-file-analysis-modal .pk-file-analysis-foot { flex:0 0 auto; min-width:0; padding:10px 16px max(12px,env(safe-area-inset-bottom,0px))!important; border-top:1px solid var(--pk-bd); background:var(--pk-bg); box-sizing:border-box; }
@@ -6444,9 +6518,9 @@ body.pk-body-max .pk-crumb-pop .pk-crumb-name-wrap .pk-tag-default { font-size:1
 .pk-folder-analysis-modal .pk-folder-analysis-algo-grid { display:grid!important; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px!important; margin-bottom:14px!important; align-items:stretch!important; }
 .pk-folder-analysis-modal .pk-folder-analysis-algo-option { min-width:0; min-height:44px; padding:8px 10px; border:1px solid var(--pk-bd); border-radius:8px; box-sizing:border-box; }
 .pk-folder-analysis-modal .pk-folder-analysis-algo-option span { min-width:0; white-space:normal; overflow-wrap:anywhere; line-height:1.35; }
-.pk-folder-analysis-modal .pk-folder-analysis-algo-help { width:100%!important; min-width:0; min-height:44px; height:auto!important; padding:8px 10px; justify-content:flex-start!important; gap:8px; border:1px solid var(--pk-bd); border-radius:8px; box-sizing:border-box; }
+.pk-folder-analysis-modal .pk-folder-analysis-algo-help { width:32px!important; min-width:32px; min-height:32px; height:32px!important; padding:0; justify-content:center!important; border:0; box-sizing:border-box; }
 .pk-folder-analysis-modal .pk-folder-analysis-algo-help > svg { flex:0 0 auto; }
-.pk-folder-analysis-modal .pk-folder-analysis-algo-help-text { display:block; min-width:0; color:var(--pk-fg); font-size:13px; font-weight:500; line-height:1.35; text-align:left; white-space:normal; overflow-wrap:anywhere; }
+.pk-folder-analysis-modal .pk-folder-analysis-algo-help-text { display:none; }
 .pk-folder-analysis-modal .pk-folder-analysis-threshold { margin-bottom:2px!important; }
 .pk-folder-analysis-modal .pk-folder-analysis-threshold .pk-select-menu { top:auto!important; bottom:calc(100% + 6px)!important; margin:0!important; max-height:min(180px,32dvh); overflow-y:auto; }
 .pk-folder-analysis-modal .pk-folder-analysis-foot { flex:0 0 auto; min-width:0; padding:10px 16px max(12px,env(safe-area-inset-bottom,0px))!important; border-top:1px solid var(--pk-bd); background:var(--pk-bg); box-sizing:border-box; }
@@ -6709,16 +6783,15 @@ body.pk-body-max .pk-crumb-pop .pk-crumb-name-wrap .pk-tag-default { font-size:1
 .pk-lbm,.pk-maximized .pk-lbm { grid-template-columns:1fr; grid-template-rows:minmax(128px,32%) minmax(0,1fr); gap:8px; padding:8px; }
 .pk-lbm-side { padding:10px; gap:6px; }
 .pk-lbm-side-head { margin-bottom:4px; }
-.pk-lbm-folder-list { width:100%; min-width:0; overflow-y:auto; overflow-x:hidden; gap:6px; padding-right:0; scrollbar-width:none; -ms-overflow-style:none; }
-.pk-lbm-folder-list::-webkit-scrollbar { width:0; height:0; display:none; }
+.pk-lbm-folder-list { width:100%; min-width:0; overflow-y:auto; overflow-x:hidden; gap:6px; padding-right:0; }
 .pk-lbm-folder { width:100%; min-width:0; min-height:48px; grid-template-columns:24px minmax(0,1fr) auto auto; gap:6px; }
-.pk-lbm-main { padding:10px; gap:10px; }
+.pk-lbm-main { position:relative; padding:10px; gap:10px; }
 .pk-lbm-toolbar { flex-direction:column; align-items:stretch; gap:8px; }
 .pk-lbm-search { width:100%; min-width:0; }
 .pk-lbm-tools { margin-left:0; overflow-x:auto; flex-wrap:nowrap; }
 .pk-lbm-status { margin-left:0; }
-.pk-lbm-grid,.pk-maximized .pk-lbm-grid { grid-template-columns:1fr; gap:10px; scrollbar-gutter:auto; scrollbar-width:none; -ms-overflow-style:none; }
-.pk-lbm-grid::-webkit-scrollbar,.pk-maximized .pk-lbm-grid::-webkit-scrollbar { width:0; height:0; display:none; }
+.pk-lbm-grid,.pk-maximized .pk-lbm-grid { grid-template-columns:1fr; gap:10px; scrollbar-gutter:stable; }
+.pk-lbm-grid.is-virtual,.pk-maximized .pk-lbm-grid.is-virtual { display:block; }
 .pk-lbm-card { height:148px; padding:14px 12px 10px; }
 .pk-lbm-card-act span { display:none; }
 .pk-lbm-card-act { width:30px; height:30px; padding:0; }
@@ -6745,6 +6818,11 @@ body.pk-body-max .pk-crumb-pop .pk-crumb-name-wrap .pk-tag-default { font-size:1
 .pk-player-title { font-size:14px; }
  .pk-player-controls { height:calc(58px + env(safe-area-inset-bottom,0px)); padding:0 4px env(safe-area-inset-bottom,0px); gap:0; opacity:1; box-sizing:border-box; background:transparent!important; }
 #pk-player-ov #pk_p_box .pk-player-controls { bottom:38px!important; }
+#pk-player-ov.pk-mobile-media-viewer #pk_p_box:not(.pk-native-fullscreen):not(:fullscreen):not(:-webkit-full-screen) #pk_p_full { display:none!important; }
+#pk-player-ov.pk-mobile-media-viewer #pk_p_box:not(.pk-native-fullscreen):not(:fullscreen):not(:-webkit-full-screen) #pk_p_mobile_full { display:inline-flex; position:absolute; z-index:79; left:50%; top:72%; transform:translate(-50%,-50%); align-items:center; justify-content:center; gap:6px; height:36px; padding:0 14px; border:1px solid rgba(255,255,255,.12); border-radius:999px; background:rgba(34,34,34,.88); color:#fff; font-size:13px; font-weight:500; white-space:nowrap; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+#pk-player-ov.pk-mobile-media-viewer #pk_p_mobile_full svg { width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+#pk-player-ov.pk-mobile-media-viewer #pk_p_box.pk-mobile-video-ui-hidden #pk_p_mobile_full { opacity:0; visibility:hidden; pointer-events:none; }
+#pk-player-ov.pk-mobile-media-viewer #pk_p_box:fullscreen.pk-mobile-video-zoomed #pk_p_zoom_reset { display:inline-flex; position:absolute; z-index:81; top:calc(60px + env(safe-area-inset-top,0px)); right:max(12px,env(safe-area-inset-right,0px)); align-items:center; justify-content:center; min-height:34px; padding:0 14px; border:1px solid rgba(255,255,255,.16); border-radius:999px; background:rgba(34,34,34,.88); color:#fff; font-size:13px; cursor:pointer; -webkit-tap-highlight-color:transparent; }
 .pk-p-btn { width:42px; min-width:42px; height:42px; }
 .pk-player-top .pk-media-top-actions { gap:2px; }
 .pk-player-top .pk-media-top-actions .pk-p-btn { width:40px!important; min-width:40px!important; height:40px!important; margin:0!important; }
@@ -6795,8 +6873,12 @@ body.pk-body-max .pk-crumb-pop .pk-crumb-name-wrap .pk-tag-default { font-size:1
 .pk-img-ov.pk-mobile-media-viewer #pk_img_plist_tab { isolation:isolate; }
 .pk-img-ov.pk-mobile-media-viewer #pk_img_idx_txt,.pk-img-ov.pk-mobile-media-viewer #pk_img_plist_tab > svg { position:relative; z-index:1; }
 .pk-img-bar { height:52px; padding:env(safe-area-inset-top,0px) max(10px,env(safe-area-inset-right,0px)) 0 max(10px,env(safe-area-inset-left,0px)); opacity:1; box-sizing:content-box; }
+#pk-img-ov.pk-mobile-media-viewer .pk-img-bar { background:linear-gradient(to bottom,rgba(0,0,0,.7) 0%,rgba(0,0,0,.3) 60%,transparent 100%); }
+.pk-img-ov.pk-mobile-media-viewer .pk-img-title { min-width:0; flex:1 1 auto; font-size:14px; font-weight:500; letter-spacing:.5px; text-shadow:0 1px 3px rgba(0,0,0,.5); }
+#pk-img-ov.pk-mobile-media-viewer .pk-img-actions .pk-img-btn svg { width:24px; height:24px; filter:drop-shadow(0 1px 2px rgba(0,0,0,.3)); }
 .pk-img-actions { gap:2px; }
 .pk-img-btn { width:40px; height:40px; }
+#pk-img-ov.pk-mobile-media-viewer #pk_img_close { margin:0; }
 .pk-img-nav { width:44px!important; height:44px!important; opacity:.9!important; }
 .pk-img-prev { left:10px!important; }
 .pk-img-next { right:10px!important; }
@@ -6948,6 +7030,14 @@ if (normalized === undefined) {
 removeStoredConfigKey(key);
 return;
 }
+if (configCloudEditTrackingActive && !configCloudApplyingRemote) {
+try {
+if (typeof configCloudEditRecorder === 'function') configCloudEditRecorder(key, normalized);
+} catch (e) {
+configCloudEditTrackingActive = false;
+console.warn('[Config Cloud] Edit tracking failed:', e);
+}
+}
 let result;
 if (typeof GM_setValue !== 'undefined') result = GM_setValue(key, normalized);
 else {
@@ -6961,6 +7051,9 @@ return result;
 }
 function gmHas(key) { try { if (typeof GM_listValues !== 'undefined') { const keys = GM_listValues(); if (Array.isArray(keys)) return keys.includes(key); } if (typeof GM_getValue !== 'undefined') { const marker = `__pk_missing_${key}_${Date.now()}_${Math.random()}__`; return GM_getValue(key, marker) !== marker; } } catch (e) {} return false; }
 async function gmSetAsync(key, val) { const r = gmSet(key, val); if (r && typeof r.then === 'function') await r; }
+var configCloudApplyingRemote = false;
+var configCloudEditTrackingActive = false;
+var configCloudEditRecorder = null;
 const DEFAULT_VIDEO_QUALITY_MIGRATION_KEY = 'pem_default_video_quality_migration_510';
 const migrateDefaultVideoQualityPreference = () => {
 if (gmGet(DEFAULT_VIDEO_QUALITY_MIGRATION_KEY, '') === '1') return;
@@ -7435,6 +7528,10 @@ function ensureI18nReady(force=false,langOverride=''){const lang=langOverride||g
 async function ensureI18nReadyBeforeOpen(langOverride=''){const lang=langOverride||getLang();if(lang==='zh')return null;try{return await Promise.race([ensureI18nReady(false,lang),sleep(4000).then(()=>null)]);}catch(e){return null;}}
 const T_LOCAL = {
 zh: {
+  "title_crumb_scroll_help": "路径导航提示",
+  "lbl_crumb_dont_show": "不再提示",
+  "msg_crumb_scroll_desktop": "脚本中的路径导航栏可滚动查看：将鼠标移到路径栏并滚动滚轮，或用触控板双指上下滑动，即可查看并点击各级目录。鼠标侧键还可后退或前进。",
+  "msg_crumb_scroll_mobile": "脚本中的路径导航栏可左右滑动，查看并点击各级目录。",
   "title": "PikPak 增强大师",
   "str_original": "原画",
   "str_folders": "文件夹",
@@ -7806,6 +7903,8 @@ zh: {
   "tip_web_fullscreen": "网页全屏",
   "tip_exit_web_fullscreen": "退出网页全屏",
   "tip_full_screen": "全屏 [Enter]",
+  "btn_mobile_fullscreen_play": "全屏播放",
+  "btn_reset_video_zoom": "复原画面",
   "tip_star_project": "喜欢这个项目？Star 支持一下。",
   "btn_view_file": "查看文件",
   "btn_copy_text": "复制",
@@ -7956,6 +8055,8 @@ zh: {
   "lbl_keyword_filter": "排除关键词",
   "ph_keyword_filter": "排除包含的关键词，多个用逗号分隔",
   "lbl_scan_current": "对当前路径下所有项目执行文件透视",
+  "title_file_scan_help": "文件透视说明",
+  "file_scan_help_content": "查看范围：汇总所选项目或当前路径下的全部文件，在一个列表中查看文件及所在路径；文件透视不会修改或删除文件。\n\n结果筛选：扫描完成后，可用顶部“筛选”按全部、视频、音频、图片、文档、软件、压缩包、BT 种子和其他类型切换显示。切换类型只改变当前显示的结果。",
   "tip_dup": "文件查重",
   "lbl_dup_selected": "对选中的 {n} 个项目执行文件查重",
   "lbl_dup_current": "对当前路径下所有项目执行文件查重",
@@ -7978,6 +8079,8 @@ zh: {
   "label_dup_video": "视频文件 (精准匹配 + 时长相似 + 名称相似)",
   "label_dup_image": "图片文件 (精准匹配 + 名称相似)",
   "label_dup_other": "其他文件 (精准匹配 + 名称相似)",
+  "title_file_dup_help": "文件查重说明",
+  "file_dup_help_content": "勾选与保留：查重只列出可能重复的项目，不会自动删除。列表中的勾选项是待操作项；点击“一键勾选”才会按规则每组保留 1 项、勾选其余项。组内排序只改变显示顺序。删除前仍可手动调整勾选。\n\n结果需核对：精准匹配要求文件大小和内容哈希一致。时长相似、名称相似及文件夹查重属于相似判断，删除前请人工确认。",
   "btn_analyze": "文件夹分析",
   "tip_analyze": "筛选或查重文件夹",
   "btn_export": "导出目录",
@@ -7992,6 +8095,8 @@ zh: {
   "opt_ana_large": "文件夹透视",
   "lbl_analyze_selected": "对选中的 {n} 个项目执行文件夹透视",
   "lbl_analyze_current": "对当前路径下所有项目执行文件夹透视",
+  "title_folder_scan_help": "文件夹透视说明",
+  "folder_scan_help_content": "查看范围：汇总所选项目或当前路径下的全部文件夹，在列表中显示每个文件夹的汇总大小及所在路径，方便找出占用空间较大的文件夹。文件夹透视本身不会修改或删除内容。",
   "opt_ana_sim": "文件夹查重",
   "lbl_ana_sim_selected": "对选中的 {n} 个项目执行文件夹查重",
   "lbl_ana_sim_current": "对当前路径下所有项目执行文件夹查重",
@@ -8022,6 +8127,8 @@ zh: {
   "lbl_type_file": "文件",
   "ph_bl_file": "请通过“粘贴”或文件右键菜单“添加到资源管理器”导入。",
   "modal_bl_preview": "检索结果",
+  "bl_preview_help_label": "选择说明",
+  "bl_preview_help": "灰色子项已包含在选中的父文件夹内，会随父文件夹一起删除，不会重复提交。取消父文件夹勾选后，可单独选择子项。",
   "btn_bl_delete": "删除选中项",
   "modal_rename_title": "重命名",
   "modal_rename_multi_title": "批量重命名",
@@ -8062,6 +8169,7 @@ zh: {
   "tip_ext": "使用PotPlayer播放或获取播放链接 [Alt] + [E]",
   "btn_img_search": "以图搜图 [F]",
   "btn_select_all": "全选",
+  "btn_select_name": "选中主名",
   "btn_video_screenshot_locate_play": "定位播放",
   "btn_video_screenshot": "视频截帧",
   "tip_video_screenshot": "对选中的单个视频进行画面截帧 [Shift] + [F]",
@@ -8099,6 +8207,14 @@ zh: {
   "tab_sub": "字幕",
   "tab_size": "尺寸",
   "tab_more": "更多",
+  "tab_gesture": "手势",
+  "lbl_double_tap": "双击画面",
+  "opt_double_tap_pause": "双击暂停／播放",
+  "opt_double_tap_standard": "左侧后退 10 秒 · 中间暂停 · 右侧快进 10 秒",
+  "opt_double_tap_reversed": "左侧快进 10 秒 · 中间暂停 · 右侧后退 10 秒",
+  "lbl_vertical_gesture": "上下滑动",
+  "opt_vertical_brightness_left": "左侧调节亮度 · 右侧切换视频",
+  "opt_vertical_brightness_right": "右侧调节亮度 · 左侧切换视频",
   "lbl_ratio": "比例",
   "lbl_direction": "方向",
   "opt_ratio_def": "默认",
@@ -8119,6 +8235,7 @@ zh: {
   "msg_potplayer_launching": "正在唤起 PotPlayer...",
   "msg_potplayer_maybe_failed": "可能未唤起 PotPlayer，播放链接已复制，可手动粘贴到播放器。",
   "msg_vlc_launch_not_detected": "未检测到 VLC 打开，链接已复制",
+  "msg_vlc_launching": "正在打开 VLC…",
   "btn_vlc_official_download": "VLC 官网下载",
   "msg_potplayer_link_copied": "链接已复制",
   "potplayer_fix_entry": "PotPlayer 协议修复",
@@ -8290,10 +8407,11 @@ zh: {
   "desc_gopeed_setup": "1. 打开 <a href=\"https://gopeed.com/\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:var(--pk-pri);font-weight:700;text-decoration:underline;\">Gopeed</a> 设置 → 高级。\n2. 在 API 区域将通讯协议设为 TCP；本机使用通常填 IP：127.0.0.1、端口：9999。\n3. 脚本中的 Gopeed API 地址应填写为 http://IP:端口，例如 http://127.0.0.1:9999。如设置了接口令牌，请填写相同 Token；修改通讯协议、IP、端口或 Token 后，建议重启 Gopeed 再测试连接。",
   "label_abdm_config": "ABDM 设置",
   "label_abdm_url": "ABDM API 地址",
+  "label_abdm_token": "ABDM API 密钥",
   "ph_abdm_url": "http://localhost:15151",
   "label_abdm_dir": "ABDM 下载路径",
   "ph_abdm_dir": "留空则使用 ABDM 默认下载目录",
-  "desc_abdm_setup": "1. 启动 <a href=\"https://abdownloadmanager.com/\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:var(--pk-pri);font-weight:700;text-decoration:underline;\">AB Download Manager</a>。\n2. 确认 ABDM 已开启本地监听服务；默认地址通常为 http://localhost:15151。\n3. 如果修改过端口，请在脚本中填写对应地址；修改后建议重启 ABDM 再测试连接。",
+  "desc_abdm_setup": "1. 启动 <a href=\"https://abdownloadmanager.com/\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:var(--pk-pri);font-weight:700;text-decoration:underline;\">AB Download Manager</a>。\n2. 确认 ABDM 已开启本地监听服务；默认地址通常为 http://localhost:15151。\n3. 如果修改过端口，请在脚本中填写对应地址；修改后建议重启 ABDM 再测试连接。\n4. 在 ABDM 中查看 API Key，并填入脚本的 ABDM API Key；如果提示未授权，请检查两者是否一致。",
   "label_download_accel_enable": "下载加速",
   "label_download_accel_domain": "加速地址",
   "desc_download_accel_domain": "下载时使用加速地址",
@@ -8460,6 +8578,7 @@ zh: {
   "opt_keep_new": "保留最新的", "opt_keep_old": "保留最旧的",
   "opt_keep_large": "保留最大的", "opt_keep_small": "保留最小的",
   "opt_keep_short": "保留名称最短的", "opt_keep_long": "保留名称最长的",
+  "opt_keep_path_short": "保留路径最短的", "opt_keep_path_long": "保留路径最长的",
   "label_clipboard_magnet_focus": "剪贴板磁链识别",
   "desc_clipboard_magnet_focus": "回到前台时检测剪贴板磁链",
   "label_magnet_filter_settings": "磁链文件过滤",
@@ -8475,6 +8594,8 @@ zh: {
   "tip_magnet_companion_desc": "安装 PikPak Magnet Companion 后，在其他网页选中磁链即可发送到这里。",
   "btn_magnet_companion_dismiss": "不再提示",
   "msg_magnet_official_filter_save_failed": "官方智能过滤设置保存失败，请稍后重试",
+  "msg_settings_save_failed_retry": "保存失败，请重试",
+  "lbl_history_played": "播放",
   "msg_magnet_preview_desc": "已识别到磁链，可查看文件并选择需要保存的内容。",
   "msg_magnet_preview_fail": "未获取到公开预览信息，仍可继续添加。",
   "str_magnet_unknown_name": "未知资源",
@@ -8532,6 +8653,7 @@ zh: {
   "str_merging": "合并数据中...",
   "str_rendering": "渲染列表中...",
   "str_scanning": "扫描中...",
+  "str_pages_scanned": "已读取页数",
   "str_analyzing": "分析中...",
   "str_deleting": "删除中...",
   "str_saving": "保存中...",
@@ -8572,6 +8694,11 @@ zh: {
   "msg_submit_request": "正在提交请求",
   "msg_wait_server": "等待服务器处理",
   "msg_server_processing": "服务器处理中",
+  "msg_verify_restore_locations": "正在核对还原位置 {done}/{total}",
+  "msg_wait_restore_tasks": "等待服务器确认还原 {done}/{total}",
+  "msg_restore_background_pending": "还原任务仍在服务器处理中，已转为后台跟踪，请稍后刷新回收站",
+  "msg_restore_background_done": "后台还原任务已完成",
+  "msg_restore_background_failed": "后台还原任务失败，请刷新回收站核对",
   "str_jav_querying": "正在查询...",
   "msg_limit_updated": "提取次数已更新",
   "str_selected_items": "已选项目",
@@ -8742,6 +8869,9 @@ zh: {
   "msg_prune_confirm": "是否开始搜索当前列表中的空文件夹？",
   "msg_prune_none": "未发现空文件夹。",
   "msg_prune_found": "发现了 {n} 个空文件夹。\n是否立即删除？",
+  "msg_prune_found_trees": "发现 {trees} 棵空目录树，共 {folders} 个文件夹。确认后将核验并删除仍为空的目录树，是否继续？",
+  "msg_prune_changed": "候选空目录已变化，没有可安全删除的目录树",
+  "msg_prune_skipped_trees": "已跳过 {trees} 棵发生变化的目录树",
   "msg_global_warn": "即将开始全盘文件同步。\n\n文件同步后缓存到本地内存中，网页刷新前持续存在。\n\n是否继续？",
   "msg_init_scan_sel": "正在初始化选中项扫描...",
   "warn_clear_history": "确定要从历史记录中移除选中的 {n} 项吗？\n(这不会删除您的云端文件)",
@@ -8753,6 +8883,7 @@ zh: {
   "msg_unzip_fail": "解压请求失败",
   "msg_turbo_activated": "极速模式已激活：脚本已深度接管网页逻辑，确保稳定流畅。",
   "msg_ana_warn": "文件夹查重提示：判定基于算法推测，删除前请务必人工核对，以防误删。",
+  "msg_file_dup_sim_warn": "文件查重提示：时长或名称相似不代表文件相同；一键勾选可能误选，删除前请人工核对，以防误删。",
   "err_migrate_too_many": "⚠️ 选中项过多\n\n当前请求数据量 ({s}MB) 已超过服务器 4MB 的硬性限制。\n\n【解决方案】：\n请在常规目录中直接选中【文件夹】进行迁移，而不是在全盘透视模式下选中海量独立文件。",
   "msg_migrate_quota_err": "⚠️ 目标账号空间不足！\n\n系统提示：{d}\n\n是否保留迁移记录？\n(选\"是\"保留记录，清理空间后刷新页面可重试；选\"否\"则终止本次迁移)",
   "msg_migrate_err_keep": "迁移异常：\n{e}\n\n是否保留迁移记录以便稍后重试？\n(选\"否\"将清除记录，不再弹窗)",
@@ -8838,16 +8969,207 @@ zh: {
   "share_copy_suffix": "复制这段内容后打开 PikPak-App，畅享极速秒播",
   "str_success": "成功:",
   "str_upload_3": "节点2超时，尝试最后节点...",
+  "folder_merge_entry": "去重合并目录",
+  "folder_merge_entry_tip": "去重合并两个含重复项的目录",
+  "folder_merge_select_two": "请先选择两个候选项目",
+  "folder_merge_select_two_folders": "请选择两个文件夹",
+  "folder_merge_select_files_in_other_dirs": "请选择两个不同目录中的文件",
+  "folder_merge_select_same_folder_group": "请选择同一查重组中的两个文件夹",
+  "folder_merge_select_same_file_group": "请选择同一查重组中的两个文件",
+  "folder_merge_distinct_roots_required": "无法确认两个不同的来源目录",
+  "folder_merge_same_file_directory": "这两个文件位于同一目录，无需合并目录；请直接在文件查重列表中清理重复项",
+  "folder_merge_same_folder_directory": "选中的两个文件夹指向同一目录，无法与自身对比",
+  "folder_merge_parent_unavailable": "无法取得文件所属目录，请刷新文件列表后重试",
+  "folder_merge_parent_lookup_failed": "读取文件所属目录失败，请稍后重试",
+  "folder_merge_path_cycle": "目录路径存在循环",
+  "folder_merge_cannot_verify": "无法核验",
+  "folder_merge_missing_parent_info": "目录缺少上级信息",
+  "folder_merge_too_deep": "目录层级过深",
+  "folder_merge_nested_selection": "所选两项的目录存在父子包含关系",
+  "folder_merge_cannot_compare": "不能对比并合并",
+  "folder_merge_advise_file_dedupe": "请在文件查重列表中单独核对并清理重复文件",
+  "folder_merge_cannot_merge": "无法合并目录",
+  "folder_merge_cannot_verify_relation": "无法核验两项的目录关系",
+  "folder_merge_dedupe_title": "去重合并目录",
+  "folder_merge_help_label": "功能与注意事项",
+  "folder_merge_help_scope": "范围：递归扫描目录 A 和 B。从文件查重进入时，扫描的是所选文件各自的父目录及其全部子目录。",
+  "folder_merge_help_preview": "预览只列出拟清理的重复文件、拟移动的文件和需补齐的子目录；无需处理的项目不会逐项显示。",
+  "folder_merge_help_keep": "保留方向：选择保留 A 或 B，另一侧不重复的文件会移入保留目录。不同内容但同名时会追加编号保留。",
+  "folder_merge_help_cleanup": "清理依据：仅将大小相同且共同哈希一致的文件判为重复。名称或时长相似本身不会触发删除。",
+  "folder_merge_help_folders": "空目录：未保留一侧清空后的普通目录可能被清理，系统默认文件夹不会作为空目录根节点删除。",
+  "folder_merge_help_run": "执行：点击一键合并后仍需最终确认，可选择移入回收站或彻底删除。关闭运行中的进度窗口不会停止任务；暂停后可重新核对或结束整理。",
+  "folder_merge_close": "关闭",
+  "folder_merge_checking": "正在核对目录",
+  "folder_merge_note_conflicts_stay": "名称冲突或无法核对的项目将保留原位",
+  "folder_merge_paused": "目录整理已暂停",
+  "folder_merge_click_resume": "点击继续",
+  "folder_merge_running": "目录整理进行中",
+  "folder_merge_click_progress": "点击查看进度",
+  "folder_merge_checking_previous": "正在核对上次目录整理任务",
+  "folder_merge_click_view": "点击查看",
+  "folder_merge_read_failed": "目录读取失败",
+  "folder_merge_cancelled": "已取消",
+  "folder_merge_read_incomplete": "目录读取不完整",
+  "folder_merge_duplicate_path": "同一路径出现多个项目",
+  "folder_merge_reading_both": "正在读取两侧目录",
+  "folder_merge_plan_rechecking": "正在核对云端目录，以下为上次确认的计划",
+  "folder_merge_preview_expired": "预览已过期，正在重新核对两侧目录",
+  "folder_merge_progress_move": "移动",
+  "folder_merge_progress_delete": "清理",
+  "folder_merge_progress_folder": "目录",
+  "folder_merge_progress_source_check": "核对{side}",
+  "folder_merge_removing_source_tree": "正在清理{side}",
+  "folder_merge_progress_pending": "待处理",
+  "folder_merge_progress_active": "处理中",
+  "folder_merge_progress_verified": "已完成",
+  "folder_merge_verifying_moved": "正在核对移动结果",
+  "folder_merge_verifying_final": "正在核对整理结果",
+  "folder_merge_unplanned_item": "发现未纳入预览的新项目，需重新规划",
+  "folder_merge_folder_unit": "个目录",
+  "folder_merge_item_unit": "个项目",
+  "folder_merge_preview_incomplete": "预览未完成",
+  "folder_merge_source_empty_removed": "空{side} 已清理",
+  "folder_merge_completed": "目录整理完成",
+  "folder_merge_click_result": "点击查看结果",
+  "folder_merge_retry_check": "重新核对并继续",
+  "folder_merge_paused_short": "目录整理暂停",
+  "folder_merge_click_reason": "点击查看原因",
+  "folder_merge_needs_move": "需移动",
+  "folder_merge_needs_folder": "需补齐目录",
+  "folder_merge_reuse_folder": "复用目录",
+  "folder_merge_create_folder": "新建目录",
+  "folder_merge_same_hash": "哈希相同",
+  "folder_merge_same_content": "内容相同",
+  "folder_merge_keep_file": "保留",
+  "folder_merge_clean_file": "清理",
+  "folder_merge_directory_label": "目录",
+  "folder_merge_clean_path": "清理路径",
+  "folder_merge_keep_path": "保留路径",
+  "folder_merge_source_path": "来源路径",
+  "folder_merge_destination_path": "移入",
+  "folder_merge_target_path": "目标路径",
+  "folder_merge_expected_target_path": "预计目标路径",
+  "folder_merge_move_and_keep": "移动并保留",
+  "folder_merge_expand_details": "展开完整路径",
+  "folder_merge_global_scope": "跨层级比对范围",
+  "folder_merge_global_plan": "跨层级同内容文件只保留一份",
+  "folder_merge_target_duplicates": "其中{target} 原有重复项",
+  "folder_merge_old_job_recheck": "旧版合并任务需要重新核对计划",
+  "folder_merge_create_folder_failed": "目标目录创建后未核验成功",
+  "folder_merge_batch_pending": "移动批次待核验",
+  "folder_merge_rename_move": "重命名后移动",
+  "folder_merge_rename_failed": "重命名后未核验成功",
+  "folder_merge_name_exhausted": "无法分配不冲突的名称",
+  "folder_merge_manual_review": "待人工核对",
+  "folder_merge_target_exists": "目标已有",
+  "folder_merge_read_complete": "已读取完整目录",
+  "folder_merge_resume": "继续整理",
+  "folder_merge_finished": "整理完成",
+  "folder_merge_view_kept_directory": "查看目录 {side}",
+  "folder_merge_working": "整理进行中",
+  "folder_merge_organize": "一键合并",
+  "folder_merge_clean_empty_source": "清理空{side}",
+  "folder_merge_previous_stopped": "上次操作停在",
+  "folder_merge_review_then_continue": "请核对差异后继续",
+  "folder_merge_verify_unavailable": "核验目录不可用",
+  "folder_merge_verify_after_action_failed": "操作后未核验成功",
+  "folder_merge_moving_verifying": "正在移动并核验",
+  "folder_merge_closing_stops": "关闭窗口会中断后续步骤",
+  "folder_merge_nested_roots": "两侧目录存在包含关系",
+  "folder_merge_merge_forbidden": "不能执行合并",
+  "folder_merge_interrupted": "操作中断",
+  "folder_merge_reopen_verify": "请重新打开并核验",
+  "folder_merge_verified": "已核验",
+  "folder_merge_move_results": "项移动结果",
+  "folder_merge_stopped": "操作已停止",
+  "folder_merge_review_both": "请重新核对两侧目录",
+  "folder_merge_reading_again": "正在重新读取两侧目录",
+  "folder_merge_check_failed": "核对失败",
+  "folder_merge_cleanup_forbidden": "不能执行清理",
+  "folder_merge_hash_size_verified": "以下项目经过哈希和大小比对",
+  "folder_merge_choose_source_files": "勾选要删除的来源文件",
+  "folder_merge_select_all": "全选",
+  "folder_merge_invert": "反选",
+  "folder_merge_confirm_cleanup": "确认清理勾选项",
+  "folder_merge_back_to_preview": "返回差异预览",
+  "folder_merge_selected": "已选",
+  "folder_merge_select_cleanup_items": "请先勾选要清理的项目",
+  "folder_merge_verifying_cleanup": "正在逐项核验并清理",
+  "folder_merge_item_unit_short": "项",
+  "folder_merge_directory_changed": "目录已变化",
+  "folder_merge_file_changed": "文件已变化",
+  "folder_merge_file_changed_protected": "文件已变化或受保护",
+  "folder_merge_delete_incomplete": "删除未完成",
+  "folder_merge_review_remaining": "请核对剩余项目",
+  "folder_merge_cleanup_verified": "已核验清理",
+  "folder_merge_cleanup_stopped": "清理已停止",
+  "folder_merge_cleanup_not_allowed": "不能清理",
+  "folder_merge_source_not_empty": "来源目录不为空或无法确认上级目录",
+  "folder_merge_protected_source": "默认文件夹受保护，不会作为来源目录删除",
+  "folder_merge_write_locked": "该目录正在合并，请等待完成或结束整理后再修改",
+  "folder_merge_active_write_task": "所选目录有进行中的上传或离线任务，请等待完成后重新核对",
+  "folder_merge_subtree_changed": "来源文件夹内容已变化，整理已暂停，请重新核对",
+  "folder_merge_recheck_plan": "重新核对",
+  "folder_merge_end_task": "结束整理",
+  "folder_merge_end_confirm": "结束后不会继续移动或清理文件，也不会撤销已经完成的操作。若有服务器移动任务尚未核验，它仍可能稍后完成；请检查两侧目录后再开始新的整理。确定结束本次任务吗？",
+  "folder_merge_root_unavailable": "参与整理的目录已不存在或已移入回收站，本次任务无法继续",
+  "folder_merge_root_changed": "参与整理的目录位置或名称已变化，本次任务需要重新选择目录",
+  "folder_merge_task_invalidated": "本次整理已失效",
+  "folder_merge_replan_required": "原计划已不适用，请重新核对并规划",
+  "folder_merge_inflight_recheck_required": "仍有服务器移动批次待核验，不能直接重建计划",
+  "folder_merge_empty_cleanup_failed": "清理空目录未完成",
+  "folder_merge_empty_source_cleaned": "空来源目录已清理",
+  "folder_merge_organizing": "目录整理",
+  "folder_merge_other_tab_working": "另一个标签页正在整理此目录",
+  "folder_merge_view_later": "请稍后查看",
+  "folder_merge_retry_task_status": "重新核对任务状态",
+  "folder_merge_working_other_tab": "目录整理正在其他标签页运行",
+  "folder_merge_checking_both": "重新核对两侧目录",
+  "folder_merge_taken_over": "整理任务已由其他页面接管",
+  "folder_merge_move_verified": "已核验移动",
+  "folder_merge_verify_directory_incomplete": "核验目录不完整",
+  "folder_merge_cleaning": "正在清理",
+  "folder_merge_verified_duplicate_files": "个已核验的重复文件",
+  "folder_merge_deleted_still_present": "删除后核验发现文件仍在来源目录",
+  "folder_merge_empty_dir_cleanup_failed": "空目录清理未完成",
+  "folder_merge_source_changed": "来源目录状态已变化",
+  "folder_merge_recheck": "请重新核对",
+  "folder_merge_source_empty_cleanup_failed": "空来源目录清理未完成",
+  "folder_merge_moved": "已移动",
+  "folder_merge_cleaned": "清理",
+  "folder_merge_move": "移动",
+  "folder_merge_retained_differences": "未核验或发生变化的项目留在来源目录",
+  "folder_merge_other_page_took_over": "目录整理已由其他页面接管",
+  "folder_merge_view_other_page": "请在该页面查看结果",
+  "folder_merge_paused_task": "整理已暂停",
+  "folder_merge_resume_checks_cloud": "重新核对后若原计划仍有效将继续",
+  "folder_merge_view_progress": "请查看进度",
+  "folder_merge_pending_task": "已有目录整理任务待完成",
+  "folder_merge_continue_pending": "请先继续该任务",
+  "folder_merge_keep": "保留",
+  "folder_merge_move_missing": "移动非重复项",
+  "folder_merge_cleanup_exact_duplicates": "清理哈希和大小一致的重复项",
+  "folder_merge_empty_source_will_clean": "{source} 清空后会清理，系统默认文件夹除外",
+  "folder_merge_conflicts": "冲突",
+  "folder_merge_remain_here": "项会留在原处",
+  "folder_merge_closing_keeps_running": "关闭进度窗口不会停止任务",
   "lbl_done_check": "✔ 完成"
 }
 };
 
+let cachedStringsLang = '';
+let cachedStringsRemote = null;
+let cachedStringsValue = null;
 function getStrings() {
 const lang = getLang();
+const remotePack = pkRemoteI18n && pkRemoteI18n.lang === lang ? pkRemoteI18n : null;
+if (cachedStringsValue && cachedStringsLang === lang && cachedStringsRemote === remotePack) return cachedStringsValue;
 const base = T_LOCAL.zh || {};
 const local = T_LOCAL[lang] || {};
-const remote = pkRemoteI18n && pkRemoteI18n.lang === lang ? pkRemoteI18n.data : null;
-return mergeI18nPack(mergeI18nPack(base, remote), local);
+cachedStringsLang = lang;
+cachedStringsRemote = remotePack;
+cachedStringsValue = mergeI18nPack(mergeI18nPack(base, remotePack ? remotePack.data : null), local);
+return cachedStringsValue;
 };
 
 const EN_COUNT_SINGULAR_WORDS = Object.freeze({
@@ -9081,6 +9403,12 @@ memoryCapturedToken = '';
 
 function purgeAllCachesOnLogout() {
 resetHeaderCache();
+if (typeof S !== 'undefined' && S) {
+if (S.shareParseInsightAbortController) S.shareParseInsightAbortController.abort();
+if (S.shareParseFolderCache) S.shareParseFolderCache.clear();
+if (S.shareParseInsightResultCache) S.shareParseInsightResultCache.clear();
+if (S.shareParseInsightScanSessions) S.shareParseInsightScanSessions.clear();
+}
 if (typeof globalCache !== 'undefined') globalCache.clear();
 if (typeof globalLineageMap !== 'undefined') globalLineageMap.clear();
 if (typeof globalParentIndex !== 'undefined') globalParentIndex.clear();
@@ -9612,7 +9940,7 @@ throw invalidResponse;
 if (data.files) {
 const validFiles = data.files.filter(f => trashed ? f.trashed : !f.trashed).map(f => minifyFile(f, isBackground));
 all.push(...validFiles);
-if (onProgress) onProgress(all.length);
+if (onProgress) onProgress(all.length, validFiles);
 }
 
 next = data.next_page_token;
@@ -9753,7 +10081,129 @@ if (!recovered) {
 throw lastErr;
 }
 
-async function apiAction(action, data) {
+function folderMergeWriteLockError() {
+const error = new Error(getStrings().folder_merge_write_locked);
+error.code = 'FOLDER_MERGE_WRITE_LOCKED';
+return error;
+}
+
+function isFolderMergeWriteLockError(error) {
+return !!error && (error.code === 'FOLDER_MERGE_WRITE_LOCKED' || String(error.message || error).includes(getStrings().folder_merge_write_locked));
+}
+
+async function assertFolderMergeWriteAllowed(ids, mergeJobId = '') {
+let job;
+try { job = JSON.parse(gmGet('pk_folder_merge_active_job', 'null')); } catch (error) { return; }
+if (!job || !['running', 'paused'].includes(job.state) || !Array.isArray(job.roots)) return;
+if (mergeJobId && mergeJobId === job.id) return;
+const roots = new Set(job.roots.map(root => String(root.id || '')).filter(Boolean));
+const supplied = (Array.isArray(ids) ? ids : [ids]).map(id => String(id || ''));
+const targets = [...new Set(supplied.filter(id => id && id !== 'root'))];
+if (!targets.length) {
+if (supplied.includes('root')) return;
+throw folderMergeWriteLockError();
+}
+const parents = new Map();
+for (const target of targets) {
+let id = target;
+const visited = new Set();
+for (let depth = 0; id && id !== 'root' && depth < 100; depth++) {
+if (roots.has(id)) throw folderMergeWriteLockError();
+if (visited.has(id)) throw folderMergeWriteLockError();
+visited.add(id);
+if (!parents.has(id)) {
+const item = await apiGet(id);
+if (!Object.prototype.hasOwnProperty.call(item, 'parent_id')) throw folderMergeWriteLockError();
+parents.set(id, String(item.parent_id || ''));
+}
+id = parents.get(id);
+}
+if (id && id !== 'root') throw folderMergeWriteLockError();
+}
+}
+
+async function resolveDefaultOfflineFolderForMerge() {
+let job;
+try { job = JSON.parse(gmGet('pk_folder_merge_active_job', 'null')); } catch (error) { return; }
+if (!job || !['running', 'paused'].includes(job.state)) return;
+const roots = await apiList('', 1000);
+if (!Array.isArray(roots) || roots._pkNotFound) throw folderMergeWriteLockError();
+const folder = roots.find(item => item.kind === 'drive#folder' && item.name === CONF.SYSTEM_FOLDER_NAME);
+if (!folder?.id) throw folderMergeWriteLockError();
+await assertFolderMergeWriteAllowed([folder.id]);
+}
+
+async function assertNoActiveFolderMergeTasks(mergeRoots, runtimeState) {
+const rootIds = new Set((mergeRoots || []).map(root => String(root.id || '')).filter(Boolean));
+if (!rootIds.size) return;
+let rootItems = null;
+const defaultFolder = async name => {
+if (!rootItems) {
+rootItems = await apiList('', 1000);
+if (!Array.isArray(rootItems) || rootItems._pkNotFound) throw new Error(getStrings().folder_merge_active_write_task);
+}
+return String(rootItems.find(item => item.kind === 'drive#folder' && item.name === name)?.id || '');
+};
+const ancestry = new Map();
+const inside = async targetId => {
+let id = String(targetId || '');
+const visited = new Set();
+for (let depth = 0; id && id !== 'root' && depth < 100; depth++) {
+if (rootIds.has(id)) return true;
+if (visited.has(id)) throw new Error(getStrings().folder_merge_active_write_task);
+visited.add(id);
+if (!ancestry.has(id)) {
+const item = await apiGet(id);
+if (!item || !Object.prototype.hasOwnProperty.call(item, 'parent_id')) throw new Error(getStrings().folder_merge_active_write_task);
+ancestry.set(id, String(item.parent_id || ''));
+}
+id = ancestry.get(id);
+}
+if (id && id !== 'root') throw new Error(getStrings().folder_merge_active_write_task);
+return false;
+};
+const pendingUploads = (runtimeState.uploadTasks || []).filter(task => task && !['DONE', 'ERROR', 'CANCELED', 'CANCELLED'].includes(String(task.status || '').toUpperCase()));
+for (const task of pendingUploads) {
+const targetId = task.parentId && task.parentId !== 'root' && task.parentId !== 'upload_root' ? String(task.parentId) : await defaultFolder('My Upload');
+if (!targetId || await inside(targetId)) throw new Error(getStrings().folder_merge_active_write_task);
+}
+for (const record of runtimeState.cloudTargetWatches?.values() || []) {
+if (!record || record.finished || record.taskType && record.taskType !== 'offline' || ['PHASE_TYPE_COMPLETE', 'PHASE_TYPE_ERROR'].includes(String(record.terminalPhase || '').toUpperCase())) continue;
+const targetId = String(record.targetId || record.requestedTargetId || (record.defaultDownload ? await defaultFolder(CONF.SYSTEM_FOLDER_NAME) : ''));
+if (!targetId || await inside(targetId)) throw new Error(getStrings().folder_merge_active_write_task);
+}
+const phases = encodeURIComponent(JSON.stringify({ phase: { in: 'PHASE_TYPE_UNKNOW,PHASE_TYPE_PENDING,PHASE_TYPE_RUNNING,PHASE_TYPE_PAUSED' } }));
+for (const type of ['offline', 'upload']) {
+let token = '';
+let finished = false;
+for (let page = 0; page < 30; page++) {
+const url = `https://api-drive.mypikpak.com/drive/v1/tasks?type=${type}&limit=100&filters=${phases}&with_reference_resource=true&_t=${Date.now()}${token ? `&page_token=${encodeURIComponent(token)}` : ''}`;
+const response = await fetch(url, { headers: getHeaders() });
+if (!response.ok) throw new Error(getStrings().folder_merge_active_write_task);
+const data = await response.json();
+if (!Array.isArray(data.tasks)) throw new Error(getStrings().folder_merge_active_write_task);
+for (const task of data.tasks) {
+const phase = String(task.phase || '').toUpperCase();
+if (phase.includes('COMPLETE') || phase.includes('ERROR')) continue;
+let targetId = String(task.parent_id || task.parentId || task.reference_resource?.parent_id || '');
+if (!targetId && task.file_id) {
+const file = await apiGet(task.file_id).catch(() => null);
+targetId = String(file?.parent_id || '');
+}
+if (!targetId) targetId = await defaultFolder(type === 'offline' ? CONF.SYSTEM_FOLDER_NAME : 'My Upload');
+if (!targetId || await inside(targetId)) throw new Error(getStrings().folder_merge_active_write_task);
+}
+token = String(data.next_page_token || '');
+if (!token) { finished = true; break; }
+}
+if (!finished) throw new Error(getStrings().folder_merge_active_write_task);
+}
+}
+
+async function apiAction(action, data, mergeJobId = '') {
+const pathTarget = String(action || '').match(/^\/([^/?]+)/)?.[1];
+const targets = [pathTarget && !pathTarget.startsWith('batch') ? pathTarget : '', data?.id, data?.file_id, data?.parent_id, data?.to?.parent_id, ...(Array.isArray(data?.ids) ? data.ids : [])];
+await assertFolderMergeWriteAllowed(targets, mergeJobId);
 const method = action.includes('batch') ? 'POST' : 'PATCH';
 const res = await fetch(`https://api-drive.mypikpak.com/drive/v1/files${action}`, { method: method, headers: getHeaders(), body: JSON.stringify(data) });
 
@@ -10218,6 +10668,8 @@ return out.join(' / ') || fallback;
 }
 
 async function apiAddOfflineTask(url, parentId = '', extraParams = {}) {
+if (parentId) await assertFolderMergeWriteAllowed([parentId]);
+else await resolveDefaultOfflineFolderForMerge();
 const apiUrl = `https://api-drive.mypikpak.com/drive/v1/files`;
 
 const payload = {
@@ -10464,6 +10916,7 @@ return normalizeMagnetResourceResponse(await res.json(), link);
 }
 
 async function apiCreateMagnetFolder(parentId, name) {
+await assertFolderMergeWriteAllowed([parentId || 'root']);
 const safeName = sanitizeMagnetDriveName(name, getStrings().str_magnet_unknown_name);
 const res = await fetch('https://api-drive.mypikpak.com/drive/v1/files', {
 method: 'POST',
@@ -10532,6 +10985,7 @@ objProvider: { provider: 'UPLOAD_TYPE_UNKNOWN' }
 let lastError = null;
 for (let attempt = 0; attempt < 3; attempt++) {
 try {
+await assertFolderMergeWriteAllowed([parentId || 'root']);
 const res = await fetch('https://api-drive.mypikpak.com/drive/v1/files', {
 method: 'POST',
 headers: getHeaders(),
@@ -10572,7 +11026,7 @@ throw unavailable;
 return created;
 } catch (e) {
 lastError = e;
-if (e && e.code === 'MAGNET_CONTENT_UNAVAILABLE') throw e;
+ if (e && (e.code === 'MAGNET_CONTENT_UNAVAILABLE' || isFolderMergeWriteLockError(e))) throw e;
 const status = Number(e && e.status || 0);
 if (attempt < 2 && (!status || status === 429 || status >= 500)) await sleep(700 * (attempt + 1));
 else throw e;
@@ -10658,8 +11112,9 @@ if (notify) notify(L.msg_magnet_instant_partial.replace('{ok}', String(createdFi
 } else if (createdFiles.length) {
 if (notify) notify(formatCount(L.msg_magnet_instant_success, { n: createdFiles.length }), 'success');
 } else {
-const unavailableOnly = failed.length && failed.every(entry => entry.error && entry.error.code === 'MAGNET_CONTENT_UNAVAILABLE');
-if (notify) notify(recordedSkippedCount > 0 && !failed.length && unavailableCount === 0 ? L.msg_magnet_recorded_skip_all : (unavailableOnly ? L.msg_magnet_instant_unavailable : L.msg_magnet_instant_failed), 'error');
+ const locked = failed.some(entry => isFolderMergeWriteLockError(entry.error));
+ const unavailableOnly = failed.length && failed.every(entry => entry.error && entry.error.code === 'MAGNET_CONTENT_UNAVAILABLE');
+ if (notify) notify(locked ? L.folder_merge_write_locked : recordedSkippedCount > 0 && !failed.length && unavailableCount === 0 ? L.msg_magnet_recorded_skip_all : (unavailableOnly ? L.msg_magnet_instant_unavailable : L.msg_magnet_instant_failed), locked ? 'warning' : 'error');
 }
 if (createdFiles.length) {
 if (typeof updateQuotaUIBridge === 'function') {
@@ -11043,14 +11498,17 @@ return Number.isFinite(count) ? Math.max(0, Math.floor(count)) : 0;
 const folders = toCount(stats.folders);
 const files = toCount(stats.files);
 const currentConcurrency = toCount(stats.currentConcurrency);
+const showScanDetails = options.showScanDetails || stats.discoveredFolders !== undefined || stats.pagesRead !== undefined;
+const folderCountText = showScanDetails ? `${folders}/${Math.max(folders, toCount(stats.discoveredFolders))}` : String(folders);
 const folderText = typeof options.folderText === 'function'
-? options.folderText(folders)
-: (options.folderText || `${options.label || L.loading || L.str_scanning} ${folders} ${formatI18nUnit(L.unit_folders, folders)}`);
+? options.folderText(folderCountText, folders)
+: (options.folderText || `${options.label || L.loading || L.str_scanning} ${folderCountText} ${formatI18nUnit(L.unit_folders, folders)}`);
 const parts = [
 folderText,
 `${L.str_files}: ${files}`,
 `${L.str_speed}: ${currentConcurrency}`
 ];
+if (showScanDetails) parts.splice(1, 0, `${L.str_pages_scanned}: ${toCount(stats.pagesRead)}`);
 if (options.hits !== undefined) parts.push(`${L.str_hits}: ${toCount(options.hits)}`);
 let text = parts.join(' | ');
 if (options.title) text = `${options.title}\n${text}`;
@@ -11074,6 +11532,8 @@ let terminalError = null;
 const stats = {
 folders: 0,
 files: 0,
+discoveredFolders: roots.length,
+pagesRead: 0,
 retries: 0,
 cacheHits: 0,
 failedFolders: 0,
@@ -11121,6 +11581,7 @@ inFlight.add(current.id);
 let requestStartedAt = 0;
 try {
 let files = [];
+let reportedFolders = 0;
 const folderId = current.id === 'root' ? '' : (current.id || '');
 let cacheHit = false;
 
@@ -11150,7 +11611,15 @@ signal,
 force: preferFresh,
 background: typeof background === 'function' ? background() : background === true,
 name: current.name,
-lineage: current.lineage || []
+lineage: current.lineage || [],
+onProgress: (_count, pageItems) => {
+if (signal && signal.aborted) return;
+stats.pagesRead++;
+const pageFolders = (Array.isArray(pageItems) ? pageItems : []).filter(item => item && item.kind === 'drive#folder').length;
+reportedFolders += pageFolders;
+stats.discoveredFolders += pageFolders;
+emitProgress(true);
+}
 });
 isFromNetwork = preferFresh || !cacheHit;
 if (typeof scannedFolderIds !== 'undefined') scannedFolderIds.add(folderId);
@@ -11189,6 +11658,7 @@ if (signal && signal.aborted) return;
 }
 
 if (onFolder) onFolder(current, files, nextSubFolders);
+stats.discoveredFolders += Math.max(0, nextSubFolders.length - reportedFolders);
 queue.push(...nextSubFolders);
 stats.folders++;
 
@@ -12246,9 +12716,10 @@ GM_xmlhttpRequest({
 method,
 url,
 data: method === 'GET' || body === null || body === undefined ? undefined : JSON.stringify(body),
-headers: { 'Content-Type': 'application/json' },
+headers: { 'Content-Type': 'application/json', ...(String(options.token ?? gmGet('pk_abdm_token', '')).trim() ? { 'X-API-Key': String(options.token ?? gmGet('pk_abdm_token', '')).trim() } : {}) },
 timeout: Number(options.timeout || CONF.abdmRequestTimeout) || CONF.abdmRequestTimeout,
 onload: (r) => {
+if (options.authProbe && r.status !== 401 && r.status !== 403) { resolveReq(r.responseText || ''); return; }
 if (r.status < 200 || r.status >= 300) {
 const err = new Error('HTTP ' + r.status);
 err.status = r.status;
@@ -12263,12 +12734,9 @@ ontimeout: () => rejectReq(new Error('Timeout'))
 });
 }
 
-async function testAbdmConnection(apiUrl, timeout = 3000) {
-try {
-return await abdmApiRequest('/queues', null, { apiUrl, method: 'GET', timeout });
-} catch (e) {
-return await abdmApiRequest('/', null, { apiUrl, method: 'GET', timeout });
-}
+async function testAbdmConnection(apiUrl, timeout = 3000, token = '') {
+await abdmApiRequest('/queues', null, { apiUrl, method: 'GET', timeout, token });
+return abdmApiRequest('/start-headless-download', {}, { apiUrl, method: 'POST', timeout, token, authProbe: true });
 }
 
 function classifyGopeedError(err, createPhase = false) {
@@ -12521,7 +12989,7 @@ const folder = buildAbdmDownloadFolder(task.downloadDir, task.relativePath);
 const payload = {
 downloadSource: {
     link: task.url,
-    headers: {}
+    headers: task.headers
 },
 name: task.fileName
 };
@@ -12531,7 +12999,7 @@ await abdmApiRequest('/start-headless-download', payload, { apiUrl, method: 'POS
 successCount++;
 } catch (err) {
 const info = classifyAbdmError(err, true);
-failedFiles.push(`${task.fileName} ${L.str_aria2_rpc_err}`);
+failedFiles.push(`${task.fileName} ${L.str_aria2_rpc_err}: ${err.message || err}`);
 if (info.fatal) {
     fatalError = info.message;
     tasks.slice(i + 1).forEach(t => failedFiles.push(`${t.fileName} ${L.str_aria2_aborted}`));
@@ -12571,6 +13039,7 @@ const S = {
 path: (globalSavedState && globalSavedState.path) ? [...globalSavedState.path] : [{ id: '', name: L.btn_nav_home }],
 items: [], itemMap: new Map(), display: [], sel: new Set(), selMode: 'explicit', selEx: new Set(),
 mobileSelectionMode: false,
+mobileSelectionHistoryClosing: false,
 _mobileSelectionHeaderSyncing: false,
 mobileSelectionScopeKey: '',
 mobileSuppressClickId: '',
@@ -12686,6 +13155,9 @@ linkBookmarkSearch: '',
 linkBookmarkSearchDraft: '',
 linkBookmarkFolderPage: 1,
 linkBookmarkLinkPage: 1,
+linkBookmarkScrollToLinkIndex: null,
+linkBookmarkLinkScrollKey: '',
+linkBookmarkScrollToFolderIndex: null,
 linkBookmarkFolderPageSize: 3,
 linkBookmarkLinkPageSize: 1,
 linkBookmarkLinkPageFitKey: '',
@@ -12708,6 +13180,8 @@ shareParseItems: [],
 shareParseDisplay: [],
 shareParseItemMap: new Map(),
 shareParseFolderCache: new Map(),
+shareParseInsightResultCache: new Map(),
+shareParseInsightScanSessions: new Map(),
 shareParsePath: [],
 shareParseCurParentId: '',
 shareParseNextPageToken: '',
@@ -13147,6 +13621,10 @@ const nextSeq = finalMode === 'push' && (!curNav || curNav.sig !== nav.sig) ? S.
 const finalSeq = finalMode === 'push' ? nextSeq : (curNav && Number.isFinite(curNav.seq) ? curNav.seq : nextSeq);
 const finalNav = { ...nav, seq: finalSeq };
 const nextState = { ...curState, __pkPemBrowserNav: 1, pkNav: finalNav };
+if (!same) {
+delete nextState.__pkPemMobileSearch;
+delete nextState.__pkPemMobileSelection;
+}
 try {
 history[finalMode === 'push' ? 'pushState' : 'replaceState'](nextState, '', location.href);
 S.browserNavInitDone = true;
@@ -13808,7 +14286,7 @@ const frozenPathBeforeExit = frozenBucketBeforeExit && Array.isArray(frozenBucke
 const mobileTransientBack = isMobileManagerEnvironment() && (selectionActive || virtualActive);
 
 if (selectionActive) {
-    exitMobileSelectionMode(true);
+    exitMobileSelectionMode(true, true);
 } else if (virtualActive) {
     await S.exitVirtualNavMode();
 } else if (localSearchActive) {
@@ -13990,6 +14468,14 @@ if (direction <= 0 && isLocalSearchBackActive()) {
 }
 if (isMobileManagerEnvironment() && (S.mobileSelectionMode || S.isStrictVirtualNavMode())) {
     return await S.consumeMobileBrowserBack(nav, targetSeq);
+}
+if (S.uploadMode && nav.type === 'drive' && S.navBuckets[nav.bucket] && Array.isArray(nav.path) && nav.path.length) {
+const targetPath = S.cloneNavPath(nav.path);
+S.syncInternalNavStackFromBrowser(nav.bucket, targetPath, direction);
+S.browserNavSeq = targetSeq;
+S.browserNavSig = nav.sig || `drive|${nav.bucket}|${S.getNavPathSig(targetPath)}`;
+switchTab(nav.bucket, targetPath);
+return true;
 }
 if (nav.type === 'drive' && await S.handleMobileCrossBucketBrowserBack(nav, targetSeq)) return true;
 if (nav.type === 'drive') {
@@ -14745,6 +15231,16 @@ return id;
 }
 };
 pkState = S;
+let durationViewTimer = null;
+S.refreshDurationView = () => {
+if (durationViewTimer) clearTimeout(durationViewTimer);
+durationViewTimer = setTimeout(() => {
+durationViewTimer = null;
+if (pkState !== S) return;
+if (S.sort === 'duration' && !S.loading && !S.scanning) refresh();
+else renderVisible();
+}, 250);
+};
 
 function isLocalSearchBackActive() {
 if (S.mobileSelectionMode || S.isStrictVirtualNavMode()) return false;
@@ -14815,6 +15311,18 @@ S.lastSelIdx = -1;
 S.activeId = null;
 }
 if (UI && UI.win) UI.win.classList.remove('pk-mobile-selection-mode');
+}
+
+const isMobileSelectionHistoryState = (state = history.state) => !!(
+state && typeof state === 'object' && state.__pkPemMobileSelection === 1
+);
+
+function armMobileSelectionHistory() {
+if (!isMobileManagerEnvironment() || isMobileSelectionHistoryState()) return;
+try {
+const currentState = history.state && typeof history.state === 'object' ? history.state : {};
+history.pushState({ ...currentState, __pkPemMobileSelection: 1 }, '', location.href);
+} catch (e) {}
 }
 
 function enforceMobileBrowseSelectionInvariant() {
@@ -14894,6 +15402,7 @@ return true;
 
 function syncMobileSelectionModeFromCurrentSelection(preferredActiveId = null) {
 if (!isMobileManagerEnvironment()) return false;
+const wasSelectionMode = S.mobileSelectionMode;
 const selectedIds = S.getSelectedIds();
 if (!selectedIds.length) {
 if (!S.mobileSelectionMode) {
@@ -14908,6 +15417,7 @@ return false;
 S.mobileContextSelectionActive = false;
 S.mobileContextSelectionId = '';
 S.mobileSelectionMode = true;
+if (!wasSelectionMode) armMobileSelectionHistory();
 S.mobileSelectionScopeKey = getMobileSelectionScopeKey();
 const preferredId = preferredActiveId && selectedIds.includes(preferredActiveId) ? preferredActiveId : null;
 const currentId = S.activeId && selectedIds.includes(S.activeId) ? S.activeId : null;
@@ -14929,6 +15439,7 @@ resetMobileSelectionState(true);
 function enterMobileSelectionMode(id, displayIndex = -1) {
 if (!isMobileManagerEnvironment() || !id) return false;
 S.mobileSelectionMode = true;
+armMobileSelectionHistory();
 S.mobileSelectionScopeKey = getMobileSelectionScopeKey();
 S.setAllSelection(false);
 S.setSelected(id, true);
@@ -14944,13 +15455,17 @@ updateStat();
 return true;
 }
 
-function exitMobileSelectionMode(render = true) {
+function exitMobileSelectionMode(render = true, skipHistory = false) {
 if (!S.mobileSelectionMode && S.getSelectedCount() === 0) return false;
 resetMobileSelectionState(true);
 S._forceViewportRowReset = true;
 if (render) {
 renderList();
 updateStat();
+}
+if (!skipHistory && isMobileSelectionHistoryState()) {
+S.mobileSelectionHistoryClosing = true;
+try { history.back(); } catch (e) { S.mobileSelectionHistoryClosing = false; }
 }
 return true;
 }
@@ -15177,7 +15692,7 @@ el.style.forcedColorAdjust = 'none';
 
 el.addEventListener('wheel', (e) => {
 e.stopPropagation();
-const scrollTarget = e.target.closest('.pk-vp, .pk-modal, #pk-rn-vp, .pk-prev-list, textarea, .pk-scroll');
+const scrollTarget = e.target.closest('.pk-vp, .pk-lbm-grid, .pk-lbm-folder-list, .pk-modal, #pk-rn-vp, .pk-prev-list, textarea, .pk-scroll');
 if (!scrollTarget) { e.preventDefault(); return; }
 const st = scrollTarget.scrollTop;
 const sh = scrollTarget.scrollHeight;
@@ -15193,7 +15708,8 @@ if (e.cancelable) e.preventDefault();
 
 const mkLbl = (id, txt, shortTxt, tip) => {
 const tipAttr = tip ? ` data-pk-tip="${tip}"` : '';
-return `<label class="pk-dup-chk"${tipAttr}><input type="checkbox" id="${id}" checked> <span class="pk-txt-long">${txt}</span><span class="pk-txt-short">${shortTxt}</span></label>`;
+const checkedAttr = id === 'pk-chk-hash' ? ' checked' : '';
+return `<label class="pk-dup-chk"${tipAttr}><input type="checkbox" id="${id}"${checkedAttr}> <span class="pk-txt-long">${txt}</span><span class="pk-txt-short">${shortTxt}</span></label>`;
 };
 
 const savedTheme = gmGet('pk_theme', 'auto');
@@ -15650,6 +16166,7 @@ ${CONF.icons.invert}
 
 <div class="pk-ctx-item" id="ctx-open">${ctxIcons.open} ${L.ctx_open}</div>
 <div class="pk-ctx-item" id="ctx-ext-play" style="display:none;">${CONF.icons.ext} ${L.btn_ext}</div>
+<div class="pk-ctx-item" id="ctx-share-parse-locate" style="display:none;">${ctxIcons.locate} ${L.ctx_locate}</div>
 <div class="pk-ctx-item" id="ctx-star">${ctxIcons.star} ${L.ctx_star}</div>
 <div class="pk-ctx-item" id="ctx-property">${ctxIcons.info} ${L.ctx_property}</div>
 <div class="pk-ctx-item" id="ctx-locate" style="display:none;">${ctxIcons.locate} ${L.ctx_locate}</div>
@@ -16050,6 +16567,8 @@ btnAnaSelect: (function() {
 const host = el.querySelector('#pk-ana-tools-host');
 const parent = el.querySelector('#pk-search-path-con');
 const b = document.createElement('button'); b.className = 'pk-ana-select-btn'; b.id = 'pk-ana-select-btn'; b.style.marginRight = '4px';
+b.setAttribute('aria-label', L.btn_ana_select || '');
+b.setAttribute('data-pk-tip', L.btn_ana_select || '');
 b.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg> <span>${L.btn_ana_select}</span>`;
 if (host) host.appendChild(b);
 else if (parent) parent.parentNode.insertBefore(b, parent);
@@ -16059,6 +16578,8 @@ btnAnaSort: (function() {
 const host = el.querySelector('#pk-ana-tools-host');
 const parent = el.querySelector('#pk-search-path-con');
 const b = document.createElement('button'); b.className = 'pk-ana-select-btn'; b.id = 'pk-ana-sort-btn';
+b.setAttribute('aria-label', L.btn_in_group_sort || '');
+b.setAttribute('data-pk-tip', L.btn_in_group_sort || '');
 b.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline></svg> <span>${L.btn_in_group_sort}</span>`;
 if (host) host.appendChild(b);
 else if (parent) parent.parentNode.insertBefore(b, parent);
@@ -16226,10 +16747,12 @@ const isMobileSearchHistoryState = (state = history.state) => !!(
 state && typeof state === 'object' && state[MOBILE_SEARCH_HISTORY_KEY] === 1
 );
 const armMobileSearchHistory = () => {
-if (isMobileSearchHistoryState()) return true;
 try {
 const curState = history.state && typeof history.state === 'object' ? history.state : {};
-history.pushState({ ...curState, [MOBILE_SEARCH_HISTORY_KEY]: 1 }, '', location.href);
+const baseState = { ...curState };
+delete baseState[MOBILE_SEARCH_HISTORY_KEY];
+if (isMobileSearchHistoryState()) history.replaceState(baseState, '', location.href);
+history.pushState({ ...baseState, [MOBILE_SEARCH_HISTORY_KEY]: 1 }, '', location.href);
 return true;
 } catch (e) {
 return false;
@@ -16292,14 +16815,23 @@ UI.searchInput.select?.();
 }
 };
 const handleMobileSearchPopState = (e) => {
-const targetIsSearchState = isMobileSearchHistoryState(e && e.state);
-if (mobileSearchHistoryClosing) {
+if (!mobileSearchHistoryClosing && !isMobileSearchExpanded()) return false;
 mobileSearchHistoryClosing = false;
-if (!targetIsSearchState && mobileSearchExpanded) setMobileSearchExpanded(false, false, true);
-return true;
+if (mobileSearchExpanded) setMobileSearchExpanded(false, false, true);
+const landedNav = S.getBrowserNavPayload(e && e.state);
+const landedRoot = landedNav ? S.getBrowserOverlayRootNav(landedNav) : null;
+const currentNav = S.getCurrentBrowserNavPayloadForGuard();
+if (currentNav && (!landedRoot || landedRoot.sig !== currentNav.sig)) {
+const curState = history.state && typeof history.state === 'object' ? history.state : {};
+const nextNav = { ...currentNav, seq: Math.max(S.browserNavSeq, Number(landedNav && landedNav.seq) || 0) + 1 };
+const nextState = { ...curState, __pkPemBrowserNav: 1, pkNav: nextNav };
+delete nextState[MOBILE_SEARCH_HISTORY_KEY];
+try {
+history.pushState(nextState, '', location.href);
+S.browserNavSeq = nextNav.seq;
+S.browserNavSig = nextNav.sig;
+} catch (err) {}
 }
-if (!isMobileSearchExpanded() || targetIsSearchState) return false;
-setMobileSearchExpanded(false, false, true);
 return true;
 };
 window.__pkSetMobileSearchExpanded = setMobileSearchExpanded;
@@ -19369,7 +19901,7 @@ return gr.right > fr.right + tol || gr.left < fr.left - tol || requiredGroupWidt
 const bars = [el.querySelector('#pk-top-bar'), UI.actionBar, UI.trashBar, el.querySelector('.pk-link-bookmark-mode .pk-lbm-toolbar')].filter(isVisible);
 for (const bar of bars) {
 const br = readRect(bar);
-const children = Array.from(bar.children).filter(child => isVisible(child) && !isAutoHideOverflowIgnored(child));
+const children = Array.from(bar.children).flatMap(child => readStyle(child).display === 'contents' ? Array.from(child.children) : [child]).filter(child => isVisible(child) && !isAutoHideOverflowIgnored(child));
 for (const child of children) {
 const cr = readRect(child);
 if (cr.right > br.right + tol || cr.left < br.left - tol) return { toolbar: true, footer: isFooterActionsOverflow() };
@@ -20450,6 +20982,10 @@ Array.from(source.content.childNodes).forEach(node => appendSafeNode(target, nod
 }
 
 function showAlert(msg, title = L.title_alert, options = {}) {
+if (isFolderMergeWriteLockError(msg)) {
+showToast(getStrings().folder_merge_write_locked, 'warning');
+return Promise.resolve();
+}
 return new Promise((resolve) => {
 const renderDownloaderSetup = options && options.renderDownloaderSetup === true;
 const m = showModal(`
@@ -20488,6 +21024,10 @@ return showAlert(msg, title, { renderDownloaderSetup: true });
 }
 
 function showConfirm(msg, title = L.title_confirm, options = {}) {
+if (isFolderMergeWriteLockError(msg)) {
+showToast(getStrings().folder_merge_write_locked, 'warning');
+return Promise.resolve(false);
+}
 return new Promise((resolve) => {
 const m = showModal(`
 <h3 style="border:none; margin-bottom:16px; font-size:18px; font-weight:700; color:var(--pk-fg);">${title}</h3>
@@ -20610,13 +21150,17 @@ const duplicateText = opt.duplicateText || L.err_name_exists;
 const duplicateCheck = typeof opt.duplicateCheck === 'function'
 ? opt.duplicateCheck
 : (v) => S.items.some(item => item.name === v && item.name !== val);
+const renameKind = opt.renameKind || '';
+const expandableNameInput = !!(renameKind || opt.adaptiveNameInput);
 
 const m = showModal(`
 <h3 style="border:none; margin-bottom:24px; font-size:18px; font-weight:700; color:var(--pk-fg);">${cleanTitle}</h3>
 <div style="position:relative;">
+${expandableNameInput ? `<textarea id="prm_input" rows="1" wrap="soft" spellcheck="false" style="display:block; width:100%; height:44px; min-height:44px; padding:10px 12px; border:2px solid var(--pk-bd); border-radius:8px; background:var(--pk-bg); color:var(--pk-fg); font-family:Arial,sans-serif; font-size:15px; font-weight:600; line-height:1.5; outline:none; resize:none; overflow-y:hidden; overflow-wrap:anywhere; box-sizing:border-box;">${esc(val)}</textarea>` : `
 <input type="text" id="prm_input" value="${esc(val)}"
-    style="width:100%; height:44px; padding:0 12px; border:2px solid var(--pk-bd); border-radius:8px; background:var(--pk-bg); color:var(--pk-fg); font-size:15px; font-weight:600; outline:none; transition:border-color 0.2s; box-sizing:border-box;">
+    style="width:100%; height:44px; padding:0 12px; border:2px solid var(--pk-bd); border-radius:8px; background:var(--pk-bg); color:var(--pk-fg); font-size:15px; font-weight:600; outline:none; transition:border-color 0.2s; box-sizing:border-box;">`}
 <div style="position:absolute; top:0; transform:translateY(-50%); left:10px; background:var(--pk-bg); padding:0 5px; font-size:11px; color:var(--pk-pri); font-weight:bold; line-height:1;">${title}</div>
+${renameKind ? `<div style="display:flex; justify-content:flex-end; gap:8px; margin-top:8px;">${renameKind === 'file' ? `<button type="button" id="prm_select_name" class="pk-btn" style="min-height:36px; padding:0 10px;">${L.btn_select_name}</button>` : ''}<button type="button" id="prm_select_all" class="pk-btn" style="min-height:36px; padding:0 10px;">${L.btn_select_all}</button></div>` : ''}
 <div id="prm_err" class="pk-input-err-msg" style="color:#ff4d4f; font-size:12px; margin-top:8px; min-height:18px; visibility:hidden; font-weight:500;">${esc(duplicateText)}</div>
 </div>
 <div class="pk-modal-act" style="margin-top:15px; display:flex; justify-content:flex-end; gap:12px;">
@@ -20635,6 +21179,20 @@ if (closeBtn) Object.assign(closeBtn.style, { top: '26px', right: '26px' });
 const inp = m.querySelector('#prm_input');
 const err = m.querySelector('#prm_err');
 const okBtn = m.querySelector('#prm_ok');
+const resizeRenameInput = () => {
+if (!expandableNameInput || !m.isConnected) return;
+inp.style.height = 'auto';
+const css = getComputedStyle(inp);
+const maxHeight = Math.max(44, Math.min(window.innerHeight * 0.35, parseFloat(css.lineHeight) * 8 + 24));
+inp.style.height = `${Math.max(44, Math.min(inp.scrollHeight, maxHeight))}px`;
+inp.style.overflowY = inp.scrollHeight > maxHeight ? 'auto' : 'hidden';
+};
+resizeRenameInput();
+if (expandableNameInput) window.addEventListener('resize', resizeRenameInput);
+const closePrompt = () => {
+if (expandableNameInput) window.removeEventListener('resize', resizeRenameInput);
+m.remove();
+};
 
 const maxLen = Math.max(0, Number(opt.maxLen || 0));
 let lastLimitTipAt = 0;
@@ -20676,32 +21234,52 @@ inp.style.borderColor = 'var(--pk-pri)';
 };
 
 inp.focus();
-if (val && val.includes('.') && val.lastIndexOf('.') > 0) {
+if (renameKind) {
+inp.setSelectionRange(val.length, val.length);
+}
+if (expandableNameInput) {
+inp.addEventListener('beforeinput', e => { if (e.inputType === 'insertLineBreak' || e.inputType === 'insertParagraph') e.preventDefault(); });
+} else if (!renameKind && val && val.includes('.') && val.lastIndexOf('.') > 0) {
 inp.setSelectionRange(0, val.lastIndexOf('.'));
-} else {
+} else if (!renameKind) {
 inp.select();
 }
 
-inp.addEventListener('input', () => validate(true));
+const selectNameBtn = m.querySelector('#prm_select_name');
+if (selectNameBtn) selectNameBtn.onclick = () => {
+inp.focus();
+inp.setSelectionRange(0, inp.value.lastIndexOf('.') > 0 ? inp.value.lastIndexOf('.') : inp.value.length);
+};
+const selectAllBtn = m.querySelector('#prm_select_all');
+if (selectAllBtn) selectAllBtn.onclick = () => { inp.focus(); inp.select(); };
+
+inp.addEventListener('input', () => {
+if (expandableNameInput && /[\r\n]/.test(inp.value)) inp.value = inp.value.replace(/[\r\n]+/g, ' ');
+resizeRenameInput();
+validate(true);
+});
 validate(false);
 
 inp.onkeydown = (e) => {
-if (e.key === 'Enter' && !okBtn.disabled) okBtn.click();
+if (e.key === 'Enter') {
+e.preventDefault();
+if (!okBtn.disabled) okBtn.click();
+}
 if (e.key === 'Escape') {
 e.stopPropagation();
-m.remove();
+closePrompt();
 resolve(null);
 }
 };
 
-m.querySelector('#prm_cancel').onclick = () => { m.remove(); resolve(null); };
+m.querySelector('#prm_cancel').onclick = () => { closePrompt(); resolve(null); };
 m.querySelector('#prm_ok').onclick = () => {
 const v = inp.value.trim();
 if (maxLen && v.length > maxLen) { validate(true); return; }
-m.remove();
+closePrompt();
 resolve(v);
 };
-m.querySelector('.pk-modal-close').onclick = () => { m.remove(); resolve(null); };
+m.querySelector('.pk-modal-close').onclick = () => { closePrompt(); resolve(null); };
 });
 }
 
@@ -20756,6 +21334,10 @@ t._pkToastHideTimer = setTimeout(() => hidePkToastElement(t), displayTime);
 }
 
 function showToast(msg, type = 'success', duration = 0) {
+if (isFolderMergeWriteLockError(msg)) {
+msg = getStrings().folder_merge_write_locked;
+type = 'warning';
+}
 let container = ensurePkToastContainer();
 const toastType = String(type || 'success');
 const toastText = normalizePkToastKeyText(msg);
@@ -21618,9 +22200,16 @@ scheduleBackgroundResume();
 function showPreviewModal(matches) {
 const modalHtml = `
 <style>
-.pk-bl-preview-root { display:flex; flex-direction:column; height:100%; min-height:0; overflow:hidden; }
-.pk-bl-preview-head { padding:24px 30px 15px; flex:0 0 auto; min-width:0; }
-.pk-bl-preview-title { margin:0; padding-right:36px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:18px; font-weight:700; color:var(--pk-fg); line-height:1.2; }
+.pk-bl-preview-root { position:relative; display:flex; flex-direction:column; height:100%; min-height:0; overflow:hidden; }
+.pk-bl-preview-head { padding:24px 70px 15px 30px; flex:0 0 auto; min-width:0; }
+.pk-bl-preview-title-line { display:flex; align-items:center; gap:6px; min-width:0; }
+.pk-modal-ov.pk-blacklist-preview-modal .pk-bl-preview-title { margin:0; padding:0; flex:0 1 auto; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:18px; font-weight:700; color:var(--pk-fg); line-height:1.2; }
+.pk-bl-preview-help { width:32px; height:32px; flex:none; display:inline-flex; align-items:center; justify-content:center; padding:0; border:0; border-radius:6px; background:transparent; color:var(--pk-icon-c); cursor:pointer; }
+.pk-bl-preview-help:hover,.pk-bl-preview-help[aria-expanded="true"] { background:var(--pk-hl); color:var(--pk-pri); }
+.pk-bl-preview-help:focus-visible { outline:2px solid var(--pk-pri); outline-offset:2px; }
+.pk-bl-preview-help svg { width:17px; height:17px; display:block; }
+.pk-bl-preview-help-panel { position:absolute; top:64px; left:30px; z-index:20; width:min(440px,calc(100% - 60px)); max-height:min(60dvh,440px); overflow:auto; overscroll-behavior:contain; padding:15px 18px; border:1px solid var(--pk-bd); border-radius:10px; background:var(--pk-bg); box-shadow:0 8px 26px rgba(0,0,0,.35); font-size:13px; line-height:1.55; box-sizing:border-box; color:var(--pk-fg); }
+.pk-bl-preview-help-panel[hidden] { display:none!important; }
 .pk-bl-preview-body { flex:1 1 auto; min-height:0; padding:0 30px; overflow:hidden; display:flex; flex-direction:column; }
 .pk-bl-prev-ov { position: relative; flex: 1; overflow: hidden; display: flex; flex-direction: column; border: 2px solid var(--pk-bd); border-radius: 8px; background: var(--pk-bg); }
 .pk-bl-preview-table-head { display:grid; grid-template-columns:40px 50px minmax(0,1fr) minmax(0,1fr); min-height:38px; flex:0 0 auto; font-weight:600; padding:0; border-bottom:1px dashed var(--pk-bd); background:var(--pk-bg); font-size:12px; align-items:center; z-index:11; color:#888; }
@@ -21662,7 +22251,9 @@ const modalHtml = `
     height:36px !important;
   }
   .pk-bl-preview-head { padding:18px 50px 12px 16px; }
-  .pk-bl-preview-title { padding-right:0; font-size:18px; line-height:1.35; }
+  .pk-modal-ov.pk-blacklist-preview-modal .pk-bl-preview-title { font-size:18px; line-height:1.35; }
+  .pk-bl-preview-help { width:36px; height:36px; }
+  .pk-bl-preview-help-panel { top:58px; left:16px; right:16px; width:auto; max-height:min(58dvh,460px); padding:14px; }
   #bl_top_stat { margin-top:5px !important; line-height:1.4; white-space:normal; overflow-wrap:anywhere; }
   .pk-bl-preview-body { padding:0 14px; }
   .pk-bl-prev-ov { border-width:1px; border-radius:8px; }
@@ -21709,9 +22300,10 @@ const modalHtml = `
 
 <div class="pk-bl-preview-root">
 <div class="pk-bl-preview-head">
-<h3 class="pk-bl-preview-title">${L.modal_bl_preview.replace('{n}', matches.length)}</h3>
+<div class="pk-bl-preview-title-line"><h3 class="pk-bl-preview-title">${L.modal_bl_preview.replace('{n}', matches.length)}</h3><button type="button" class="pk-bl-preview-help" id="bl_prev_help" aria-label="${esc(L.bl_preview_help_label)}" aria-expanded="false" aria-controls="bl_prev_help_panel" data-pk-tip="${esc(L.bl_preview_help_label)}">${CONF.icons.help}</button></div>
 <div id="bl_top_stat" style="font-size:12px; color:#888; margin-top:4px; font-weight:500;"></div>
 </div>
+<div class="pk-bl-preview-help-panel" id="bl_prev_help_panel" role="dialog" aria-label="${esc(L.bl_preview_help_label)}" tabindex="-1" hidden>${esc(L.bl_preview_help)}</div>
 
 <div class="pk-bl-preview-body">
 <div class="pk-bl-prev-ov">
@@ -21738,7 +22330,7 @@ const modalHtml = `
 </div>
 `;
 
-const m = showLargeModal(modalHtml, { className: 'pk-blacklist-preview-modal' });
+const m = showLargeModal(modalHtml, { className: 'pk-blacklist-preview-modal', standardHeader: false });
 const modalEl = m.querySelector('.pk-modal');
 Object.assign(modalEl.style, { width: "800px", maxWidth: "90vw", height: "80vh", padding: "0", display: "flex", flexDirection: "column" });
 
@@ -21750,15 +22342,49 @@ const listIn = m.querySelector('#bl_prev_in');
 const chkAll = m.querySelector('#bl_prev_all');
 const btnDel = m.querySelector('#bl_prev_del');
 const topStat = m.querySelector('#bl_top_stat');
+const helpButton = m.querySelector('#bl_prev_help');
+const helpPanel = m.querySelector('#bl_prev_help_panel');
+const setHelpOpen = (open, restoreFocus = false) => {
+helpPanel.hidden = !open;
+helpButton.setAttribute('aria-expanded', String(open));
+if (open) helpPanel.focus();
+else if (restoreFocus) helpButton.focus();
+};
+helpButton.onclick = event => { event.stopPropagation(); setHelpOpen(helpPanel.hidden); };
+m.addEventListener('click', event => {
+if (helpPanel.hidden || helpPanel.contains(event.target) || helpButton.contains(event.target)) return;
+event.preventDefault();
+event.stopImmediatePropagation();
+setHelpOpen(false, true);
+}, true);
+m.addEventListener('keydown', event => {
+if (event.key !== 'Escape' || helpPanel.hidden) return;
+event.preventDefault();
+event.stopPropagation();
+setHelpOpen(false, true);
+}, true);
 
 const ROW_HEIGHT = isMobileManagerEnvironment() ? 60 : 44;
 listIn.style.height = `${matches.length * ROW_HEIGHT}px`;
 
 const selectedIds = new Set(matches.map(m => m.item.id));
+const matchById = new Map(matches.map(match => [match.item.id, match]));
+const getSelectedFolderIds = ids => new Set(Array.from(ids).filter(id => matchById.get(id)?.type === 'FOLDER'));
+const isCoveredByFolder = (match, folderIds) => (match?.item?._lineage || []).some(node => folderIds.has(node.id));
+const pruneCoveredIds = ids => {
+const folderIds = getSelectedFolderIds(ids);
+for (const id of ids) {
+if (isCoveredByFolder(matchById.get(id), folderIds)) ids.delete(id);
+}
+return ids;
+};
 let lastIdx = -1;
 
 const updateCount = () => {
+pruneCoveredIds(selectedIds);
 const c = selectedIds.size;
+const selectedFolderIds = getSelectedFolderIds(selectedIds);
+const selectableCount = matches.filter(match => !isCoveredByFolder(match, selectedFolderIds)).length;
 if (topStat) {
 topStat.innerHTML = L.str_bl_stat
 .replace('{n}', matches.length)
@@ -21768,8 +22394,8 @@ btnDel.disabled = c === 0;
 btnDel.style.opacity = c === 0 ? 0.5 : 1;
 btnDel.style.cursor = c === 0 ? 'not-allowed' : 'pointer';
 
-chkAll.checked = c > 0 && c === matches.length;
-chkAll.indeterminate = c > 0 && c < matches.length;
+chkAll.checked = c > 0 && c === selectableCount;
+chkAll.indeterminate = c > 0 && c < selectableCount;
 };
 updateCount();
 
@@ -21784,6 +22410,7 @@ const end = Math.min(matches.length, Math.ceil((top + h) / ROW_HEIGHT) + buffer)
 
 listIn.innerHTML = '';
 const fragment = document.createDocumentFragment();
+const selectedFolderIds = getSelectedFolderIds(selectedIds);
 
 for (let i = start; i < end; i++) {
 const mMatch = matches[i];
@@ -21873,10 +22500,11 @@ const fullPathTip = `<div style="line-height:1.6;word-break:break-all;">${homeGr
 const thumbAttr = (typeof usableCover !== 'undefined' && usableCover) ? `data-pk-thumb="${it.thumbnail_link}"` : '';
 
 const isChecked = selectedIds.has(mMatch.item.id);
+const isCovered = isCoveredByFolder(mMatch, selectedFolderIds);
 
 row.innerHTML = `
 <div class="pk-bl-preview-row-check">
-<input type="checkbox" ${isChecked ? 'checked' : ''} data-id="${mMatch.item.id}" style="cursor:pointer; margin:0; display:block; width:16px; height:16px; accent-color:var(--pk-pri);">
+<input type="checkbox" ${isChecked ? 'checked' : ''} ${isCovered ? 'disabled' : ''} data-id="${mMatch.item.id}" style="cursor:${isCovered ? 'not-allowed' : 'pointer'}; margin:0; display:block; width:16px; height:16px; accent-color:var(--pk-pri);">
 </div>
 <div class="pk-bl-preview-row-icon" ${thumbAttr}>${iconHtml}</div>
 <div class="pk-bl-preview-row-name" ${thumbAttr} data-pk-tip="${esc(mMatch.item.name)}">${esc(mMatch.item.name)}</div>
@@ -21889,6 +22517,7 @@ const chk = row.querySelector('input');
 row.onclick = (e) => {
 const curIdx = i;
 const id = mMatch.item.id;
+if (isCoveredByFolder(mMatch, getSelectedFolderIds(selectedIds))) return;
 
 if (e.target === chk && !e.shiftKey && !e.ctrlKey && !e.metaKey) return;
 
@@ -21911,6 +22540,7 @@ renderPreviewList();
 };
 
 chk.onchange = (e) => {
+if (isCoveredByFolder(mMatch, getSelectedFolderIds(selectedIds))) return;
 if(e.target.checked) { selectedIds.add(mMatch.item.id); lastIdx = i; }
 else selectedIds.delete(mMatch.item.id);
 updateCount();
@@ -22079,6 +22709,7 @@ renderPreviewList();
 }, true);
 
 btnDel.onclick = async () => {
+pruneCoveredIds(selectedIds);
 if (selectedIds.size === 0) return;
 
 const confirmed = await showConfirm(formatI18nCount(L.warn_del, { n: selectedIds.size }));
@@ -22088,8 +22719,8 @@ const isHardDelete = m.querySelector('#bl_prev_hard_delete').checked;
 
 m.remove();
 
-const allIds = Array.from(selectedIds).filter(id => {
-const match = matches.find(m => m.item.id === id);
+const allIds = Array.from(pruneCoveredIds(new Set(selectedIds))).filter(id => {
+const match = matchById.get(id);
 if (match && isSystemItem(match.item)) {
 console.warn(`[Security] Prevented deletion of system folder: ${match.item.name}`);
 return false;
@@ -22097,7 +22728,8 @@ return false;
 return true;
 });
 
-const itemsToDelete = matches.filter(m => allIds.includes(m.item.id)).map(m => m.item);
+const allIdSet = new Set(allIds);
+const itemsToDelete = matches.filter(m => allIdSet.has(m.item.id)).map(m => m.item);
 await executeBatchDelete(allIds, {
 silent: false,
 explicitItems: itemsToDelete,
@@ -24235,7 +24867,8 @@ baselineSignature: record.baselineSignature || '',
 folderChecks: normalizeCloudWatchFolderChecks(record.folderChecks),
 expectedItemIds: Array.from(new Set((record.expectedItemIds || []).map(String).filter(Boolean))),
 terminalPhase: record.terminalPhase || '',
-reconcileFailures: Number(record.reconcileFailures || 0)
+reconcileFailures: Number(record.reconcileFailures || 0),
+notifyOnComplete: !!record.notifyOnComplete
 }));
 sessionStorage.setItem(CLOUD_TARGET_WATCH_SESSION_KEY, JSON.stringify(rows));
 } catch (e) {}
@@ -24370,6 +25003,7 @@ if (!completed) {
 record.finished = true;
 record.terminalPhase = 'error';
 touchCloudWatchFolders(record, 0);
+if (record.notifyOnComplete) showToast(getStrings().msg_restore_background_failed, 'warning');
 persistCloudTargetWatches();
 return true;
 }
@@ -24443,6 +25077,7 @@ if (checks.length > 0 && results.every(Boolean)) {
 record.finished = true;
 record.reconciling = false;
 S.cloudTargetWatches.delete(record.taskId);
+if (record.notifyOnComplete) showToast(getStrings().msg_restore_background_done, 'success');
 persistCloudTargetWatches();
 scheduleBackgroundResume(0);
 return;
@@ -24476,7 +25111,7 @@ runCloudTargetWatch();
 }
 
 async function fetchCloudTargetWatchTasks(records) {
-const entries = records instanceof Map ? Array.from(records.entries()) : [];
+const entries = records instanceof Map ? Array.from(records.entries()).filter(([, record]) => record && !record.foregroundPolling && !record.reconciling) : [];
 const directIds = new Set(entries.filter(([, record]) => record && record.taskType !== 'offline').map(([taskId]) => taskId));
 const wanted = new Set(entries.filter(([, record]) => !record || record.taskType === 'offline').map(([taskId]) => taskId));
 const found = new Map();
@@ -24532,6 +25167,7 @@ try {
 const taskMap = await fetchCloudTargetWatchTasks(S.cloudTargetWatches);
 
 for (const [taskId, record] of Array.from(S.cloudTargetWatches.entries())) {
+if (record.foregroundPolling || record.reconciling) continue;
 const task = taskMap.get(taskId);
 if (!task) {
 record.misses = Number(record.misses || 0) + 1;
@@ -24588,6 +25224,7 @@ if (options.resourceKind) existing.resourceKind = options.resourceKind;
 if (options.resourceBaselineSignature !== undefined) existing.resourceBaselineSignature = String(options.resourceBaselineSignature || '');
 if (options.folderChecks) existing.folderChecks = normalizeCloudWatchFolderChecks([...(existing.folderChecks || []), ...options.folderChecks]);
 if (options.expectedItemIds) existing.expectedItemIds = Array.from(new Set([...(existing.expectedItemIds || []), ...options.expectedItemIds].map(String).filter(Boolean)));
+if (options.notifyOnComplete !== undefined) existing.notifyOnComplete = !!options.notifyOnComplete;
 if (!existing.mutation || existing.mutation.finished) existing.mutation = beginFolderMutation([folderId || ''], 'cloud_task');
 else if (folderId) attachFolderMutationTarget(existing.mutation, folderId);
 syncCloudTargetWatchIndex(existing, task, false);
@@ -24616,6 +25253,7 @@ folderChecks: normalizeCloudWatchFolderChecks(options.folderChecks),
 expectedItemIds: Array.from(new Set((options.expectedItemIds || []).map(String).filter(Boolean))),
 terminalPhase: String(options.terminalPhase || ''),
 reconcileFailures: Number(options.reconcileFailures || 0),
+notifyOnComplete: !!options.notifyOnComplete,
 mutation: beginFolderMutation([folderId || ''], 'cloud_task')
 };
 if (options.baselineSignature) record.baselineSignature = String(options.baselineSignature);
@@ -24677,7 +25315,8 @@ baselineSignature: row.baselineSignature || '',
 folderChecks: row.folderChecks || [],
 expectedItemIds: row.expectedItemIds || [],
 terminalPhase: row.terminalPhase || '',
-reconcileFailures: Number(row.reconcileFailures || 0)
+reconcileFailures: Number(row.reconcileFailures || 0),
+notifyOnComplete: !!row.notifyOnComplete
 });
 });
 } catch (e) {}
@@ -26037,6 +26676,7 @@ return false;
 async function deleteGhostFilesWithIndexSync(fileIds, options = {}) {
 const ids = Array.from(new Set((Array.isArray(fileIds) ? fileIds : [fileIds]).map(String).filter(Boolean)));
 if (!ids.length) return true;
+await assertFolderMergeWriteAllowed(ids);
 const mutation = beginFolderMutation([''], options.kind || 'ghost_delete');
 const resolved = await resolveRealMutationParentMap(ids.map(id => ({ id })), null);
 resolved.parentIds.forEach(parentId => attachFolderMutationTarget(mutation, parentId));
@@ -28533,6 +29173,9 @@ if (typeof syncFilterExitButtonHost === 'function') syncFilterExitButtonHost(mob
 UI.lblSearchPath.style.display = (S.dupMode || S.isFlattened || isAnalyzeRoot) ? 'flex' : 'none';
 if (UI.btnAnaSelect) UI.btnAnaSelect.style.display = showAnalyzeGroupTools ? 'flex' : 'none';
 if (UI.btnAnaSort) UI.btnAnaSort.style.display = showAnalyzeGroupTools ? 'flex' : 'none';
+UI.win.querySelectorAll('.pk-folder-merge-entry').forEach(button => {
+button.style.display = button.dataset.mergeMode === 'folder' ? (showAnalyzeGroupTools ? 'flex' : 'none') : (S.dupMode ? 'flex' : 'none');
+});
 if (UI.vp) UI.vp.style.overflowX = (S.dupMode || isAnalyzeDupView) ? 'hidden' : '';
 }
 
@@ -29043,8 +29686,8 @@ if (UI.searchHist) UI.searchHist.style.display = 'none';
 S.dupBuckets = dupBuckets;
 S.dupRawGroups = dupBuckets.all;
 
-if (UI.chkName) UI.chkName.checked = true;
-if (UI.chkSim) UI.chkSim.checked = true;
+if (UI.chkName) UI.chkName.checked = false;
+if (UI.chkSim) UI.chkSim.checked = false;
 if (UI.chkHash) UI.chkHash.checked = true;
 
 const applyDupSelection = () => {
@@ -31144,6 +31787,22 @@ return { count: items.length, size };
 }
 
 function restoreShareParseFolderScroll(opts = {}, append = false) {
+const locateTarget = S.shareParseLocateTarget;
+if (locateTarget && String(S.shareParseCurParentId || '') === locateTarget.parentId) {
+if (S.shareParseItemMap && S.shareParseItemMap.has(locateTarget.id)) {
+S.shareParseLocateTarget = null;
+requestAnimationFrame(() => {
+if (S.shareParseMode && !S.shareParseInsightMode && String(S.shareParseCurParentId || '') === locateTarget.parentId) S.locatePreviewSourceItem({ id: locateTarget.id });
+});
+return;
+}
+if (!S.shareParseNextPageToken && !S.shareParseListLoading) {
+S.shareParseLocateTarget = null;
+showToast(getStrings().msg_offline_reference_missing, 'warning');
+}
+} else if (locateTarget && !append) {
+S.shareParseLocateTarget = null;
+}
 if (append) return;
 if (Number.isFinite(opts.shareParseRestoreScrollTop) && UI.vp) {
 S.shareParseLatestChildId = null;
@@ -31311,12 +31970,21 @@ return state.cat === 'other' ? !definedExts.has(ext) : matchExts.includes(ext);
 });
 }
 
+let shareParseInsightMirrorCache = null;
 function syncShareParseInsightMirror() {
 if (!(S.shareParseMode && S.shareParseListActive && S.shareParseInsightMode)) return false;
 const items = Array.isArray(S.shareParseInsightItems) ? S.shareParseInsightItems : [];
-const baseDisplay = filterShareInsightItemsByCategory(items);
 const q = String(S.search || '').trim().toLowerCase();
 const includePath = !!(UI.chkSearchPath && UI.chkSearchPath.checked);
+const filterState = S.shareParseInsightFilterState || {};
+const cache = shareParseInsightMirrorCache;
+if (cache && cache.items === items && cache.display === S.display && S.items === items
+    && cache.itemMap === S.itemMap && cache.insightItemMap === S.shareParseInsightItemMap
+    && cache.q === q && cache.includePath === includePath && cache.sort === S.sort
+    && cache.dir === S.dir && cache.folderFirst === S.folderFirst && cache.lang === getLang()
+    && cache.filterActive === filterState.active && cache.filterCat === filterState.cat
+    && cache.filterExt === filterState.ext) return true;
+const baseDisplay = filterShareInsightItemsByCategory(items);
 const pathQ = normalizeSharePathSearchText(q);
 const display = sortShareParseDisplayList(q ? baseDisplay.filter(item => {
 if (!item || item.isHeader) return false;
@@ -31335,6 +32003,11 @@ if (S.itemMap && typeof S.itemMap.clear === 'function') {
 S.itemMap.clear();
 display.forEach(item => { if (item && item.id && !item.isHeader) S.itemMap.set(item.id, item); });
 }
+shareParseInsightMirrorCache = {
+items, display, itemMap: S.itemMap, insightItemMap: S.shareParseInsightItemMap,
+q, includePath, sort: S.sort, dir: S.dir, folderFirst: S.folderFirst, lang: getLang(),
+filterActive: filterState.active, filterCat: filterState.cat, filterExt: filterState.ext
+};
 return true;
 }
 
@@ -31477,31 +32150,41 @@ _pkSkipDurationProbe: true
 });
 }
 
-async function scanShareParseInsight(reqId, targets = null, silent = false, signal = null, abortScan = null) {
+async function scanShareParseInsight(reqId, targets = null, silent = false, signal = null, abortScan = null, scopeKey = '') {
 const L = getStrings();
 const currentPath = Array.isArray(S.shareParsePath) && S.shareParsePath.length ? S.shareParsePath.slice() : buildShareParseRootPath();
 const currentParentId = S.shareParseCurParentId || getShareParseRootParentId();
 const selected = Array.isArray(targets) ? targets.filter(item => item && item._isShareItem && item.id) : [];
-const queue = [];
-const queuedFolderIds = new Set();
+const session = scopeKey && S.shareParseInsightScanSessions.get(scopeKey) || {
+queue: [], queuedFolderIds: new Set(), completedFolderIds: new Set(), discoveredFolderIds: new Set(),
+result: [], resultKeys: new Set(), failedFolders: [], scannedFolders: 0, retryCount: 0, pagesRead: 0
+};
+if (scopeKey) S.shareParseInsightScanSessions.set(scopeKey, session);
+const queue = session.queue;
+const queuedFolderIds = session.queuedFolderIds;
 const inFlightFolderIds = new Set();
-const completedFolderIds = new Set();
-const discoveredFolderIds = new Set();
-const result = [];
-const resultKeys = new Set();
-const failedFolders = [];
-let scannedFolders = 0;
-let retryCount = 0;
+const completedFolderIds = session.completedFolderIds;
+const discoveredFolderIds = session.discoveredFolderIds;
+const result = session.result;
+const resultKeys = session.resultKeys;
+const failedFolders = session.failedFolders;
+let scannedFolders = session.scannedFolders;
+let retryCount = session.retryCount;
+let pagesRead = session.pagesRead || 0;
+const initialScannedFolders = scannedFolders;
 let pendingRetries = 0;
 let fatalError = null;
 const startedAt = Date.now();
-const maxConcurrency = Math.max(1, Math.min(128, parseInt(CONF.shareParseInsightConcurrency || 128, 10) || 128));
+const maxConcurrency = Math.max(1, Math.min(48, parseInt(CONF.shareParseInsightConcurrency || 48, 10) || 48));
 const minConcurrency = Math.min(10, maxConcurrency);
 const maxRequestRetries = 3;
 const maxFolderRetries = 2;
 const requestTimeoutMs = 25000;
 let currentConcurrency = minConcurrency;
 let lastIncreaseAt = 0;
+let lastDecreaseAt = 0;
+let lastProgressPaintAt = 0;
+let wakePump = null;
 
 const getFolderQueueKey = node => {
 const id = String(node && node.id || '');
@@ -31514,6 +32197,7 @@ if (!isRetry && discoveredFolderIds.has(key)) return false;
 discoveredFolderIds.add(key);
 queuedFolderIds.add(key);
 queue.push(Object.assign({}, node, { id: node && node.id ? String(node.id) : '', retryCount: Number(node && node.retryCount) || 0, _scanKey: key }));
+if (wakePump) wakePump();
 return true;
 };
 const pushInsightFile = (file, pathNodes, parentId) => {
@@ -31524,18 +32208,26 @@ resultKeys.add(key);
 result.push(item);
 };
 const syncInsightProgress = () => {
+session.scannedFolders = scannedFolders;
+session.retryCount = retryCount;
+session.pagesRead = pagesRead;
 S.shareParseInsightProgress = {
 folder: scannedFolders,
 file: result.length,
+discovered: discoveredFolderIds.size,
+pages: pagesRead,
 failed: failedFolders.length,
 retries: retryCount,
 concurrency: currentConcurrency
 };
 S.shareParseInsightFailedFolders = failedFolders.slice();
 if (silent) {
+const now = performance.now();
+if (now - lastProgressPaintAt < 150) return;
+lastProgressPaintAt = now;
 const sec = Math.max(1, Math.round((Date.now() - startedAt) / 1000));
-const speed = Math.max(1, Math.round(scannedFolders / sec));
-updateLoadTxt(`${L.str_scanning} ${scannedFolders} ${formatI18nUnit(L.unit_folders, scannedFolders)} | ${L.str_files}: ${result.length} | ${L.str_speed}: ${speed}`);
+const speed = Math.max(0, Math.round((scannedFolders - initialScannedFolders) / sec));
+updateLoadTxt(`${L.str_scanning} ${scannedFolders}/${discoveredFolderIds.size} ${formatI18nUnit(L.unit_folders, discoveredFolderIds.size)} | ${L.str_pages_scanned}: ${pagesRead} | ${L.str_files}: ${result.length} | ${L.str_speed}: ${speed}`);
 } else {
 S.shareParseInsightItems = result.slice();
 S.shareParseInsightDisplay = S.shareParseInsightItems.slice();
@@ -31548,6 +32240,31 @@ const makeAbortError = () => {
 const err = new Error('Aborted by user');
 err.name = 'AbortError';
 return err;
+};
+let lastUiYieldAt = performance.now();
+const yieldForShareInsightUi = async () => {
+if (!canContinueShareParseInsight()) throw makeAbortError();
+if (performance.now() - lastUiYieldAt < 8) return;
+await new Promise(resolve => setTimeout(resolve, 0));
+lastUiYieldAt = performance.now();
+if (!canContinueShareParseInsight()) throw makeAbortError();
+};
+const readShareInsightFolderCache = async parentId => {
+const key = getShareParseFolderCacheKey(parentId);
+if (!key) return null;
+const cache = ensureShareParseFolderCache();
+const hit = cache.get(key);
+if (!hit) return null;
+cache.delete(key);
+cache.set(key, hit);
+const source = Array.isArray(hit.items) ? hit.items : [];
+const items = [];
+for (let i = 0; i < source.length; i++) {
+items.push(cloneShareParseCacheItem(source[i]));
+if ((i & 63) === 63) await yieldForShareInsightUi();
+}
+await yieldForShareInsightUi();
+return { items, nextPageToken: hit.nextPageToken || '' };
 };
 const sleepWithSignal = ms => new Promise((resolve, reject) => {
 if (signal && signal.aborted) return reject(makeAbortError());
@@ -31572,7 +32289,12 @@ if (signal.aborted) onAbort();
 });
 const updateConcurrency = (elapsed, ok) => {
 const now = performance.now();
-if (ok && elapsed < 800 && now - lastIncreaseAt >= 20 && currentConcurrency < maxConcurrency) {
+if (!ok) {
+currentConcurrency = Math.max(minConcurrency, Math.floor(currentConcurrency * 0.75));
+lastDecreaseAt = now;
+return;
+}
+if (elapsed < 10000 && now - lastIncreaseAt >= 200 && now - lastDecreaseAt >= 3000 && currentConcurrency < maxConcurrency) {
 currentConcurrency++;
 lastIncreaseAt = now;
 }
@@ -31629,8 +32351,11 @@ throw lastErr || new Error('Share detail request failed');
 const scanShareParseInsightFolder = async (node) => {
 const parentId = node.id || '';
 const directItems = [];
-const consumeCachedItems = (items) => {
-(Array.isArray(items) ? items : []).forEach((item, idx) => {
+const consumeCachedItems = async items => {
+const source = Array.isArray(items) ? items : [];
+for (let idx = 0; idx < source.length; idx++) {
+const item = source[idx];
+directItems.push(item);
 const raw = item && item._rawShareFile ? item._rawShareFile : item;
 const itemId = item && item.id ? item.id : getShareDetailFileId(raw, parentId, idx);
 const name = (item && item.name) || (raw && (raw.name || raw.file_name || raw.title)) || '';
@@ -31640,7 +32365,9 @@ enqueueFolder({ id: itemId, path: itemPath });
 } else {
 pushInsightFile(raw || item, node.path || [], parentId);
 }
-});
+if ((idx & 63) === 63) await yieldForShareInsightUi();
+}
+await yieldForShareInsightUi();
 };
 const consumeRawFiles = (files) => {
 const baseIndex = directItems.length;
@@ -31659,18 +32386,19 @@ pushInsightFile(file, node.path || [], parentId);
 
 let pageToken = '';
 const seenPageTokens = new Set();
-const cached = readShareParseFolderCache(parentId);
+const cached = await readShareInsightFolderCache(parentId);
 if (cached) {
-directItems.push(...cached.items);
-consumeCachedItems(cached.items);
+await consumeCachedItems(cached.items);
 pageToken = cached.nextPageToken || '';
 syncInsightProgress();
 if (!pageToken) {
 scannedFolders++;
 syncInsightProgress();
+await yieldForShareInsightUi();
 return;
 }
 }
+let lastCachedItemCount = directItems.length;
 
 do {
 if (!canContinueShareParseInsight()) return;
@@ -31686,6 +32414,7 @@ seenPageTokens.add(requestPageToken);
 const raw = await fetchShareDetailWithRetry(parentId, pageToken || '');
 if (!canContinueShareParseInsight()) return;
 consumeRawFiles(getShareDetailFiles(raw));
+pagesRead++;
 syncInsightProgress();
 const nextPageToken = getShareDetailNextToken(raw);
 if (nextPageToken && String(nextPageToken) === requestPageToken) {
@@ -31694,29 +32423,34 @@ loopError.shareParseRetryable = true;
 throw loopError;
 }
 pageToken = nextPageToken;
+if (!pageToken || directItems.length - lastCachedItemCount >= 250) {
 writeShareParseFolderCacheEntry(parentId, node.path || [], directItems, pageToken || '');
+lastCachedItemCount = directItems.length;
+}
 if (pageToken) await sleepWithSignal(30);
 } while (pageToken && canContinueShareParseInsight());
 scannedFolders++;
 syncInsightProgress();
 };
 
-if (selected.length) {
+if (!session.initialized && selected.length) {
 selected.forEach(item => {
 const parentId = item._shareParentId || item.parent_id || '';
 const itemPath = Array.isArray(item._sharePath) && item._sharePath.length ? item._sharePath.slice() : (item.kind === 'drive#folder' ? currentPath.concat([{ id: item.id, name: item.name || '', parent_id: parentId }]) : currentPath);
 if (item.kind === 'drive#folder') enqueueFolder({ id: item.id, path: itemPath });
 else pushInsightFile(item._rawShareFile || item, itemPath, parentId);
 });
-} else {
+} else if (!session.initialized) {
 enqueueFolder({ id: currentParentId || '', path: currentPath });
 }
+session.initialized = true;
 syncInsightProgress();
 
 const processNode = async node => {
 const scanKey = node._scanKey || getFolderQueueKey(node);
 try {
 await scanShareParseInsightFolder(node);
+if (!canContinueShareParseInsight()) throw makeAbortError();
 completedFolderIds.add(scanKey);
 } catch (err) {
 if (signal && signal.aborted) throw makeAbortError();
@@ -31754,6 +32488,7 @@ syncInsightProgress();
 await new Promise(resolve => {
 let running = 0;
 let settled = false;
+let wakeScheduled = false;
 const pump = () => {
 if (settled) return;
 if (fatalError && typeof abortScan === 'function') {
@@ -31778,6 +32513,10 @@ if (!fatalError) fatalError = err;
 }).finally(() => {
 running--;
 inFlightFolderIds.delete(key);
+if ((signal && signal.aborted || S.shareParseInsightStop || S.shareParseInsightReqId !== reqId) && !completedFolderIds.has(key) && !queuedFolderIds.has(key)) {
+queuedFolderIds.add(key);
+queue.unshift(node);
+}
 pump();
 });
 }
@@ -31785,6 +32524,11 @@ if ((!queue.length && running === 0 && pendingRetries === 0) || (fatalError && r
 settled = true;
 resolve();
 }
+};
+wakePump = () => {
+if (wakeScheduled || settled) return;
+wakeScheduled = true;
+Promise.resolve().then(() => { wakeScheduled = false; pump(); });
 };
 if (signal) signal.addEventListener('abort', pump, { once: true });
 pump();
@@ -32008,11 +32752,45 @@ showToast(L.msg_share_parse_save_need_token || L.msg_share_parse_token_missing, 
 return;
 }
 if (S.shareParseInsightScanning) return;
+const previousScanPromise = S.shareParseInsightScanPromise;
 if (S.shareParseInsightAbortController) {
 try { S.shareParseInsightAbortController.abort(); } catch (e) {}
 S.shareParseInsightAbortController = null;
 }
-const insightTargets = Array.isArray(presetTargets) ? presetTargets.filter(item => item && item._isShareItem && item.id) : getSelectedShareParseItems();
+let insightTargets = Array.isArray(presetTargets) ? presetTargets.filter(item => item && item._isShareItem && item.id) : getSelectedShareParseItems();
+const currentParentId = String(S.shareParseCurParentId || getShareParseRootParentId() || '');
+const currentItems = Array.isArray(S.shareParseItems) ? S.shareParseItems.filter(item => item && item._isShareItem && item.id) : [];
+const listComplete = !S.shareParseListLoading && !S.shareParseListError && !S.shareParseNextPageToken && !S.shareParseAutoLoadInterrupted;
+if (listComplete && currentItems.length && insightTargets.length === currentItems.length) {
+const selectedIds = new Set(insightTargets.map(item => String(item.id)));
+if (selectedIds.size === currentItems.length && currentItems.every(item => selectedIds.has(String(item.id)))) insightTargets = [];
+}
+if (listComplete && !insightTargets.length && currentItems.length === 1 && currentItems[0].kind === 'drive#folder') insightTargets = [currentItems[0]];
+const scope = insightTargets.length === 1 && insightTargets[0].kind === 'drive#folder'
+? [`folder/${insightTargets[0].id}`]
+: insightTargets.length
+? insightTargets.map(item => `${item._shareParentId || item.parent_id || ''}/${item.id}`).sort()
+: [`folder/${currentParentId}`];
+const resultCacheKey = JSON.stringify([info.share_id, info.pass_code_token, scope]);
+const cachedResult = S.shareParseInsightResultCache.get(resultCacheKey);
+const resumeSession = S.shareParseInsightScanSessions.get(resultCacheKey);
+let ancestorResult = null;
+if (!cachedResult) {
+const targetPaths = insightTargets.length ? insightTargets.map(item => item._sharePath) : [S.shareParsePath];
+if (targetPaths.every(path => Array.isArray(path) && path.length)) {
+for (const [key, result] of S.shareParseInsightResultCache) {
+let cachedScope;
+try { cachedScope = JSON.parse(key); } catch (e) { continue; }
+if (!Array.isArray(cachedScope) || cachedScope[0] !== info.share_id || cachedScope[1] !== info.pass_code_token || !Array.isArray(cachedScope[2]) || cachedScope[2].length !== 1) continue;
+const folderScope = cachedScope[2][0];
+if (typeof folderScope !== 'string' || !folderScope.startsWith('folder/')) continue;
+const folderId = folderScope.slice(7);
+if (folderId && !targetPaths.every(path => path.some(node => node && String(node.id) === folderId))) continue;
+if (!result || !Array.isArray(result.items) || (result.failedFolders && result.failedFolders.length)) continue;
+if (!ancestorResult || result.items.length < ancestorResult.items.length) ancestorResult = result;
+}
+}
+}
 const oldStopHandler = UI.stopBtn ? UI.stopBtn.onclick : null;
 const scanController = new AbortController();
 S.shareParseInsightAbortController = scanController;
@@ -32031,19 +32809,47 @@ S.shareParseInsightItems = [];
 S.shareParseInsightDisplay = [];
 S.shareParseInsightItemMap = new Map();
 S.shareParseInsightFilterState = { active: false, cat: 'all', ext: 'all' };
-S.shareParseInsightProgress = { folder: 0, file: 0 };
+S.shareParseInsightProgress = resumeSession ? { folder: resumeSession.scannedFolders, file: resumeSession.result.length } : { folder: 0, file: 0 };
 S.shareParseInsightReturnPath = Array.isArray(S.shareParsePath) ? S.shareParsePath.slice() : buildShareParseRootPath();
 S.shareParseInsightReturnParentId = S.shareParseCurParentId || getShareParseRootParentId();
 setLoad(true);
-updateLoadTxt(`${L.str_scanning} 0 ${formatI18nUnit(L.unit_folders, 0)} | ${L.str_files}: 0`);
+updateLoadTxt(cachedResult || ancestorResult ? L.str_merging : `${L.str_scanning} ${S.shareParseInsightProgress.folder} ${formatI18nUnit(L.unit_folders, S.shareParseInsightProgress.folder)} | ${L.str_files}: ${S.shareParseInsightProgress.file}`);
 if (UI.stopBtn) UI.stopBtn.onclick = handleShareParseInsightStop;
 
 try {
-const scanResult = await scanShareParseInsight(reqId, insightTargets, true, scanController.signal, () => scanController.abort());
+await new Promise(resolve => requestAnimationFrame(() => setTimeout(resolve, 0)));
+if (previousScanPromise) await previousScanPromise.catch(() => {});
+if (scanController.signal.aborted || !S.shareParseMode || S.shareParseInsightReqId !== reqId || S.shareParseInsightStop) return;
+let scanResult = cachedResult;
+if (!scanResult && ancestorResult) {
+const folderIds = new Set(insightTargets.filter(item => item.kind === 'drive#folder').map(item => String(item.id)));
+const fileKeys = new Set(insightTargets.filter(item => item.kind !== 'drive#folder').map(item => `${item._shareParentId || item.parent_id || ''}/${item.id}`));
+const matchedItems = [];
+for (let i = 0; i < ancestorResult.items.length; i++) {
+if (scanController.signal.aborted || S.shareParseInsightStop || S.shareParseInsightReqId !== reqId) return;
+const item = ancestorResult.items[i];
+const ancestorIds = item._shareAncestorIds || [];
+if (insightTargets.length
+? fileKeys.has(`${item._shareParentId || item.parent_id || ''}/${item.id}`) || ancestorIds.some(id => folderIds.has(String(id)))
+: !currentParentId || ancestorIds.some(id => String(id) === currentParentId)) matchedItems.push(item);
+if ((i & 2047) === 2047) await new Promise(resolve => setTimeout(resolve, 0));
+}
+scanResult = { items: matchedItems, failedFolders: [] };
+}
+if (!scanResult) {
+const scanPromise = scanShareParseInsight(reqId, insightTargets, true, scanController.signal, () => scanController.abort(), resultCacheKey);
+S.shareParseInsightScanPromise = scanPromise;
+try { scanResult = await scanPromise; }
+finally { if (S.shareParseInsightScanPromise === scanPromise) S.shareParseInsightScanPromise = null; }
+}
 const rawItems = scanResult && Array.isArray(scanResult.items) ? scanResult.items : [];
 const failedFolders = scanResult && Array.isArray(scanResult.failedFolders) ? scanResult.failedFolders : [];
 S.shareParseInsightFailedFolders = failedFolders.slice();
 if (!S.shareParseMode || S.shareParseInsightReqId !== reqId) return;
+if (!cachedResult && !scanResult.cancelled && !failedFolders.length && !scanController.signal.aborted && !S.shareParseInsightStop) {
+S.shareParseInsightResultCache.set(resultCacheKey, { items: rawItems, failedFolders: [] });
+}
+if (!scanResult.cancelled) S.shareParseInsightScanSessions.delete(resultCacheKey);
 const filteredResult = filterShareParseInsightItemsByScanRule(rawItems, scanFilter);
 const items = filteredResult.items;
 if (S.shareParseInsightStop) {
@@ -32076,6 +32882,7 @@ renderShareParseCurrentView();
 } catch(e) {
 if (!S.shareParseMode || S.shareParseInsightReqId !== reqId) return;
 if (e && e.name === 'AbortError') return;
+S.shareParseInsightScanSessions.delete(resultCacheKey);
 const msg = getShareParseErrorMessage(e) || L.msg_share_parse_scan_failed;
 S.shareParseInsightError = '';
 showToast(msg, 'error');
@@ -32399,6 +33206,7 @@ for (const groupItems of groups) {
 if (S.shareParseSaveReqId !== reqId) return;
 progressTask.update(formatSaveProgress(savedSubmitCount, totalSaveCount));
 const payload = buildShareParseRestorePayload(groupItems, saveInfo);
+    await assertFolderMergeWriteAllowed([shareRestoreTarget || 'root']);
 const res = await fetch('https://api-drive.mypikpak.com/drive/v1/share/restore', {
 method: 'POST',
 headers,
@@ -33033,7 +33841,7 @@ function isVisualMediaShortcutContextBlocked(event, overlay) {
 if (!overlay || !overlay.isConnected) return true;
 const target = event && event.target;
 if (target && target.closest && target.closest('input,textarea,select,[contenteditable="true"]')) return true;
-if (document.querySelector('.pk-modal-ov')) return true;
+if (S.getTopModalOverlay()) return true;
 const overlays = Array.from(document.querySelectorAll('#pk-player-ov,.pk-img-ov')).filter(node => node && node.isConnected);
 return overlays.length > 0 && overlays[overlays.length - 1] !== overlay;
 }
@@ -33124,6 +33932,7 @@ S.starredCancelTombstones.add(id);
 async function setVisualMediaItemStarred(item, starred) {
 const availability = getVisualMediaPlayerActionAvailability(item);
 if (!availability.canStar) return { success: false, unavailable: true, removedFromCurrentView: false };
+await assertFolderMergeWriteAllowed([availability.id]);
 const L = getStrings();
 let mutation = null;
 let completed = false;
@@ -33160,7 +33969,7 @@ completed = true;
 showToast(starred ? L.msg_star_added : L.msg_unstar_done);
 return { success: true, starred: !!starred, removedFromCurrentView };
 } catch (error) {
-console.error(error);
+    if (!isFolderMergeWriteLockError(error)) console.error(error);
 showAlert(formatCloudErrorMessage(error));
 return { success: false, error, removedFromCurrentView: false };
 } finally {
@@ -33790,7 +34599,7 @@ addExistsCount++;
 successCount++;
 continue;
 }
-console.error(`${options.logPrefix || 'Task Create Failed'}[${item.url}]:`, e);
+ if (!isFolderMergeWriteLockError(e)) console.error(`${options.logPrefix || 'Task Create Failed'}[${item.url}]:`, e);
 failCount++;
 if (e) lastFailMessage = formatCloudErrorMessage(e);
 }
@@ -34407,6 +35216,7 @@ targetId = resolveCloudTargetFolderId('', true, '');
 const baselineSignature = targetId ? getRealFolderCacheSignature(targetId) : '';
 const mutation = beginFolderMutation([targetId || ''], 'share_restore_for_unzip');
 try {
+await assertFolderMergeWriteAllowed([targetId || 'root']);
 const res = await fetch('https://api-drive.mypikpak.com/drive/v1/share/restore', { method: 'POST', headers: getHeaders(), body: JSON.stringify(payload) });
 syncTime(res.headers);
 const data = await res.json().catch(() => ({}));
@@ -36525,6 +37335,8 @@ written.push(action.key);
 cleanupConfigPrefixKeys();
 const localHash = await hashConfigCloudLocalDefaultConfigs();
 const conflictHash = await hashConfigCloudLocalConflictConfigs();
+try { await saveConfigCloudMergeBase(preview.manifest.payloadHash, normalizeConfigCloudIncomingConfigs(preview.payload.configs || {}).allowed); }
+catch (baseError) { console.warn('[Config Cloud] Local merge base unavailable:', baseError); }
 gmSet('pk_cfg_sync_last_remote_hash', preview.manifest.payloadHash);
 gmSet('pk_cfg_sync_last_local_hash', localHash.hash);
 gmSet('pk_cfg_sync_last_conflict_hash', conflictHash.hash);
@@ -36596,6 +37408,8 @@ if (updateCount <= 0) {
 if (conflictCount <= 0) {
 const localHash = await hashConfigCloudLocalDefaultConfigs();
 const conflictHash = await hashConfigCloudLocalConflictConfigs();
+try { await saveConfigCloudMergeBase(preview.manifest.payloadHash, normalizeConfigCloudIncomingConfigs(preview.payload.configs || {}).allowed); }
+catch (baseError) { console.warn('[Config Cloud] Local merge base unavailable:', baseError); }
 gmSet('pk_cfg_sync_last_remote_hash', preview.manifest.payloadHash);
 gmSet('pk_cfg_sync_last_local_hash', localHash.hash);
 gmSet('pk_cfg_sync_last_conflict_hash', conflictHash.hash);
@@ -36915,6 +37729,80 @@ request.onerror = () => reject(request.error || new Error('CONFIG_CLOUD_LOCAL_BA
 return configCloudBackupDbPromise;
 }
 
+function getConfigCloudLocalEditTimes() {
+const accountId = getCurrentDriveAccountId();
+if (!accountId) return {};
+try {
+const parsed = JSON.parse(localStorage.getItem(`pem-config-edit-times:${accountId}`) || '{}');
+return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};
+} catch (e) { return {}; }
+}
+
+function recordConfigCloudLocalEdit(key) {
+const accountId = getCurrentDriveAccountId();
+if (!accountId) return;
+try {
+const times = getConfigCloudLocalEditTimes();
+times[key] = Date.now();
+const keys = Object.keys(times);
+if (keys.length > 500) keys.sort((a, b) => times[a] - times[b]).slice(0, keys.length - 500).forEach(oldKey => delete times[oldKey]);
+localStorage.setItem(`pem-config-edit-times:${accountId}`, JSON.stringify(times));
+} catch (e) {}
+}
+
+function pruneConfigCloudLocalEditTimes(localConfigs) {
+const accountId = getCurrentDriveAccountId();
+if (!accountId) return;
+try {
+const times = getConfigCloudLocalEditTimes();
+const current = collectConfigCloudPackValues().configs;
+Object.keys(times).forEach(key => { if (compareConfigCloudMergeValues(localConfigs, current, key)) delete times[key]; });
+localStorage.setItem(`pem-config-edit-times:${accountId}`, JSON.stringify(times));
+} catch (e) {}
+}
+
+async function readConfigCloudMergeBase() {
+const accountId = getCurrentDriveAccountId();
+if (!accountId) return null;
+const db = await openConfigCloudBackupDb();
+return await new Promise((resolve, reject) => {
+const tx = db.transaction('snapshots', 'readonly');
+const request = tx.objectStore('snapshots').get(`merge-base:${accountId}`);
+request.onsuccess = () => resolve(request.result && request.result.schemaVersion === CONF.configCloudSchemaVersion ? request.result : null);
+request.onerror = () => reject(request.error || new Error('CONFIG_CLOUD_MERGE_BASE_READ_FAILED'));
+});
+}
+
+async function saveConfigCloudMergeBase(remoteHash, remoteConfigs, localConfigs = collectConfigCloudPackValues().configs) {
+const accountId = getCurrentDriveAccountId();
+if (!accountId || !remoteHash) throw new Error('CONFIG_CLOUD_MERGE_BASE_ACCOUNT_MISSING');
+const db = await openConfigCloudBackupDb();
+await new Promise((resolve, reject) => {
+const tx = db.transaction('snapshots', 'readwrite');
+tx.objectStore('snapshots').put({
+id: `merge-base:${accountId}`, accountId, schemaVersion: CONF.configCloudSchemaVersion,
+remoteHash, remoteConfigs: sortConfigCloudObject(remoteConfigs || {}),
+localConfigs: sortConfigCloudObject(localConfigs || {}), savedAt: new Date().toISOString()
+});
+tx.oncomplete = () => resolve();
+tx.onerror = () => reject(tx.error || new Error('CONFIG_CLOUD_MERGE_BASE_WRITE_FAILED'));
+});
+gmSet('pk_cfg_sync_account_id', accountId);
+pruneConfigCloudLocalEditTimes(localConfigs);
+}
+
+async function clearConfigCloudMergeBase() {
+const accountId = getCurrentDriveAccountId();
+if (!accountId) return;
+const db = await openConfigCloudBackupDb();
+await new Promise((resolve, reject) => {
+const tx = db.transaction('snapshots', 'readwrite');
+tx.objectStore('snapshots').delete(`merge-base:${accountId}`);
+tx.oncomplete = () => resolve();
+tx.onerror = () => reject(tx.error || new Error('CONFIG_CLOUD_MERGE_BASE_DELETE_FAILED'));
+});
+}
+
 async function saveConfigCloudLocalBackup(remotePackage) {
 if (!remotePackage || !remotePackage.manifest || !remotePackage.encodedPayload) throw new Error('CONFIG_CLOUD_LOCAL_BACKUP_UNAVAILABLE');
 const db = await openConfigCloudBackupDb();
@@ -37096,6 +37984,8 @@ console.warn('[Config Cloud] Old sync cleanup failed:', cleanupError);
 }
 const localHash = await hashConfigCloudLocalDefaultConfigs();
 const conflictHash = await hashConfigCloudLocalConflictConfigs();
+try { await saveConfigCloudMergeBase(pack.manifest.payloadHash, pack.payload.configs, pack.payload.configs); }
+catch (baseError) { console.warn('[Config Cloud] Local merge base unavailable:', baseError); }
 gmSet('pk_cfg_sync_last_remote_hash', pack.manifest.payloadHash);
 gmSet('pk_cfg_sync_last_local_hash', localHash.hash);
 gmSet('pk_cfg_sync_last_conflict_hash', conflictHash.hash);
@@ -37183,6 +38073,7 @@ const headers = await getConfigCloudAuthorizedHeaders('config-cloud-clear-missin
 const latest = await fetchOfficialLinkBookmarkSnapshot(headers);
 const cleanup = removeConfigCloudSyncPseudoLinksFromFolders(latest.folders);
 if (!cleanup.removedManifestCount && !cleanup.removedChunkCount) {
+try { await clearConfigCloudMergeBase(); } catch (baseError) { console.warn('[Config Cloud] Local merge base cleanup failed:', baseError); }
 gmSet('pk_cfg_sync_last_remote_hash', '');
 gmSet('pk_cfg_sync_last_local_hash', '');
 gmSet('pk_cfg_sync_last_conflict_hash', '');
@@ -37202,6 +38093,7 @@ await postOfficialLinkBookmarkFolders(cleanup.folders, headers);
 const verified = await fetchOfficialLinkBookmarkSnapshot(headers);
 const remain = collectConfigCloudSyncRecords(verified.folders);
 if (remain.manifests.length || remain.chunks.length) throw new Error('CONFIG_CLOUD_CLEAR_VERIFY_FAILED');
+try { await clearConfigCloudMergeBase(); } catch (baseError) { console.warn('[Config Cloud] Local merge base cleanup failed:', baseError); }
 gmSet('pk_cfg_sync_last_remote_hash', '');
 gmSet('pk_cfg_sync_last_local_hash', '');
 gmSet('pk_cfg_sync_last_conflict_hash', '');
@@ -37260,7 +38152,8 @@ else if (remoteChanged || (!lastRemoteHash && remoteHash)) state = 'remote_chang
 else if (localChanged) state = 'local_changed';
 else if (lastRemoteHash && remoteHash === lastRemoteHash && (!lastLocalHash || !localHash || localHash.hash === lastLocalHash)) state = 'synced';
 else if (lastRemoteHash && !remoteHash) state = 'empty';
-if (report.status === 'failed' || report.status === 'aborted') state = 'failed';
+if ((report.status === 'failed' || report.status === 'aborted') && state !== 'synced') state = 'failed';
+if (report.status === 'conflict' && state !== 'synced') state = 'conflict';
 const labelMap = {
 unsynced: L.status_config_cloud_unsynced,
 synced: L.status_config_cloud_synced,
@@ -37292,6 +38185,129 @@ remoteHash
 
 function isConfigCloudAutoSyncEnabled() {
 return !!gmGet('pk_cfg_auto_sync_enabled', false);
+}
+
+function compareConfigCloudMergeValues(a, b, key) {
+const hasA = Object.prototype.hasOwnProperty.call(a, key);
+const hasB = Object.prototype.hasOwnProperty.call(b, key);
+return hasA === hasB && (!hasA || configValueEquals(a[key], b[key]));
+}
+
+async function applyConfigCloudAutoRemoteChanges(changes) {
+const originals = new Map();
+try {
+for (const [key, value] of changes) {
+originals.set(key, getStoredConfigRaw(key));
+if (value === undefined) removeStoredConfigKey(key);
+else {
+let write;
+configCloudApplyingRemote = true;
+try { write = gmSetAsync(key, normalizeConfigValue(key, value, 'import')); }
+finally { configCloudApplyingRemote = false; }
+await write;
+}
+}
+cleanupConfigPrefixKeys();
+} catch (e) {
+for (const [key, value] of originals) {
+if (value === undefined) removeStoredConfigKey(key);
+else setStoredConfigRaw(key, value);
+}
+throw e;
+}
+}
+
+async function commitConfigCloudAutoPull(remotePackage, remoteConfigs) {
+const localHash = await hashConfigCloudLocalDefaultConfigs();
+const conflictHash = await hashConfigCloudLocalConflictConfigs();
+await saveConfigCloudMergeBase(remotePackage.manifest.payloadHash, remoteConfigs);
+gmSet('pk_cfg_sync_last_remote_hash', remotePackage.manifest.payloadHash);
+gmSet('pk_cfg_sync_last_local_hash', localHash.hash);
+gmSet('pk_cfg_sync_last_conflict_hash', conflictHash.hash);
+gmSet('pk_cfg_sync_last_sync_at', new Date().toISOString());
+writeConfigCloudSyncReport(makeConfigCloudBaseReport('pull', 'success', {
+stage: 'auto', payloadHash: remotePackage.manifest.payloadHash,
+localHash: localHash.hash, conflictHash: conflictHash.hash, writtenLocal: true
+}));
+}
+
+async function reconcileConfigCloudAutomatically() {
+const accountId = getCurrentDriveAccountId();
+const syncedAccountId = String(gmGet('pk_cfg_sync_account_id', '') || '');
+if (!accountId || (syncedAccountId && syncedAccountId !== accountId)) return false;
+const base = await readConfigCloudMergeBase();
+const headers = await getConfigCloudAuthorizedHeaders('config-cloud-auto-missing-token');
+const remote = await readConfigCloudRemotePackage(headers);
+const remoteConfigs = normalizeConfigCloudIncomingConfigs(remote.payload.configs || {});
+if (remoteConfigs.invalid.length) throw new Error('CONFIG_CLOUD_AUTO_REMOTE_INVALID');
+const cloud = remoteConfigs.allowed;
+const local = collectConfigCloudPackValues().configs;
+if (!base) {
+const snapshot = await getConfigCloudSyncStatusSnapshot();
+if (snapshot.trustedBaseline && !snapshot.localChanged && !snapshot.remoteChanged && snapshot.lastRemoteHash === remote.manifest.payloadHash) {
+await saveConfigCloudMergeBase(remote.manifest.payloadHash, cloud, local);
+} else if (snapshot.trustedBaseline && !snapshot.localChanged && snapshot.remoteChanged) {
+const latest = await readConfigCloudLatestManifestForStatus();
+if (!latest || latest.payloadHash !== remote.manifest.payloadHash) return false;
+const changed = [...new Set([...Object.keys(local), ...Object.keys(cloud)])]
+.filter(key => !compareConfigCloudMergeValues(local, cloud, key))
+.map(key => [key, Object.prototype.hasOwnProperty.call(cloud, key) ? cloud[key] : undefined]);
+await applyConfigCloudAutoRemoteChanges(changed);
+await commitConfigCloudAutoPull(remote, cloud);
+return true;
+} else if (snapshot.trustedBaseline && snapshot.localChanged && !snapshot.remoteChanged) {
+return await uploadConfigCloudToOfficial({ auto: true, expectedRemoteHash: remote.manifest.payloadHash });
+}
+return false;
+}
+const oldLocal = base.localConfigs || {};
+const oldRemote = base.remoteConfigs || {};
+const localEditTimes = getConfigCloudLocalEditTimes();
+const remoteUpdatedAt = Date.parse(remote.manifest.updatedAt || remote.payload.updatedAt || '') || 0;
+const keys = new Set([...Object.keys(oldLocal), ...Object.keys(oldRemote), ...Object.keys(local), ...Object.keys(cloud)]);
+const changes = [];
+const conflicts = [];
+let localChanged = false;
+let remoteChanged = false;
+let requiresUpload = false;
+for (const key of keys) {
+const lc = !compareConfigCloudMergeValues(oldLocal, local, key);
+const rc = !compareConfigCloudMergeValues(oldRemote, cloud, key);
+if (lc) localChanged = true;
+if (rc) remoteChanged = true;
+if (lc && rc && !compareConfigCloudMergeValues(local, cloud, key)) {
+const localUpdatedAt = Number(localEditTimes[key]) || 0;
+if (localUpdatedAt && remoteUpdatedAt && remoteUpdatedAt > localUpdatedAt + 10000) {
+changes.push([key, Object.prototype.hasOwnProperty.call(cloud, key) ? cloud[key] : undefined]);
+} else if (localUpdatedAt && remoteUpdatedAt && localUpdatedAt > remoteUpdatedAt + 10000) {
+requiresUpload = true;
+} else conflicts.push(key);
+} else if (rc && !lc) {
+changes.push([key, Object.prototype.hasOwnProperty.call(cloud, key) ? cloud[key] : undefined]);
+} else if (lc && !rc) requiresUpload = true;
+}
+if (conflicts.length) {
+writeConfigCloudSyncReport(makeConfigCloudBaseReport('auto', 'conflict', {
+stage: 'per_key', conflictCount: conflicts.length, conflictKeys: conflicts.slice(0, 30),
+payloadHash: remote.manifest.payloadHash, keepLocalConfig: true
+}));
+return false;
+}
+if (!localChanged && !remoteChanged) {
+if (base.remoteHash !== remote.manifest.payloadHash || ['failed', 'aborted', 'conflict'].includes(readConfigCloudSyncReport().status)) await commitConfigCloudAutoPull(remote, cloud);
+return false;
+}
+if (changes.length) {
+const latest = await readConfigCloudLatestManifestForStatus();
+if (!latest || latest.payloadHash !== remote.manifest.payloadHash) return false;
+await applyConfigCloudAutoRemoteChanges(changes);
+}
+if (requiresUpload) {
+const ok = await uploadConfigCloudToOfficial({ auto: true, expectedRemoteHash: remote.manifest.payloadHash });
+return ok;
+}
+await commitConfigCloudAutoPull(remote, cloud);
+return true;
 }
 
 function clearConfigCloudAutoUploadSchedule() {
@@ -37326,25 +38342,47 @@ configCloudAutoUploadRunning = true;
 if (typeof S !== 'undefined') S.configCloudBusy = true;
 setOpenConfigCloudSettingsBusy(true);
 try {
-const snapshot = await getConfigCloudSyncStatusSnapshot();
-if (!snapshot.trustedBaseline || !snapshot.localChanged || snapshot.remoteChanged) return false;
-return await uploadConfigCloudToOfficial({ auto: true, expectedRemoteHash: snapshot.remoteHash || snapshot.lastRemoteHash });
+if (navigator.locks && typeof navigator.locks.request === 'function') {
+return await navigator.locks.request('pk-config-cloud-auto-sync', { ifAvailable: true }, lock => lock ? reconcileConfigCloudAutomatically() : false);
+}
+return await reconcileConfigCloudAutomatically();
 } catch (e) {
-console.warn('[Config Cloud] Automatic upload skipped:', e);
+console.warn('[Config Cloud] Automatic sync failed:', e);
+writeConfigCloudSyncReport(makeConfigCloudBaseReport('auto', 'failed', {
+stage: 'reconcile', reason: formatCloudErrorMessage(e, String(e || '')),
+keepLocalConfig: true, keepOldRemote: true
+}));
 return false;
 } finally {
 if (typeof S !== 'undefined') S.configCloudBusy = false;
 setOpenConfigCloudSettingsBusy(false);
 configCloudAutoUploadRunning = false;
+const settingsGroup = document.querySelector('#pk_cfg_cloud_group');
+if (settingsGroup) {
+getConfigCloudSyncStatusSnapshot().then(snapshot => {
+if (settingsGroup.isConnected) updateConfigCloudSettingsPanel(settingsGroup.closest('.pk-modal-ov') || settingsGroup, snapshot);
+}).catch(() => {});
+}
 scheduleConfigCloudAutoUpload();
 }
 }
 
 function startConfigCloudAutoSync() {
+configCloudEditRecorder = (key, normalized) => {
+const schema = getConfigLimitSchema(key);
+if (schema && schema.cloudSync === 'default' && !schema.isPrefix && !schema.lru && !configValueEquals(getConfigCloudLocalValue(key), normalized)) recordConfigCloudLocalEdit(key);
+};
+configCloudEditTrackingActive = isConfigCloudAutoSyncEnabled();
 if (configCloudAutoUploadInterval) return;
 configCloudAutoUploadInterval = window.setInterval(() => {
 if (isConfigCloudAutoSyncEnabled()) void runConfigCloudAutoUpload();
 }, 90000);
+document.addEventListener('visibilitychange', () => {
+if (!document.hidden && isConfigCloudAutoSyncEnabled()) scheduleConfigCloudAutoUpload(2000);
+});
+window.addEventListener('online', () => {
+if (isConfigCloudAutoSyncEnabled()) scheduleConfigCloudAutoUpload(2000);
+});
 if (isConfigCloudAutoSyncEnabled()) scheduleConfigCloudAutoUpload(12000);
 }
 
@@ -37860,7 +38898,7 @@ const rawName = await showPrompt(
 isEdit ? L.msg_rename_prompt : L.msg_newfolder_prompt,
 originalName,
 isEdit ? L.modal_rename_title : L.title_prompt,
-{ duplicateCheck, duplicateText: L.err_name_exists, maxLen: getLinkBookmarkFieldMaxLen('folder') }
+{ duplicateCheck, duplicateText: L.err_name_exists, maxLen: getLinkBookmarkFieldMaxLen('folder'), renameKind: isEdit ? 'folder' : '', adaptiveNameInput: !isEdit }
 );
 const name = normalizeLinkBookmarkLimitedText(rawName, 'folder', true);
 if (!name || (isEdit && name === originalName)) return;
@@ -38169,27 +39207,11 @@ return `${prefix}${esc(raw.substring(start, idx))}<b style="color:var(--pk-match
 
 function setLinkBookmarkFolderPageForIndex(folderIndex) {
 const folders = ensureLinkBookmarkFolders();
-const safeIndex = getClampedLinkBookmarkFolderIndex(folderIndex, folders);
-const renderEntries = getLinkBookmarkFolderRenderEntries(folders);
-if (renderEntries.fixed.some(entry => entry.index === safeIndex)) {
-S.linkBookmarkFolderPage = 1;
-return;
-}
-const firstPageSize = getLinkBookmarkPositiveInt(S.linkBookmarkFolderFirstPageSize, getLinkBookmarkPositiveInt(S.linkBookmarkFolderPageSize, 1));
-const pageSize = getLinkBookmarkPositiveInt(S.linkBookmarkFolderPageSize, 1);
-const pagedPos = renderEntries.paged.findIndex(entry => entry.index === safeIndex);
-if (pagedPos < 0) {
-S.linkBookmarkFolderPage = 1;
-return;
-}
-const page = pagedPos < firstPageSize ? 1 : 2 + Math.floor((pagedPos - firstPageSize) / pageSize);
-const totalPages = renderEntries.paged.length <= firstPageSize ? 1 : 1 + Math.ceil((renderEntries.paged.length - firstPageSize) / pageSize);
-S.linkBookmarkFolderPage = clampLinkBookmarkPage(page, totalPages);
+S.linkBookmarkScrollToFolderIndex = getClampedLinkBookmarkFolderIndex(folderIndex, folders);
 }
 
 function setLinkBookmarkLinkPageForIndex(linkIndex) {
-const pageSize = getLinkBookmarkPositiveInt(S.linkBookmarkLinkPageSize, 1);
-S.linkBookmarkLinkPage = clampLinkBookmarkPage(Math.floor(Math.max(0, Number(linkIndex) || 0) / pageSize) + 1, Number.MAX_SAFE_INTEGER);
+S.linkBookmarkScrollToLinkIndex = Math.max(0, Number(linkIndex) || 0);
 }
 
 function renderLinkBookmarkPager(container, options) {
@@ -38313,6 +39335,14 @@ grid.appendChild(box);
 
 function renderLinkBookmarkPanel() {
 const L = getStrings();
+const previousFolderList = UI.in && UI.in.querySelector('#pk-lbm-folder-list');
+const previousFolderScrollTop = previousFolderList ? previousFolderList.scrollTop : 0;
+const previousLinkGrid = UI.in && UI.in.querySelector('#pk-lbm-grid');
+const previousLinkGridScrollTop = previousLinkGrid ? previousLinkGrid.scrollTop : 0;
+if (S.linkBookmarkGridResizeObserver) {
+S.linkBookmarkGridResizeObserver.disconnect();
+S.linkBookmarkGridResizeObserver = null;
+}
 ensureStaticPanelViewportVisible();
 prepareManagerStaticPanelChrome();
 const folderIcon = getOfficialFolderFallbackIconHtml(24);
@@ -38352,8 +39382,8 @@ UI.in.innerHTML = `
 <button type="button" class="pk-lbm-side-add pk-force-tip" id="pk-lbm-new-folder" data-pk-tip="${esc(L.tip_newfolder)}">${CONF.icons.newfolder}<span>${esc(L.btn_link_bookmark_new_folder)}</span></button>
 </div>
 <div class="pk-lbm-folder-list" id="pk-lbm-folder-list"></div>
+<div class="pk-lbm-scroll-indicator" id="pk-lbm-folder-scroll-indicator"><span></span></div>
 <div class="pk-lbm-sync-tip" id="pk-lbm-sync-tip" style="display:none;">${CONF.icons.help}<span></span></div>
-<div class="pk-lbm-pager pk-lbm-folder-pager" id="pk-lbm-folder-pager" hidden></div>
 </aside>
 <section class="pk-lbm-panel pk-lbm-main">
 <div class="pk-lbm-toolbar">
@@ -38369,12 +39399,11 @@ UI.in.innerHTML = `
 <div class="pk-lbm-duplicate-warning" id="pk-lbm-duplicate-warning"><span></span><button type="button" class="pk-lbm-merge-btn pk-force-tip" id="pk-lbm-merge-duplicates"></button></div>
 <div class="pk-lbm-alert" id="pk-lbm-alert"></div>
 <div class="pk-lbm-grid" id="pk-lbm-grid"></div>
-<div class="pk-lbm-pager pk-lbm-link-pager" id="pk-lbm-link-pager" hidden></div>
+<div class="pk-lbm-scroll-indicator" id="pk-lbm-scroll-indicator"><span></span></div>
 </section>
 </div>
 `;
 const folderList = UI.in.querySelector('#pk-lbm-folder-list');
-const folderPager = UI.in.querySelector('#pk-lbm-folder-pager');
 const folderRenderEntries = getLinkBookmarkFolderRenderEntries(folders);
 const allFolderEntries = folderRenderEntries.fixed.concat(folderRenderEntries.paged);
 let currentIndex = Math.min(Math.max(0, S.linkBookmarkSelectedFolderIndex || 0), folders.length - 1);
@@ -38387,20 +39416,7 @@ S.linkBookmarkResetSelectOnEnter = false;
 currentIndex = allFolderEntries.length ? allFolderEntries[0].index : 0;
 }
 S.linkBookmarkSelectedFolderIndex = currentIndex;
-const firstFolderPageSize = getLinkBookmarkFolderPageSize(folderList, folderRenderEntries.paged.length, folderRenderEntries.fixed.length);
-const folderPageSize = getLinkBookmarkFolderPageSize(folderList, folderRenderEntries.paged.length, 0);
-S.linkBookmarkFolderFirstPageSize = firstFolderPageSize;
-S.linkBookmarkFolderPageSize = folderPageSize;
-const folderTotalPages = folderRenderEntries.paged.length <= firstFolderPageSize ? 1 : 1 + Math.ceil((folderRenderEntries.paged.length - firstFolderPageSize) / folderPageSize);
-S.linkBookmarkFolderPage = clampLinkBookmarkPage(S.linkBookmarkFolderPage, folderTotalPages);
-let visibleFolderEntries;
-if (S.linkBookmarkFolderPage === 1) {
-visibleFolderEntries = folderRenderEntries.fixed.concat(folderRenderEntries.paged.slice(0, firstFolderPageSize));
-} else {
-const folderPageStart = firstFolderPageSize + (S.linkBookmarkFolderPage - 2) * folderPageSize;
-visibleFolderEntries = folderRenderEntries.paged.slice(folderPageStart, folderPageStart + folderPageSize);
-}
-visibleFolderEntries.forEach(entry => {
+const appendFolderEntry = (entry, host) => {
 const folder = entry.folder;
 const index = entry.index;
 const folderBtn = document.createElement('div');
@@ -38451,19 +39467,71 @@ e.preventDefault();
 selectFolder();
 }
 };
-folderList.appendChild(folderBtn);
-});
-renderLinkBookmarkPager(folderPager, {
-page: S.linkBookmarkFolderPage,
-totalPages: folderTotalPages,
-totalCount: allFolderEntries.length,
-showTotal: true,
-totalText: formatI18nCount(L.fmt_link_bookmark_total_folders, { n: String(getLinkBookmarkPositiveInt(allFolderEntries.length, 0)) }),
-onPage: (page) => {
-S.linkBookmarkFolderPage = page;
-renderLinkBookmarkPanel();
+host.appendChild(folderBtn);
+};
+const mobileFolderScroll = isMobileManagerEnvironment();
+const folderRowHeight = mobileFolderScroll ? 48 : 56;
+const folderGap = mobileFolderScroll ? 6 : 10;
+const folderStep = folderRowHeight + folderGap;
+const targetFolderPos = S.linkBookmarkScrollToFolderIndex === null ? -1 : allFolderEntries.findIndex(entry => entry.index === S.linkBookmarkScrollToFolderIndex);
+S.linkBookmarkScrollToFolderIndex = null;
+if (allFolderEntries.length <= 80) {
+allFolderEntries.forEach(entry => appendFolderEntry(entry, folderList));
+folderList.scrollTop = previousFolderScrollTop;
+if (targetFolderPos >= 0) {
+const targetFolder = folderList.children[targetFolderPos];
+if (targetFolder) folderList.scrollTop += targetFolder.getBoundingClientRect().top - folderList.getBoundingClientRect().top;
 }
-});
+} else {
+folderList.classList.add('is-virtual');
+const canvas = document.createElement('div');
+canvas.style.position = 'relative';
+canvas.style.height = `${allFolderEntries.length * folderStep - folderGap}px`;
+folderList.appendChild(canvas);
+let lastStart = -1;
+let lastEnd = -1;
+let frame = 0;
+const paintFolders = () => {
+frame = 0;
+if (!folderList.isConnected) return;
+const start = Math.max(0, Math.floor(folderList.scrollTop / folderStep) - 4);
+const end = Math.min(allFolderEntries.length, Math.ceil((folderList.scrollTop + folderList.clientHeight) / folderStep) + 4);
+if (start === lastStart && end === lastEnd) return;
+lastStart = start;
+lastEnd = end;
+const fragment = document.createDocumentFragment();
+for (let pos = start; pos < end; pos++) {
+const row = document.createElement('div');
+row.style.cssText = `position:absolute;top:${pos * folderStep}px;left:0;right:0;height:${folderRowHeight}px;`;
+appendFolderEntry(allFolderEntries[pos], row);
+row.firstElementChild.style.height = '100%';
+fragment.appendChild(row);
+}
+canvas.replaceChildren(fragment);
+};
+folderList.onscroll = () => { if (!frame) frame = requestAnimationFrame(paintFolders); };
+folderList.scrollTop = targetFolderPos >= 0 ? targetFolderPos * folderStep : previousFolderScrollTop;
+paintFolders();
+}
+folderList.classList.toggle('pk-lbm-mobile-scroll', mobileFolderScroll);
+if (mobileFolderScroll) {
+const indicator = UI.in.querySelector('#pk-lbm-folder-scroll-indicator');
+const thumb = indicator && indicator.firstElementChild;
+const updateIndicator = () => {
+if (!indicator || !thumb || !folderList.isConnected) return;
+const viewportHeight = folderList.clientHeight;
+const contentHeight = folderList.scrollHeight;
+indicator.style.display = contentHeight > viewportHeight + 1 ? 'block' : 'none';
+if (contentHeight <= viewportHeight + 1) return;
+indicator.style.top = `${folderList.offsetTop}px`;
+indicator.style.height = `${viewportHeight}px`;
+const thumbHeight = Math.min(viewportHeight, Math.max(24, viewportHeight * viewportHeight / contentHeight));
+thumb.style.height = `${thumbHeight}px`;
+thumb.style.top = `${(viewportHeight - thumbHeight) * folderList.scrollTop / Math.max(1, contentHeight - viewportHeight)}px`;
+};
+folderList.addEventListener('scroll', updateIndicator, { passive:true });
+requestAnimationFrame(updateIndicator);
+}
 const currentFolder = folders[currentIndex] || folders[0] || getDefaultLinkBookmarkFolders()[0];
 const isCurrentMagnetArchiveFolder = isMagnetArchiveBookmarkFolder(currentFolder);
 const archiveTools = UI.in.querySelector('#pk-lbm-archive-tools');
@@ -38659,26 +39727,20 @@ loadLinkBookmarkOfficial(true);
 };
 }
 const grid = UI.in.querySelector('#pk-lbm-grid');
-const linkPager = UI.in.querySelector('#pk-lbm-link-pager');
 const q = normalizeLinkBookmarkText(S.linkBookmarkSearch).trim();
 const linkRender = getLinkBookmarkLinkRenderEntries(folders, currentIndex, q, L);
-const linkPageSize = getLinkBookmarkLinkPageSize(grid, linkRender.entries.length, linkRender.searchMode);
-S.linkBookmarkLinkPageSize = linkPageSize;
-const linkTotalPages = Math.max(1, Math.ceil(linkRender.entries.length / linkPageSize));
-S.linkBookmarkLinkPage = clampLinkBookmarkPage(S.linkBookmarkLinkPage, linkTotalPages);
-const linkPageStart = (S.linkBookmarkLinkPage - 1) * linkPageSize;
-const links = linkRender.entries.slice(linkPageStart, linkPageStart + linkPageSize);
+const linkScrollKey = `${currentIndex}:${q}`;
+const linkScrollTop = S.linkBookmarkLinkScrollKey === linkScrollKey ? previousLinkGridScrollTop : 0;
+S.linkBookmarkLinkScrollKey = linkScrollKey;
 if (S.linkBookmarkSyncStatus === 'failed' && !S.linkBookmarkHasLoaded && S.linkBookmarkError) {
 const readFailTitle = S.linkBookmarkError === L.msg_link_bookmark_data_invalid ? S.linkBookmarkError : L.msg_link_bookmark_read_failed_retry;
 renderLinkBookmarkEmpty(grid, readFailTitle, '');
-renderLinkBookmarkPager(linkPager, { page: 1, totalPages: 1 });
 } else if (!linkRender.entries.length) {
 renderLinkBookmarkEmpty(grid, q ? L.msg_link_bookmark_no_match : L.msg_link_bookmark_empty, '');
-renderLinkBookmarkPager(linkPager, { page: 1, totalPages: 1 });
 } else {
 grid.classList.remove('is-empty');
 grid.innerHTML = '';
-links.forEach(entry => {
+const appendLinkBookmarkCard = (entry, host) => {
 const link = entry.link;
 const folderIndex = entry.folderIndex;
 const linkIndex = entry.linkIndex;
@@ -38804,22 +39866,94 @@ addAction(CONF.icons.del, L.btn_link_bookmark_delete, true, () => deleteLinkBook
 card.appendChild(head);
 card.appendChild(metaEl);
 card.appendChild(actions);
-grid.appendChild(card);
-});
-if (adjustLinkBookmarkPageForClippedCards(grid, linkRender, links, linkPageSize)) return;
-const finalLinkPageSize = getLinkBookmarkPositiveInt(S.linkBookmarkLinkPageSize, linkPageSize);
-const finalLinkTotalPages = Math.max(1, Math.ceil(linkRender.entries.length / finalLinkPageSize));
-S.linkBookmarkLinkPage = clampLinkBookmarkPage(S.linkBookmarkLinkPage, finalLinkTotalPages);
-renderLinkBookmarkPager(linkPager, {
-page: S.linkBookmarkLinkPage,
-totalPages: finalLinkTotalPages,
-totalCount: linkRender.entries.length,
-showTotal: true,
-onPage: (page) => {
-S.linkBookmarkLinkPage = page;
-renderLinkBookmarkPanel();
+host.appendChild(card);
+};
+const entries = linkRender.entries;
+const getLayout = () => {
+const mobile = typeof isMobileManagerEnvironment === 'function' && isMobileManagerEnvironment();
+const style = getComputedStyle(grid);
+const gap = parseFloat(style.columnGap) || (mobile ? 10 : 14);
+const rowGap = parseFloat(style.rowGap) || (mobile ? 10 : 14);
+const minWidth = mobile ? grid.clientWidth : (UI.win && UI.win.classList.contains('pk-maximized') ? 300 : (window.innerWidth <= 900 ? 220 : 260));
+return { columns: mobile ? 1 : Math.max(1, Math.floor((grid.clientWidth + gap) / (minWidth + gap))), gap, rowGap, height: mobile ? 148 : 156 };
+};
+if (entries.length <= 80) {
+entries.forEach(entry => appendLinkBookmarkCard(entry, grid));
+const targetIndex = S.linkBookmarkScrollToLinkIndex;
+S.linkBookmarkScrollToLinkIndex = null;
+if (targetIndex !== null && targetIndex !== undefined) {
+const targetCard = grid.children[targetIndex];
+if (targetCard) grid.scrollTop += targetCard.getBoundingClientRect().top - grid.getBoundingClientRect().top;
+} else grid.scrollTop = linkScrollTop;
+} else {
+grid.classList.add('is-virtual');
+const canvas = document.createElement('div');
+canvas.style.position = 'relative';
+grid.appendChild(canvas);
+let lastStart = -1;
+let lastEnd = -1;
+let lastColumns = -1;
+let frame = 0;
+const paint = () => {
+frame = 0;
+if (!grid.isConnected) return;
+const layout = getLayout();
+const totalRows = Math.ceil(entries.length / layout.columns);
+const step = layout.height + layout.rowGap;
+const start = Math.max(0, Math.floor(grid.scrollTop / step) - 3);
+const end = Math.min(totalRows, Math.ceil((grid.scrollTop + grid.clientHeight) / step) + 3);
+canvas.style.height = `${Math.max(0, totalRows * step - layout.rowGap)}px`;
+if (start === lastStart && end === lastEnd && layout.columns === lastColumns) return;
+lastStart = start;
+lastEnd = end;
+lastColumns = layout.columns;
+const fragment = document.createDocumentFragment();
+for (let rowIndex = start; rowIndex < end; rowIndex++) {
+const row = document.createElement('div');
+row.style.cssText = `position:absolute;top:${rowIndex * step}px;left:0;right:0;height:${layout.height}px;display:grid;grid-template-columns:repeat(${layout.columns},minmax(0,1fr));gap:${layout.gap}px;`;
+for (let col = 0; col < layout.columns; col++) {
+const entry = entries[rowIndex * layout.columns + col];
+if (entry) appendLinkBookmarkCard(entry, row);
 }
+fragment.appendChild(row);
+}
+canvas.replaceChildren(fragment);
+};
+grid.onscroll = () => { if (!frame) frame = requestAnimationFrame(paint); };
+const targetIndex = S.linkBookmarkScrollToLinkIndex;
+S.linkBookmarkScrollToLinkIndex = null;
+const initialLayout = getLayout();
+paint();
+grid.scrollTop = targetIndex !== null && targetIndex !== undefined ? Math.floor(targetIndex / initialLayout.columns) * (initialLayout.height + initialLayout.rowGap) : linkScrollTop;
+paint();
+const resizeObserver = new ResizeObserver(() => {
+if (!grid.isConnected) { resizeObserver.disconnect(); return; }
+lastStart = -1;
+if (!frame) frame = requestAnimationFrame(paint);
 });
+resizeObserver.observe(grid);
+S.linkBookmarkGridResizeObserver = resizeObserver;
+}
+const mobileLinkScroll = isMobileManagerEnvironment();
+grid.classList.toggle('pk-lbm-mobile-scroll', mobileLinkScroll);
+if (mobileLinkScroll) {
+const indicator = UI.in.querySelector('#pk-lbm-scroll-indicator');
+const thumb = indicator && indicator.firstElementChild;
+const updateIndicator = () => {
+if (!indicator || !thumb || !grid.isConnected) return;
+const viewportHeight = grid.clientHeight;
+const contentHeight = grid.scrollHeight;
+indicator.style.display = contentHeight > viewportHeight + 1 ? 'block' : 'none';
+if (contentHeight <= viewportHeight + 1) return;
+indicator.style.top = `${grid.offsetTop}px`;
+indicator.style.height = `${viewportHeight}px`;
+const thumbHeight = Math.min(viewportHeight, Math.max(24, viewportHeight * viewportHeight / contentHeight));
+thumb.style.height = `${thumbHeight}px`;
+thumb.style.top = `${(viewportHeight - thumbHeight) * grid.scrollTop / Math.max(1, contentHeight - viewportHeight)}px`;
+};
+grid.addEventListener('scroll', updateIndicator, { passive:true });
+requestAnimationFrame(updateIndicator);
+}
 }
 }
 if (UI.pop) {
@@ -39583,7 +40717,7 @@ UI.in.style.height = `${groupedListMeta ? groupedListMeta.totalHeight : S.displa
 const top = UI.vp.scrollTop;
 const h = UI.vp.clientHeight;
 const buffer = CONF.buffer || 20;
-const gridBufferRows = 3;
+const gridBufferRows = isMobileLayout ? 2 : 3;
 
 let start = 0;
 let end = 0;
@@ -41077,7 +42211,7 @@ const displayDur = Number(S.durationMap.get(d.id) || d._history_duration || d.pa
 const curT = Math.max(0, Math.round(Number(d._history_progress || 0)));
 const totalT = Math.max(0, Math.round(displayDur));
 const pctText = totalT > 0 ? `${Math.round(Math.min(100, Math.max(0, (curT / totalT) * 100)))}%` : '-';
-const playLabel = ({ zh: '播放', tc: '播放', en: 'Played', ko: '재생', ja: '再生', id: 'Diputar', ms: 'Dimainkan' })[getLang()] || 'Played';
+const playLabel = L.lbl_history_played;
 const historyReference = d._history_reference_resource || {};
 const historyModifiedRaw = d._history_file_modified_time || historyReference.modified_time || historyReference.updated_time || d.modified_time || '';
 const historyModifiedText = historyModifiedRaw ? fmtDate(historyModifiedRaw) : '-';
@@ -42338,7 +43472,22 @@ const rows = UI.in.children;
 for (let k = 0; k < rows.length; k++) {
 const r = rows[k];
 
-if (r.dataset.id) {
+if (r.classList.contains('pk-group-hd')) {
+    const grpChk = r.querySelector('.pk-grp-chk');
+    if (!grpChk) continue;
+    const gIds = Array.isArray(r._pkGroupIds) ? r._pkGroupIds : [];
+    let selCount = 0;
+    gIds.forEach(id => { if (S.isSelected(id)) selCount++; });
+    const isAll = gIds.length > 0 && selCount === gIds.length;
+    const isInd = selCount > 0 && selCount < gIds.length;
+    if (grpChk.checked !== isAll) grpChk.checked = isAll;
+    if (grpChk.indeterminate !== isInd) grpChk.indeterminate = isInd;
+    const groupCheck = grpChk.closest('.pk-mobile-dup-group-check');
+    if (groupCheck) {
+        groupCheck.classList.toggle('is-checked', isAll);
+        groupCheck.classList.toggle('is-indeterminate', isInd);
+    }
+} else if (r.dataset.id) {
     const rid = r.dataset.id;
     const isSelected = S.isSelected(rid);
     const isActiveRow = (S.activeId === rid);
@@ -42359,26 +43508,6 @@ if (r.dataset.id) {
     if (r.className !== cls) r.className = cls;
     const cb = r.querySelector('input[type="checkbox"]');
     if (cb && cb.checked !== isSelected) cb.checked = isSelected;
-}
-else if (r.classList.contains('pk-group-hd')) {
-    const grpChk = r.querySelector('.pk-grp-chk');
-    if (grpChk) {
-        const gNode = S.display[start + k];
-        if (gNode && gNode.isHeader) {
-            const gIdx = parseInt(gNode.id.replace('grp_', ''));
-            const gIds = Array.isArray(gNode.groupIds)
-            ? gNode.groupIds
-            : (S.dupMode ? (S.dupRawGroups[gIdx]?.ids || []) : (S.analyzeMode ? (S.analyzeSimGroups[gIdx]?.ids || []) : []));
-            let selCount = 0;
-            gIds.forEach(id => { if (S.isSelected(id)) selCount++; });
-
-            const isAll = gIds.length > 0 && selCount === gIds.length;
-            const isInd = selCount > 0 && selCount < gIds.length;
-
-            if (grpChk.checked !== isAll) grpChk.checked = isAll;
-            if (grpChk.indeterminate !== isInd) grpChk.indeterminate = isInd;
-        }
-    }
 }
 }
 updateStat();
@@ -42578,6 +43707,7 @@ if (S.shareParseMode && d._isShareItem && S.shareParseListActive) {
 const sp = {
     open: UI.ctx.querySelector('#ctx-open'),
     ext: UI.ctx.querySelector('#ctx-ext-play'),
+    locate: UI.ctx.querySelector('#ctx-share-parse-locate'),
     name: UI.ctx.querySelector('#ctx-copy-name'),
     save: UI.ctx.querySelector('#ctx-share-parse-save'),
     sep2: UI.ctx.querySelector('#sep-2'),
@@ -42590,6 +43720,7 @@ const canExtPlay = isSingle && canExternalPlayItem(item);
 
 if (sp.open) sp.open.style.display = isSingle ? 'flex' : 'none';
 if (sp.ext) sp.ext.style.display = canExtPlay ? 'flex' : 'none';
+if (sp.locate) sp.locate.style.display = isSingle && item && item._isShareInsightItem && item.kind !== 'drive#folder' ? 'flex' : 'none';
 if (sp.sep2) sp.sep2.style.display = isSingle ? 'block' : 'none';
 if (sp.name) sp.name.style.display = 'flex';
 if (sp.sep3) sp.sep3.style.display = 'block';
@@ -43487,8 +44618,9 @@ err.response = { status: res.status, statusCode: res.status, data };
 return err;
 };
 
-const requestFileTransferChunk = async (endpoint, items, apiTargetPid, sourceParentByItemId = null) => {
+const requestFileTransferChunk = async (endpoint, items, apiTargetPid, sourceParentByItemId = null, mergeJobId = '', onSubmitted = null) => {
 const ids = items.map(item => String(item && item.id || '')).filter(Boolean);
+await assertFolderMergeWriteAllowed([...ids, apiTargetPid], mergeJobId);
 const targetFolderId = normalizeRealFolderId(apiTargetPid);
 const targetBaseline = getRealFolderCacheSignature(targetFolderId);
 const res = await fetch(`https://api-drive.mypikpak.com/drive/v1/${endpoint}`, {
@@ -43498,6 +44630,7 @@ body: JSON.stringify({ ids, to: { parent_id: apiTargetPid } })
 });
 const data = await res.json().catch(() => ({}));
 if (!res.ok) throw createFileTransferError(res, data);
+if (typeof onSubmitted === 'function') await onSubmitted(data);
 if (data.task_id) {
 const folderChecks = [{
 folderId: targetFolderId,
@@ -44633,6 +45766,38 @@ svg.style.opacity = '0.6';
 
 function bindUnifiedCrumbFocusBehavior(activeIndex) {
 if (!UI.crumb) return;
+const updateCrumbOverflowHint = () => {
+if (!UI.crumb) return;
+const hasOverflow = UI.crumb.scrollWidth > UI.crumb.clientWidth + 2;
+const leftHidden = hasOverflow && UI.crumb.scrollLeft > 2;
+const rightHidden = hasOverflow && UI.crumb.scrollLeft + UI.crumb.clientWidth < UI.crumb.scrollWidth - 2;
+UI.crumb.classList.toggle('pk-crumb-overflow-left', leftHidden);
+UI.crumb.classList.toggle('pk-crumb-overflow-right', rightHidden);
+UI.crumb.removeAttribute('title');
+if (hasOverflow && !S._crumbScrollHintShown && !S._crumbScrollHintTimer && !gmGet('pk_crumb_scroll_hint_suppressed', false)) {
+S._crumbScrollHintTimer = setTimeout(() => {
+S._crumbScrollHintTimer = null;
+if (!UI.crumb || UI.crumb.scrollWidth <= UI.crumb.clientWidth + 2 || S._crumbScrollHintShown || gmGet('pk_crumb_scroll_hint_suppressed', false)) return;
+S._crumbScrollHintShown = true;
+const L = getStrings();
+const message = isMobileManagerEnvironment() ? L.msg_crumb_scroll_mobile : L.msg_crumb_scroll_desktop;
+const modal = showModal(`<h3 style="border:none;margin-bottom:16px;font-size:18px;font-weight:700;color:var(--pk-fg)">${esc(L.title_crumb_scroll_help)}</h3><div style="line-height:1.6;font-size:14px;color:var(--pk-fg)">${esc(message)}</div><label style="display:flex;align-items:center;gap:8px;margin-top:22px;font-size:13px;color:var(--pk-fg);cursor:pointer"><input type="checkbox" data-crumb-hint-suppress style="width:16px;height:16px;accent-color:var(--pk-pri)"><span>${esc(L.lbl_crumb_dont_show)}</span></label><div class="pk-modal-act"><button type="button" class="pk-btn pri" data-crumb-hint-ok>${esc(L.btn_ok)}</button></div>`, { mobileType: 'dialog' });
+const modalBox = modal.querySelector('.pk-modal');
+if (modalBox) Object.assign(modalBox.style, { width: 'min(420px, calc(100vw - 32px))', padding: '30px', boxSizing: 'border-box' });
+modal.querySelector('[data-crumb-hint-suppress]').addEventListener('change', e => gmSet('pk_crumb_scroll_hint_suppressed', e.target.checked));
+modal.querySelector('[data-crumb-hint-ok]').addEventListener('click', () => modal.remove());
+}, 250);
+}
+};
+if (!UI.crumb._pkOverflowHintBound) {
+UI.crumb.addEventListener('scroll', updateCrumbOverflowHint, { passive: true });
+if (typeof ResizeObserver === 'function') {
+const observer = new ResizeObserver(updateCrumbOverflowHint);
+observer.observe(UI.crumb);
+UI.crumb._pkOverflowHintObserver = observer;
+}
+UI.crumb._pkOverflowHintBound = true;
+}
 const nodes = [...UI.crumb.querySelectorAll('span:not(.pk-crumb-sep)')];
 const maxIdx = Math.max(0, nodes.length - 1);
 const idx = Number.isFinite(Number(activeIndex)) ? Number(activeIndex) : maxIdx;
@@ -44664,6 +45829,7 @@ if (!targetNode) return;
 const containerWidth = UI.crumb.offsetWidth;
 const centerOffset = targetNode.offsetLeft + (targetNode.offsetWidth / 2) - (containerWidth / 2);
 UI.crumb.scrollTo({ left: centerOffset, behavior: 'smooth' });
+updateCrumbOverflowHint();
 }, 0);
 }
 
@@ -44789,23 +45955,30 @@ return [{ id: root.id || '', name: L.picker_all || L.label_share_parse_root, kin
 }
 const target = basePath[basePath.length - 1];
 const parentId = target && !target._sharePanel ? (target.id || '') : getShareParseRootParentId();
-const toFolderItem = (raw, idx) => {
-const rawKind = String(raw && raw.kind || '').toLowerCase();
-const mime = raw && (raw.mime_type || raw.mimeType || raw.content_type || '');
-const isFolder = raw && (raw.kind === 'drive#folder' || rawKind === 'folder' || rawKind.includes('folder') || mime === 'application/x-directory');
-if (!isFolder) return null;
-const id = String((raw.id || raw.file_id || raw.fileId || raw.resource_id || raw.resourceId || `share_${parentId || 'root'}_${idx}`));
-const name = raw.name || raw.file_name || raw.title || '';
-return { ...raw, id, name, kind: 'drive#folder', parent_id: parentId, icon_link: raw.icon_link || raw.iconLink || raw.icon || '', _isShareItem: true, _sharePath: basePath.concat([{ id, name, parent_id: parentId }]) };
-};
 if (crumbIndex === path.length - 1 && String(parentId || '') === String(S.shareParseCurParentId || '')) {
 return (Array.isArray(S.shareParseItems) ? S.shareParseItems : []).filter(item => item && item.kind === 'drive#folder');
 }
+const cached = readShareParseFolderCache(parentId || '');
+if (cached && !cached.nextPageToken) return cached.items.filter(item => item && item.kind === 'drive#folder');
+const items = cached ? cached.items : [];
+let pageToken = cached ? cached.nextPageToken : '';
+const seenTokens = new Set();
 try {
-const raw = await fetchShareDetail(parentId || '', '');
-return getShareDetailFiles(raw).map(toFolderItem).filter(Boolean);
+do {
+if (pageToken) {
+if (seenTokens.has(pageToken)) break;
+seenTokens.add(pageToken);
+}
+const raw = await fetchShareDetail(parentId || '', pageToken || '');
+const offset = items.length;
+items.push(...getShareDetailFiles(raw).map((file, idx) => mapShareDetailFile(file, offset + idx, { parentId, path: basePath })));
+pageToken = getShareDetailNextToken(raw);
+writeShareParseFolderCacheEntry(parentId || '', basePath, items, pageToken || '');
+if (pageToken) await new Promise(resolve => setTimeout(resolve, 0));
+} while (pageToken);
+return items.filter(item => item && item.kind === 'drive#folder');
 } catch(e) {
-return [];
+return items.filter(item => item && item.kind === 'drive#folder');
 }
 };
 const showShareParseCurrentCrumbDropdown = async (e, triggerEl, crumbIndex = path.length - 1) => {
@@ -44821,7 +45994,7 @@ UI.crumb.querySelectorAll('.pk-crumb-sep').forEach(sep => {
 sep.classList.remove('pk-active');
 sep.innerHTML = CONF.crumbIcons.right;
 });
-const folders = await resolveShareParseCrumbFolders(crumbIndex);
+const folders = sortShareParseDisplayList(await resolveShareParseCrumbFolders(crumbIndex));
 if (!folders.length || !S.shareParseMode || !S.shareParseListActive || !triggerEl.isConnected || !UI.crumb || !UI.crumb.contains(triggerEl)) return;
 const pop = document.createElement('div');
 pop.id = 'pk-main-crumb-pop';
@@ -45062,7 +46235,7 @@ const shareHistorySearch = document.querySelector('#pk_share_history_search');
 if (shareHistorySearch && focusSearchInput(shareHistorySearch)) return;
 const linkBookmarkSearch = S.linkBookmarkMode ? document.querySelector('#pk-lbm-search-input') : null;
 if (linkBookmarkSearch && focusSearchInput(linkBookmarkSearch)) return;
-const hasActiveOverlay = document.querySelector('.pk-modal-ov, .pk-img-ov, #pk-player-ov, #pk-audio-ov');
+const hasActiveOverlay = S.getTopModalOverlay() || document.querySelector('.pk-img-ov, #pk-player-ov, #pk-audio-ov');
 if (!hasActiveOverlay && UI.searchInput && focusSearchInput(UI.searchInput)) return;
 return;
 }
@@ -45145,7 +46318,7 @@ showBlacklistModal();
 }
 }
 
-const hasActiveOverlay = document.querySelector('.pk-modal-ov');
+const hasActiveOverlay = S.getTopModalOverlay();
 if (hasActiveOverlay) return;
 
 if (e.key === 'F2') {
@@ -45459,7 +46632,7 @@ return;
 lastSideMouseBtn = btn;
 lastSideMouseTs = now;
 
-const hasFrontOverlay = !!document.querySelector('.pk-modal-ov, .pk-img-ov, #pk-player-ov, #pk-audio-ov');
+const hasFrontOverlay = !!(S.getTopModalOverlay() || document.querySelector('.pk-img-ov, #pk-player-ov, #pk-audio-ov'));
 if (!hasFrontOverlay) {
 const t = e.target;
 if (t && (t.closest('textarea') || t.closest('input:not([type="checkbox"]):not([type="button"]):not([type="submit"])') || t.closest('[contenteditable="true"]'))) {
@@ -45504,6 +46677,27 @@ window.addEventListener('click', mouseSideNavHandler, { capture: true, passive: 
 
 if (window._pkBrowserNavPopHandler) window.removeEventListener('popstate', window._pkBrowserNavPopHandler, true);
 window._pkBrowserNavPopHandler = e => {
+if (isMobileManagerEnvironment() && !S.getTopBrowserOverlay() && handleMobileSearchPopState(e)) {
+if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+else e.stopPropagation();
+return;
+}
+if (isMobileManagerEnvironment() && (S.mobileSelectionMode || S.mobileSelectionHistoryClosing) && !S.getTopBrowserOverlay()) {
+const selectionActive = S.mobileSelectionMode;
+S.mobileSelectionHistoryClosing = false;
+const frozenKey = S.navFrozenBucket;
+const frozenPath = frozenKey && S.navBuckets[frozenKey] && S.navBuckets[frozenKey].current;
+const currentNav = S.getCurrentBrowserNavPayloadForGuard() || (frozenKey && Array.isArray(frozenPath) && frozenPath.length
+? S.makeBrowserNavPayload(frozenKey, frozenPath, S.browserNavSeq) : null);
+const landedNav = S.getBrowserNavPayload(e && e.state);
+if (selectionActive) exitMobileSelectionMode(true, true);
+if (currentNav && (!landedNav || currentNav.sig !== landedNav.sig)) {
+S.restoreBrowserNavAfterOverlayBack(currentNav, landedNav, landedNav && landedNav.seq);
+}
+if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+else e.stopPropagation();
+return;
+}
 if (S && typeof S.queueBrowserNavPopState === 'function') S.queueBrowserNavPopState(e);
 };
 window.addEventListener('popstate', window._pkBrowserNavPopHandler, true);
@@ -47087,7 +48281,7 @@ if (typeof opts.onLikelyFail === 'function') opts.onLikelyFail({ cleanUrl, unsup
 
 if (button) {
 button.disabled = true;
-button.textContent = 'VLC…';
+button.textContent = getStrings().msg_vlc_launching;
 }
 window.addEventListener('blur', markOpened, { once: true });
 document.addEventListener('visibilitychange', onVisibility, true);
@@ -48974,6 +50168,9 @@ Number(token || 0) === Number(qualitySwitchGraceMediaToken || 0) &&
 qualitySwitchGraceUntil > Date.now()
 );
 let activeHealthTimer = null;
+let visualSwitchWatchTimer = null;
+let visualSwitchWatchRequestId = 0;
+let visualSwitchRecoveryCount = 0;
 let mobileAudioWatchdogTimer = null;
 let mobileAudioWatchdogState = null;
 let mobileAudioFallbackAttemptedUrl = '';
@@ -49251,7 +50448,7 @@ const refreshErrVlcSourceForRetry = () => {
 if (!mobileExternalPlayer || !item || vlcRetryRefreshPromise) return vlcRetryRefreshPromise;
 vlcRetryRefreshPromise = (async () => {
 launchBtn.disabled = true;
-launchBtn.textContent = 'VLC…';
+launchBtn.textContent = L.msg_vlc_launching;
 const fresh = await refreshExternalPlaybackSource(item, selectedErrName);
 if (fresh && fresh.url) {
 selectedErrUrl = fresh.url;
@@ -49481,6 +50678,7 @@ setTimeout(()=>tip.remove(), 3000);
 
 const softSwitch = async (newIdx, scrollMode = 'smooth') => {
 if (!videoPlaylist[newIdx]) return;
+clearMobileVideoHoldLock(false);
 const requestedItem = videoPlaylist[newIdx];
 if (getVisualMediaKind(requestedItem) === 'image') {
 return switchVisualMediaOverlay(d, requestedItem);
@@ -49491,6 +50689,12 @@ mediaSessionToken++;
 qualitySwitchGraceUntil = 0;
 qualitySwitchGraceMediaToken = 0;
 const myReqId = switchReqId;
+visualSwitchWatchRequestId = myReqId;
+visualSwitchRecoveryCount = 0;
+if (visualSwitchWatchTimer) {
+clearInterval(visualSwitchWatchTimer);
+visualSwitchWatchTimer = null;
+}
 abortActiveVideoDetailRequest();
 isSwitching = true;
 qualityList = [];
@@ -49574,6 +50778,7 @@ const knownDur = (newItem.params && newItem.params.duration) ||
 tDur.textContent = knownDur > 0 ? fmtPlayerT(knownDur) : fmtPlayerLoadingT();
 }
 
+resetMobileVideoZoom();
 transformState = { rotate: 0, flipH: 1, flipV: 1, ratio: 'default' };
 if (typeof applyTransform === 'function') applyTransform();
 
@@ -49782,6 +50987,10 @@ progFilled.style.setProperty('width', `${pct}%`, 'important');
 }
 
 const currentMediaToken = ++mediaSessionToken;
+if (visualSwitchWatchTimer) {
+clearInterval(visualSwitchWatchTimer);
+visualSwitchWatchTimer = null;
+}
 
 if (customStartTime === null && !loadedHistoryProgress && shouldSyncOfficialPlayHistory(item) && shouldLoadVideoProgressCache()) {
 fetchOfficialPlayHistoryProgress(pId).then((officialProgress) => {
@@ -49864,6 +51073,72 @@ v._bufferingSince = null;
 v._blackScreenCount = 0;
 box.classList.add('buffering');
 resetVideoFramePresentation(currentMediaToken);
+if (visualSwitchWatchRequestId && visualSwitchWatchRequestId === switchReqId) {
+const watchRequestId = visualSwitchWatchRequestId;
+const watchItem = item;
+const startPosition = Number(v.currentTime || 0);
+let lastAudioTime = startPosition;
+let audioProgressStartedAt = 0;
+const getFrameCount = () => {
+try {
+const quality = v.getVideoPlaybackQuality && v.getVideoPlaybackQuality();
+return Number(quality ? quality.totalVideoFrames : v.webkitDecodedFrameCount);
+} catch (e) { return NaN; }
+};
+const initialFrameCount = getFrameCount();
+visualSwitchWatchTimer = setInterval(() => {
+if (isStaleMediaSession(currentMediaToken) || watchRequestId !== switchReqId || item !== watchItem || hasPresentedVideoFrame) {
+clearInterval(visualSwitchWatchTimer);
+visualSwitchWatchTimer = null;
+return;
+}
+if (box.querySelector('.pk-err-dialog')) {
+clearInterval(visualSwitchWatchTimer);
+visualSwitchWatchTimer = null;
+return;
+}
+if (v.paused) {
+audioProgressStartedAt = 0;
+return;
+}
+if (shutterTargetTime > 0 && Number(v.currentTime || 0) < shutterTargetTime - 0.5) return;
+const audioTime = Number(v.currentTime || 0);
+if (audioTime - startPosition < 1.5) return;
+if (audioTime - lastAudioTime < 0.1) {
+audioProgressStartedAt = 0;
+return;
+}
+lastAudioTime = audioTime;
+if (!audioProgressStartedAt) audioProgressStartedAt = Date.now();
+if (Date.now() - audioProgressStartedAt < 4000) return;
+const frameCount = getFrameCount();
+const newFrames = Number.isFinite(frameCount) && Number.isFinite(initialFrameCount) &&
+(frameCount >= initialFrameCount ? frameCount - initialFrameCount : frameCount);
+if (newFrames >= 2 && isCurrentVideoFrameReady(currentMediaToken)) {
+cancelPresentedFrameWatch();
+requestAnimationFrame(() => requestAnimationFrame(() => revealPresentedVideoFrame(currentMediaToken)));
+return;
+}
+clearInterval(visualSwitchWatchTimer);
+visualSwitchWatchTimer = null;
+if (visualSwitchRecoveryCount++ === 0) {
+const retryTime = Number(v.currentTime || 0);
+const retryUrl = String(currentLink || url);
+console.warn('[VideoSwitch] Audio progressed without a new video frame; reloading source.', { readyState: v.readyState, videoWidth: v.videoWidth, videoHeight: v.videoHeight, frameCount, initialFrameCount });
+v.pause();
+v.removeAttribute('src');
+v.load();
+const retryLoad = loadSource(retryUrl, retryTime);
+const retryToken = mediaSessionToken;
+retryLoad.then(() => {
+if (!isStaleMediaSession(retryToken) && item === watchItem) v.play().catch(() => {});
+}).catch(() => {});
+} else {
+console.warn('[VideoSwitch] Video frame still unavailable after source reload.');
+handleVideoError({ force: true, target: v, mediaToken: currentMediaToken });
+}
+}, 1000);
+}
 
 const isPikPakTsHls = isPikPakTsDownloaderUrl(url);
 const isM3u8 = url.includes('.m3u8') || isPikPakTsHls;
@@ -50350,7 +51625,7 @@ clearMobileAudioWatchdog();
 
 const savedTime = Math.max(0, Number(v.currentTime || 0) || 0);
 const wasPlaying = !v.paused;
-const playbackRate = selectedPlaybackRate;
+const playbackRate = mobileVideoHoldLocked ? mobileVideoHoldLockRate : selectedPlaybackRate;
 
 console.warn('[AudioCheck] Mobile original audio is unavailable; switching to 1080P.', {
 reason,
@@ -50538,9 +51813,13 @@ ${mkSvg(icons.playCenter)}
 <span id="pk_p_vol_val">100%</span>
 </div>
 
+<div class="pk-p-brightness-indicator" id="pk_p_brightness_indicator" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><span id="pk_p_brightness_value">100%</span></div>
+
 <div class="pk-p-hold-speed-indicator" id="pk_p_hold_speed_indicator" aria-live="polite" aria-hidden="true">
+<svg class="pk-hold-speed-ring" viewBox="0 0 80 30" preserveAspectRatio="none" aria-hidden="true"><path pathLength="100" d="M40 .75 H65 A14.25 14.25 0 0 1 79.25 15 A14.25 14.25 0 0 1 65 29.25 H15 A14.25 14.25 0 0 1 .75 15 A14.25 14.25 0 0 1 15 .75 H40"/></svg>
 <svg viewBox="0 0 1024 1024" aria-hidden="true"><path d="M204.288 744.277333A21.333333 21.333333 0 0 1 170.666667 726.826667V297.173333a21.333333 21.333333 0 0 1 33.621333-17.450666l304.341333 214.869333a21.333333 21.333333 0 0 1 0 34.816l-304.341333 214.869333zM554.666667 297.173333a21.333333 21.333333 0 0 1 33.621333-17.450666l304.341333 214.869333a21.333333 21.333333 0 0 1 0 34.816l-304.341333 214.869333a21.333333 21.333333 0 0 1-33.621333-17.450666V297.173333z"/></svg>
 <span id="pk_p_hold_speed_value">2x</span>
+<svg class="pk-hold-speed-lock-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3h1a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h1zm2 0h6V7a3 3 0 0 0-6 0v3zm-3 2v8h12v-8H6z"/></svg>
 </div>
 
 <div class="pk-p-seek-indicator" id="pk_p_seek_indicator">
@@ -50549,6 +51828,8 @@ ${mkSvg(icons.playCenter)}
 
 <div class="pk-p-side-nav L" id="pk_p_side_L" data-pk-tip="${L.btn_prev_video}">${mkSvg('<path d="M15.5 19l-7-7 7-7"/>')}</div>
 <div class="pk-p-side-nav R" id="pk_p_side_R" data-pk-tip="${L.btn_next_video}">${mkSvg('<path d="M8.5 19l7-7-7-7"/>')}</div>
+<button type="button" id="pk_p_mobile_full" data-pk-no-swipe aria-label="${esc(L.btn_mobile_fullscreen_play)}">${mkSvg('<path d="M8 5H5v3m11-3h3v3M5 16v3h3m11-3v3h-3"/>')}<span>${esc(L.btn_mobile_fullscreen_play)}</span></button>
+<button type="button" id="pk_p_zoom_reset" data-pk-no-swipe aria-label="${esc(L.btn_reset_video_zoom)}">${esc(L.btn_reset_video_zoom)}</button>
 
 <div class="pk-player-top">
 <div class="pk-player-title">[${curListIdx + 1}/${totalInList}] ${esc(item.name)}</div>
@@ -50650,6 +51931,7 @@ ${mkSvg(icons.playCenter)}
         <div class="pk-sub-tab active" data-target="pane-sub">${L.tab_sub}</div>
         <div class="pk-sub-tab" data-target="pane-size">${L.tab_size}</div>
         <div class="pk-sub-tab" data-target="pane-more">${L.tab_more}</div>
+        <div class="pk-sub-tab pk-mobile-gesture-tab" data-target="pane-gesture">${L.tab_gesture}</div>
     </div>
 
     <div class="pk-sub-pane active" id="pane-sub">
@@ -50763,6 +52045,20 @@ ${mkSvg(icons.playCenter)}
         </div>
     </div>
 </div>
+<div class="pk-sub-pane" id="pane-gesture">
+    <div style="font-weight:bold; margin-bottom:5px; color:#fff;">${L.lbl_double_tap}</div>
+    <div class="pk-sub-radio-grp">
+        <label class="pk-sub-radio-item"><input type="radio" name="pk_mobile_double_tap" value="pause"> ${L.opt_double_tap_pause}</label>
+        <label class="pk-sub-radio-item"><input type="radio" name="pk_mobile_double_tap" value="standard"> ${L.opt_double_tap_standard}</label>
+        <label class="pk-sub-radio-item"><input type="radio" name="pk_mobile_double_tap" value="reversed"> ${L.opt_double_tap_reversed}</label>
+    </div>
+    <div class="pk-more-sep"></div>
+    <div style="font-weight:bold; margin-bottom:5px; color:#fff;">${L.lbl_vertical_gesture}</div>
+    <div class="pk-sub-radio-grp">
+        <label class="pk-sub-radio-item"><input type="radio" name="pk_mobile_vertical_gesture" value="brightness_left"> ${L.opt_vertical_brightness_left}</label>
+        <label class="pk-sub-radio-item"><input type="radio" name="pk_mobile_vertical_gesture" value="brightness_right"> ${L.opt_vertical_brightness_right}</label>
+    </div>
+</div>
 </div>
 </div>
 
@@ -50778,6 +52074,9 @@ const btnVol = d.querySelector('#pk_p_vol');
 const slideVol = d.querySelector('#pk_p_vol_slide');
 const btnWebFull = d.querySelector('#pk_p_web_full');
 const btnFull = d.querySelector('#pk_p_full');
+const mobileFullBtn = d.querySelector('#pk_p_mobile_full');
+const zoomResetBtn = d.querySelector('#pk_p_zoom_reset');
+let resetMobileVideoZoom = () => {};
 const btnClose = d.querySelector('#pk_p_close');
 const shouldManageMobileVideoOrientation = isTouchOnlyMobileManagerEnvironment();
 let mobileVideoOrientationLock = '';
@@ -51422,8 +52721,24 @@ if (videoEdgeSwipePanel) videoEdgeSwipePanel.style.transform = 'translate3d(0,0,
 });
 videoEdgeSwipeResetTimer = setTimeout(() => clearVideoEdgeSwipeStage(true), 190);
 };
+const mobileVideoZoomPointers = new Map();
+const mobileBrightnessIndicator = d.querySelector('#pk_p_brightness_indicator');
+const mobileBrightnessValue = d.querySelector('#pk_p_brightness_value');
+let mobileBrightnessLevel = 1;
+let mobileBrightnessPointer = null;
+let mobileBrightnessHideTimer = 0;
+let mobileVerticalGestureMode = gmGet('pk_mobile_vertical_gesture_mode', 'brightness_left');
+const isMobileVideoBrightnessZone = (clientX, rect) => {
+const edgeGuard = Math.min(30, Math.max(16, rect.width * 0.06));
+return mobileVerticalGestureMode === 'brightness_right'
+? clientX >= rect.left + rect.width * 0.62 && clientX <= rect.right - edgeGuard
+: clientX >= rect.left + edgeGuard && clientX <= rect.left + rect.width * 0.38;
+};
 const cleanupMobileVideoSwipe = bindMobileVerticalMediaSwipeStage(box, {
 stage: videoSwipeStage,
+cancelOnMultiTouch: true,
+canStart: () => mobileVideoZoomPointers.size < 2,
+canStartDirection: (direction, event) => mobileVideoZoomScale <= 1 && !(mobileBrightnessPointer && mobileBrightnessPointer.id === event.pointerId),
 ignoreSelector: '.pk-player-top,.pk-player-controls,.pk-p-prog-wrap,.pk-p-plist-ov,.pk-p-side-nav,.pk-p-sub-pop,.pk-err-dialog,button,input,select,textarea,[data-pk-no-swipe]',
 commitRatio: 0.14,
 minCommitDistance: 64,
@@ -51437,9 +52752,14 @@ directionCorrectionPeak: 28,
 directionCorrectionDistance: 18,
 horizontalCancelRatio: 1.25,
 canStartGesture: (event, gesture) => {
-if (mobileVideoHoldPointerId === null || event?.pointerId !== mobileVideoHoldPointerId) return true;
 const dx = Number(gesture?.dx) || 0;
 const dy = Number(gesture?.dy) || 0;
+if (Math.abs(dy) > Math.abs(dx) * 1.25 && Math.abs(dy) >= 5) {
+const rect = box.getBoundingClientRect();
+const onRight = gesture.startX >= rect.left + rect.width / 2;
+if (onRight === (mobileVerticalGestureMode === 'brightness_right')) return false;
+}
+if (mobileVideoHoldPointerId === null || event?.pointerId !== mobileVideoHoldPointerId) return true;
 return Math.hypot(dx, dy) > MOBILE_VIDEO_HOLD_MOVE_TOLERANCE;
 },
 animationMs: 220,
@@ -51479,17 +52799,25 @@ let hideTimer = null;
 let isMouseOverUI = false;
 let mobileVideoUiVisible = true;
 let mobileVideoTapTimer = 0;
+let mobileVideoTapZone = '';
+let mobileVideoTapCount = 0;
 const MOBILE_VIDEO_TAP_DELAY_MS = 320;
 let mobileVideoHoldTimer = 0;
+let mobileVideoHoldLockTimer = 0;
 let mobileVideoHoldPointerId = null;
 let mobileVideoHoldStartX = 0;
 let mobileVideoHoldStartY = 0;
 let mobileVideoHoldActive = false;
+let mobileVideoHoldLocked = false;
+let mobileVideoHoldLockRate = 1;
 let mobileVideoHoldRestoreRate = 1;
 let mobileVideoHoldSuppressClickUntil = 0;
 const MOBILE_VIDEO_HOLD_DELAY_MS = 450;
+const MOBILE_VIDEO_HOLD_LOCK_DELAY_MS = 1500;
 const MOBILE_VIDEO_HOLD_MOVE_TOLERANCE = 10;
 const MOBILE_VIDEO_HOLD_IGNORE_SELECTOR = '.pk-player-top,.pk-player-controls,.pk-p-prog-wrap,.pk-p-plist-ov,.pk-p-plist-strip,.pk-p-plist-tab,.pk-p-side-nav,.pk-p-sub-pop,.pk-err-dialog,button,input,select,textarea,a,[data-pk-no-swipe]';
+const holdSpeedRingPath = holdSpeedIndicator && holdSpeedIndicator.querySelector('.pk-hold-speed-ring path');
+let mobileVideoHoldRingResetTimer = 0;
 const clearMobileVideoHoldTimer = () => {
 if (!mobileVideoHoldTimer) return;
 clearTimeout(mobileVideoHoldTimer);
@@ -51508,20 +52836,46 @@ return holdRate;
 };
 const releaseMobileVideoHold = (suppressClick = mobileVideoHoldActive) => {
 const wasActive = mobileVideoHoldActive;
+if (wasActive && !mobileVideoHoldLocked && holdSpeedRingPath) {
+    const currentOffset = getComputedStyle(holdSpeedRingPath).strokeDashoffset;
+    holdSpeedRingPath.style.animation = 'none';
+    holdSpeedRingPath.style.strokeDashoffset = currentOffset;
+    if (mobileVideoHoldRingResetTimer) clearTimeout(mobileVideoHoldRingResetTimer);
+    mobileVideoHoldRingResetTimer = setTimeout(() => {
+        mobileVideoHoldRingResetTimer = 0;
+        holdSpeedRingPath.style.animation = '';
+        holdSpeedRingPath.style.strokeDashoffset = '';
+    }, 190);
+}
 clearMobileVideoHoldTimer();
+if (mobileVideoHoldLockTimer) { clearTimeout(mobileVideoHoldLockTimer); mobileVideoHoldLockTimer = 0; }
 mobileVideoHoldPointerId = null;
 mobileVideoHoldStartX = 0;
 mobileVideoHoldStartY = 0;
-if (wasActive) {
+if (wasActive && !mobileVideoHoldLocked) {
     const restoreRate = Number(mobileVideoHoldRestoreRate);
     const normalizedRestoreRate = Number.isFinite(restoreRate) && restoreRate > 0 ? restoreRate : 1;
     v.playbackRate = normalizedRestoreRate;
     syncPlaybackRateUi(normalizedRestoreRate);
 }
 mobileVideoHoldActive = false;
-box.classList.remove('pk-mobile-video-hold-speed');
-if (holdSpeedIndicator) holdSpeedIndicator.setAttribute('aria-hidden', 'true');
+box.classList.remove('pk-mobile-video-hold-speed', 'pk-mobile-video-hold-charging');
+box.classList.toggle('pk-mobile-video-hold-locked', mobileVideoHoldLocked);
+if (holdSpeedIndicator) holdSpeedIndicator.setAttribute('aria-hidden', mobileVideoHoldLocked ? 'false' : 'true');
 if (wasActive && suppressClick) mobileVideoHoldSuppressClickUntil = Date.now() + 500;
+};
+const clearMobileVideoHoldLock = (suppressClick = true) => {
+const wasLocked = mobileVideoHoldLocked;
+if (wasLocked) box.classList.add('pk-mobile-video-hold-unlocking');
+mobileVideoHoldLocked = false;
+mobileVideoHoldLockRate = 1;
+releaseMobileVideoHold(suppressClick);
+if (wasLocked) {
+v.playbackRate = selectedPlaybackRate;
+syncPlaybackRateUi(selectedPlaybackRate);
+setTimeout(() => box.classList.remove('pk-mobile-video-hold-unlocking'), 220);
+}
+if (suppressClick) mobileVideoHoldSuppressClickUntil = Date.now() + 500;
 };
 const isMobileVideoHoldTargetIgnored = (event) => {
 const target = event && event.target;
@@ -51530,19 +52884,38 @@ return !!(target && typeof target.closest === 'function' && target.closest(MOBIL
 const onMobileVideoHoldPointerDown = (event) => {
 if (!isMobileManagerEnvironment() || event.isPrimary === false || (event.pointerType && event.pointerType !== 'touch')) return;
 if (mobileVideoHoldPointerId !== null || isMobileVideoHoldTargetIgnored(event) || box.querySelector('.pk-err-dialog')) return;
-if (v.paused || v.ended || !Number.isFinite(Number(v.playbackRate))) return;
+if (!mobileVideoHoldLocked && (v.paused || v.ended || !Number.isFinite(Number(v.playbackRate)))) return;
 mobileVideoHoldPointerId = event.pointerId;
 mobileVideoHoldStartX = Number(event.clientX) || 0;
 mobileVideoHoldStartY = Number(event.clientY) || 0;
 clearMobileVideoHoldTimer();
+if (mobileVideoHoldLocked) {
+mobileVideoHoldTimer = setTimeout(() => {
+mobileVideoHoldTimer = 0;
+if (mobileVideoHoldPointerId === null || isPlayerDestroyed) return;
+clearMobileVideoHoldLock(true);
+}, MOBILE_VIDEO_HOLD_DELAY_MS);
+return;
+}
 mobileVideoHoldTimer = setTimeout(() => {
     mobileVideoHoldTimer = 0;
     if (mobileVideoHoldPointerId === null || isPlayerDestroyed || v.paused || v.ended) return;
+    if (mobileVideoHoldRingResetTimer) { clearTimeout(mobileVideoHoldRingResetTimer); mobileVideoHoldRingResetTimer = 0; }
+    if (holdSpeedRingPath) { holdSpeedRingPath.style.animation = ''; holdSpeedRingPath.style.strokeDashoffset = ''; }
     mobileVideoHoldRestoreRate = selectedPlaybackRate;
     mobileVideoHoldActive = true;
     syncMobileVideoHoldRate();
     box.classList.add('pk-mobile-video-hold-speed');
+    box.classList.add('pk-mobile-video-hold-charging');
     if (holdSpeedIndicator) holdSpeedIndicator.setAttribute('aria-hidden', 'false');
+    mobileVideoHoldLockTimer = setTimeout(() => {
+        mobileVideoHoldLockTimer = 0;
+        if (mobileVideoHoldPointerId === null || !mobileVideoHoldActive || isPlayerDestroyed || v.paused || v.ended) return;
+        mobileVideoHoldLocked = true;
+        mobileVideoHoldLockRate = Number(v.playbackRate) || getMobileVideoHoldTargetRate();
+        box.classList.remove('pk-mobile-video-hold-charging');
+        box.classList.add('pk-mobile-video-hold-locked');
+    }, MOBILE_VIDEO_HOLD_LOCK_DELAY_MS);
 }, MOBILE_VIDEO_HOLD_DELAY_MS);
 };
 const onMobileVideoHoldPointerMove = (event) => {
@@ -51744,7 +53117,7 @@ const errOv = box.querySelector('.pk-err-ov');
 if (errOv) errOv.remove();
 
 const loader = d.querySelector('.pk-p-loading');
-if (loader) loader.style.display = 'block';
+if (loader && (!hasPresentedVideoFrame || v._pkPresentedFrameToken !== v._pkMediaToken)) loader.style.display = 'block';
 requestPresentedVideoFrame(v._pkMediaToken);
 });
 
@@ -52039,12 +53412,25 @@ let transcodeTimer = null;
 const destroyPlayer = () => {
 if (isPlayerDestroyed) return;
 isPlayerDestroyed = true;
-releaseMobileVideoHold(false);
+cancelBufferingFrameWatch();
+if (visualSwitchWatchTimer) { clearInterval(visualSwitchWatchTimer); visualSwitchWatchTimer = null; }
+cancelSeekTouchCandidate();
+clearMobileVideoHoldLock(false);
+box.removeEventListener('pointerdown', onSeekSecondaryTouch, true);
 box.removeEventListener('pointerdown', onMobileVideoHoldPointerDown, true);
 box.removeEventListener('pointermove', onMobileVideoHoldPointerMove, true);
 box.removeEventListener('pointerup', onMobileVideoHoldPointerEnd, true);
 box.removeEventListener('pointercancel', onMobileVideoHoldPointerEnd, true);
 box.removeEventListener('lostpointercapture', onMobileVideoHoldPointerEnd, true);
+box.removeEventListener('pointerdown', onMobileVideoZoomPointerDown, true);
+box.removeEventListener('pointermove', onMobileVideoZoomPointerMove, true);
+box.removeEventListener('pointerup', onMobileVideoZoomPointerEnd, true);
+box.removeEventListener('pointercancel', onMobileVideoZoomPointerEnd, true);
+box.removeEventListener('pointerdown', onMobileBrightnessPointerDown, true);
+box.removeEventListener('pointermove', onMobileBrightnessPointerMove, true);
+box.removeEventListener('pointerup', onMobileBrightnessPointerEnd, true);
+box.removeEventListener('pointercancel', onMobileBrightnessPointerEnd, true);
+if (mobileBrightnessHideTimer) clearTimeout(mobileBrightnessHideTimer);
 box.removeEventListener('click', onMobileVideoHoldClickCapture, true);
 box.removeEventListener('contextmenu', onMobileVideoHoldContextMenu, true);
 document.removeEventListener('visibilitychange', onMobileVideoHoldVisibilityChange);
@@ -52145,6 +53531,25 @@ let presentedFrameCallbackId = 0;
 let presentedFrameFallbackRaf1 = 0;
 let presentedFrameFallbackRaf2 = 0;
 let posterHideTimer = 0;
+let bufferingFrameCallbackId = 0;
+let bufferingFrameBaseline = NaN;
+let bufferingFrameToken = 0;
+
+const getDecodedVideoFrameCount = () => {
+try {
+const quality = v.getVideoPlaybackQuality && v.getVideoPlaybackQuality();
+return Number(quality ? quality.totalVideoFrames : v.webkitDecodedFrameCount);
+} catch (e) { return NaN; }
+};
+
+const cancelBufferingFrameWatch = () => {
+if (bufferingFrameCallbackId && typeof v.cancelVideoFrameCallback === 'function') {
+try { v.cancelVideoFrameCallback(bufferingFrameCallbackId); } catch (e) {}
+}
+bufferingFrameCallbackId = 0;
+bufferingFrameBaseline = NaN;
+bufferingFrameToken = 0;
+};
 
 const cancelPresentedFrameWatch = () => {
 if (presentedFrameCallbackId && typeof v.cancelVideoFrameCallback === 'function') {
@@ -52172,6 +53577,7 @@ if (posterEl && posterEl.style.opacity === '1') posterEl.style.transition = 'opa
 
 const resetVideoFramePresentation = (mediaToken) => {
 cancelPresentedFrameWatch();
+cancelBufferingFrameWatch();
 hasPresentedVideoFrame = false;
 v._pkPresentedFrameToken = 0;
 v._pkPendingFrameToken = Number(mediaToken || 0);
@@ -52184,6 +53590,7 @@ const isErrorVisible = !!box.querySelector('.pk-err-dialog');
 if ((shutterTargetTime > 0 || isErrorVisible) && !force) return false;
 box.classList.remove('buffering');
 if (loaderEl) loaderEl.style.display = 'none';
+cancelBufferingFrameWatch();
 return true;
 };
 
@@ -52197,6 +53604,8 @@ if (hasPresentedVideoFrame || !isCurrentVideoFrameReady(mediaToken)) return fals
 if (shutterTargetTime > 0 && Number(v.currentTime || 0) < shutterTargetTime - 0.5) return false;
 
 hasPresentedVideoFrame = true;
+visualSwitchWatchRequestId = 0;
+if (visualSwitchWatchTimer) { clearInterval(visualSwitchWatchTimer); visualSwitchWatchTimer = null; }
 v._pkPresentedFrameToken = mediaToken;
 v._pkPendingFrameToken = 0;
 v._isRestarting = false;
@@ -52374,24 +53783,65 @@ v.addEventListener('pause', () => {
 releaseMobileVideoHold(true);
 updateState();
 });
+v.addEventListener('ended', () => clearMobileVideoHoldLock(false));
+v.addEventListener('loadedmetadata', () => {
+if (mobileVideoHoldLocked) v.playbackRate = mobileVideoHoldLockRate;
+});
 v.addEventListener('playing', handlePresentedFrameSignal);
 v.addEventListener('loadeddata', handlePresentedFrameSignal);
 v.addEventListener('seeked', handlePresentedFrameSignal);
 
 v.addEventListener('click', (e) => {
+if (Date.now() < mobileVideoZoomSuppressClickUntil) {
+e.preventDefault();
+e.stopPropagation();
+return;
+}
 if (!isMobileManagerEnvironment()) {
 togglePlay();
 return;
 }
+const rect = v.getBoundingClientRect();
+const zone = rect.width > 0 && e.clientX < rect.left + rect.width / 3 ? 'left' : rect.width > 0 && e.clientX > rect.left + rect.width * 2 / 3 ? 'right' : 'center';
+const mode = gmGet('pk_mobile_double_tap_mode', 'pause');
 if (mobileVideoTapTimer) {
 clearTimeout(mobileVideoTapTimer);
 mobileVideoTapTimer = 0;
-togglePlay();
+if (zone === mobileVideoTapZone) {
+mobileVideoTapCount += 1;
+if (mobileVideoZoomScale > 1) {
+resetMobileVideoZoom();
+mobileVideoTapZone = '';
+mobileVideoTapCount = 0;
 return;
+}
+const delta = mode === 'standard' ? (zone === 'left' ? -10 : zone === 'right' ? 10 : 0) : mode === 'reversed' ? (zone === 'left' ? 10 : zone === 'right' ? -10 : 0) : 0;
+if (!delta) {
+if (mobileVideoTapCount === 2) togglePlay();
+mobileVideoTapZone = '';
+mobileVideoTapCount = 0;
+return;
+}
+if (Number.isFinite(v.duration) && v.duration > 0) {
+const targetTime = Math.max(0, Math.min(v.duration, v.currentTime + delta));
+v.currentTime = targetTime;
+showSeekIndicatorAt(targetTime);
 }
 mobileVideoTapTimer = setTimeout(() => {
 mobileVideoTapTimer = 0;
-if (!isPlayerDestroyed) toggleMobileVideoUi();
+mobileVideoTapZone = '';
+mobileVideoTapCount = 0;
+}, MOBILE_VIDEO_TAP_DELAY_MS);
+return;
+}
+}
+mobileVideoTapZone = zone;
+mobileVideoTapCount = 1;
+mobileVideoTapTimer = setTimeout(() => {
+mobileVideoTapTimer = 0;
+mobileVideoTapZone = '';
+if (mobileVideoTapCount === 1 && !isPlayerDestroyed) toggleMobileVideoUi();
+mobileVideoTapCount = 0;
 }, MOBILE_VIDEO_TAP_DELAY_MS);
 });
 
@@ -52412,6 +53862,22 @@ e.stopPropagation();
 v.addEventListener('dragstart', blockMediaDragWhenErr);
 
 const showSpinner = () => {
+const token = Number(v._pkMediaToken || 0);
+if (!box.classList.contains('buffering') && hasPresentedVideoFrame && v._pkPresentedFrameToken === token) {
+bufferingFrameBaseline = getDecodedVideoFrameCount();
+bufferingFrameToken = token;
+if (typeof v.requestVideoFrameCallback === 'function' && !bufferingFrameCallbackId) {
+try {
+bufferingFrameCallbackId = v.requestVideoFrameCallback(() => {
+bufferingFrameCallbackId = 0;
+if (hasPresentedVideoFrame && isCurrentVideoFrameReady(token) && box.classList.contains('buffering')) {
+if (shutterTargetTime > 0 && v.currentTime >= shutterTargetTime - 0.5) shutterTargetTime = 0;
+stopSpinner();
+}
+});
+} catch (e) { bufferingFrameCallbackId = 0; }
+}
+}
 box.classList.add('buffering');
 if (loaderEl) loaderEl.style.display = 'block';
 };
@@ -52465,6 +53931,14 @@ lastTextUpdate = now;
 v.addEventListener('timeupdate', () => {
 markSharePreviewPlaybackProgress();
 updateTimeUI();
+if (hasPresentedVideoFrame && v._pkPresentedFrameToken === v._pkMediaToken && (box.classList.contains('buffering') || loaderEl.style.display === 'block')) {
+const frameCount = getDecodedVideoFrameCount();
+const frameAdvanced = bufferingFrameToken === v._pkMediaToken && Number.isFinite(frameCount) && Number.isFinite(bufferingFrameBaseline) && frameCount > bufferingFrameBaseline;
+if ((frameAdvanced && v.readyState >= 2) || v.readyState >= 3) {
+if (shutterTargetTime > 0 && v.currentTime >= shutterTargetTime - 0.5) shutterTargetTime = 0;
+stopSpinner();
+}
+}
 });
 v.addEventListener('durationchange', updateTimeUI);
 v.addEventListener('timeupdate', () => {
@@ -52792,6 +54266,7 @@ updateState();
 };
 
 let activeSeekPointerId = null;
+let seekTouchCandidate = null;
 
 const isPrimarySeekPointer = (e) => {
 if (!e) return false;
@@ -52809,8 +54284,33 @@ if (progArea.hasPointerCapture(activeSeekPointerId)) progArea.releasePointerCapt
 activeSeekPointerId = null;
 };
 
+const cancelSeekTouchCandidate = () => {
+if (!seekTouchCandidate) return;
+seekTouchCandidate = null;
+releaseSeekPointer();
+};
+
 const endSeekPointer = (e = null, isCancel = false) => {
+if (activeSeekPointerId === null && !seekTouchCandidate && !isDragSeek) return;
 if (e && activeSeekPointerId !== null && e.pointerId !== activeSeekPointerId) return;
+if (seekTouchCandidate) {
+const candidate = seekTouchCandidate;
+const tapDistance = e ? Math.hypot(e.clientX - candidate.x, e.clientY - candidate.y) : Infinity;
+const tapped = !isCancel && e && Date.now() - candidate.at <= 350 && tapDistance < (mobileVideoZoomScale > 1 ? 4 : 10) && mobileVideoZoomPointers.size <= 1;
+cancelSeekTouchCandidate();
+if (tapped) {
+progRectCache = getLogicalRect(progArea);
+const targetTime = updateVisualOnly(e.clientX);
+progRectCache = null;
+hasUserSeeked = true;
+v.currentTime = targetTime;
+startSharePreviewStallWatch('seek', targetTime, 'tap');
+if (targetTime > 5) syncOfficialPlayProgress(true);
+updateState();
+}
+if (e) { if (e.cancelable) e.preventDefault(); e.stopPropagation(); }
+return;
+}
 if (e) {
 if (e.cancelable) e.preventDefault();
 e.stopPropagation();
@@ -52820,6 +54320,24 @@ stopDragging(isCancel);
 };
 
 const onSeekPointerMove = (e) => {
+if (seekTouchCandidate && e.pointerId === seekTouchCandidate.id) {
+const dx = e.clientX - seekTouchCandidate.x;
+const dy = e.clientY - seekTouchCandidate.y;
+if (Date.now() - seekTouchCandidate.at > 450 || (Math.abs(dy) >= 10 && Math.abs(dy) >= Math.abs(dx)) || mobileVideoZoomPointers.size > 1) {
+cancelSeekTouchCandidate();
+return;
+}
+if (Math.abs(dx) < 10 || Math.abs(dx) <= Math.abs(dy) * 1.5) return;
+seekTouchCandidate = null;
+isDragSeek = true;
+hasUserSeeked = true;
+lastMouseX = e.clientX;
+initialTimeBeforeDrag = v.currentTime;
+progRectCache = getLogicalRect(progArea);
+document.body.classList.add('pk-dragging');
+box.classList.add('pk-is-seeking');
+seekIndicator.style.display = 'flex';
+}
 if (!isDragSeek) return;
 if (activeSeekPointerId !== null && e.pointerId !== activeSeekPointerId) return;
 
@@ -52855,8 +54373,21 @@ ThumbnailEngine.show(e.clientX, progRectCache);
 
 progArea.addEventListener('pointerdown', (e) => {
 if (!v.duration || isNaN(v.duration) || !isPrimarySeekPointer(e)) return;
+if (activeSeekPointerId !== null) return;
 
 if (typeof ThumbnailEngine !== 'undefined') ThumbnailEngine.hide();
+
+if (e.pointerType === 'touch' && isMobileManagerEnvironment()) {
+if (mobileVideoZoomPointers.size > 1) return;
+activeSeekPointerId = e.pointerId;
+seekTouchCandidate = { id: e.pointerId, x: e.clientX, y: e.clientY, at: Date.now() };
+if (typeof progArea.setPointerCapture === 'function') {
+try { progArea.setPointerCapture(e.pointerId); } catch (err) {}
+}
+if (e.cancelable) e.preventDefault();
+e.stopPropagation();
+return;
+}
 
 activeSeekPointerId = e.pointerId;
 if (typeof progArea.setPointerCapture === 'function') {
@@ -52896,6 +54427,13 @@ if (!isDragSeek && typeof ThumbnailEngine !== 'undefined') ThumbnailEngine.hide(
 document.addEventListener('pointermove', onSeekPointerMove, { passive: false });
 document.addEventListener('pointerup', (e) => endSeekPointer(e, false), { passive: false });
 document.addEventListener('pointercancel', (e) => endSeekPointer(e, true), { passive: false });
+
+const onSeekSecondaryTouch = (e) => {
+if (e.pointerType !== 'touch' || activeSeekPointerId === null || e.pointerId === activeSeekPointerId) return;
+cancelSeekTouchCandidate();
+if (isDragSeek) endSeekPointer(null, true);
+};
+box.addEventListener('pointerdown', onSeekSecondaryTouch, true);
 
 box.addEventListener('pointerleave', (e) => {
 if (isDragSeek && e.pointerType !== 'touch') {
@@ -53007,6 +54545,8 @@ if (typeof syncVideoTopActionLayout === 'function') syncVideoTopActionLayout();
 
 const syncNativeFullscreenUI = () => {
 const isNativeFullscreen = document.fullscreenElement === box;
+box.classList.toggle('pk-native-fullscreen', isNativeFullscreen);
+if (!isNativeFullscreen) resetMobileVideoZoom();
 
 if (btnFull) {
 btnFull.innerHTML = mkSvg(isNativeFullscreen ? icons.exitFull : icons.full);
@@ -53041,6 +54581,11 @@ console.warn('[Player] Fullscreen switch failed:', err);
 } finally {
 syncNativeFullscreenUI();
 }
+};
+mobileFullBtn.onclick = (e) => {
+e.preventDefault();
+e.stopPropagation();
+btnFull.click();
 };
 
 document.addEventListener('fullscreenchange', syncNativeFullscreenUI);
@@ -53188,13 +54733,9 @@ spdList.querySelectorAll('.pk-p-item').forEach(item => {
 item.onclick = () => {
 const s = parseFloat(item.dataset.spd);
 selectedPlaybackRate = Number.isFinite(s) && s > 0 ? s : 1;
-if (mobileVideoHoldActive) {
-mobileVideoHoldRestoreRate = selectedPlaybackRate;
-syncMobileVideoHoldRate();
-} else {
+clearMobileVideoHoldLock(false);
 v.playbackRate = selectedPlaybackRate;
 syncPlaybackRateUi(selectedPlaybackRate);
-}
 };
 });
 
@@ -53241,7 +54782,7 @@ mobileAudioFallbackAttemptedUrl = '';
 
 const curT = pendingSwitch ? pendingSwitch.time : Math.max(0, Number(v.currentTime) || 0);
 const isPaused = pendingSwitch ? pendingSwitch.wasPaused : v.paused;
-const curRate = pendingSwitch ? pendingSwitch.rate : selectedPlaybackRate;
+const curRate = pendingSwitch ? pendingSwitch.rate : (mobileVideoHoldLocked ? mobileVideoHoldLockRate : selectedPlaybackRate);
 const switchToken = ++qualitySwitchToken;
 qualitySwitchState = {
 token: switchToken,
@@ -54122,8 +55663,191 @@ pRadios.forEach(r => {
 if (r.value === curPMode) r.checked = true;
 r.onchange = () => gmSet('pk_play_mode', r.value);
 });
+const mobileDoubleTapMode = gmGet('pk_mobile_double_tap_mode', 'pause');
+d.querySelectorAll('input[name="pk_mobile_double_tap"]').forEach(r => {
+if (r.value === mobileDoubleTapMode) r.checked = true;
+r.onchange = () => gmSet('pk_mobile_double_tap_mode', r.value);
+});
+d.querySelectorAll('input[name="pk_mobile_vertical_gesture"]').forEach(r => {
+if (r.value === mobileVerticalGestureMode) r.checked = true;
+r.onchange = () => {
+mobileVerticalGestureMode = r.value;
+gmSet('pk_mobile_vertical_gesture_mode', r.value);
+};
+});
 
 let transformState = { rotate: 0, flipH: 1, flipV: 1, ratio: 'default' };
+let mobileVideoZoomScale = 1;
+let mobileVideoZoomX = 0;
+let mobileVideoZoomY = 0;
+let mobileVideoZoomSuppressClickUntil = 0;
+let mobileVideoPinchDistance = 0;
+let mobileVideoPinchMidX = 0;
+let mobileVideoPinchMidY = 0;
+
+const clampMobileVideoZoomPan = () => {
+if (mobileVideoZoomScale <= 1) {
+mobileVideoZoomX = 0;
+mobileVideoZoomY = 0;
+return;
+}
+const boxWidth = box.clientWidth || 1;
+const boxHeight = box.clientHeight || 1;
+const sourceWidth = v.videoWidth || (posterOrientationImg && posterOrientationImg.naturalWidth) || boxWidth;
+const sourceHeight = v.videoHeight || (posterOrientationImg && posterOrientationImg.naturalHeight) || boxHeight;
+const fit = Math.min(boxWidth / sourceWidth, boxHeight / sourceHeight);
+const rotated = Math.abs(transformState.rotate) % 180 !== 0;
+const baseWidth = rotated ? sourceHeight * fit : sourceWidth * fit;
+const baseHeight = rotated ? sourceWidth * fit : sourceHeight * fit;
+const maxX = Math.max(0, (baseWidth * mobileVideoZoomScale - boxWidth) / 2);
+const maxY = Math.max(0, (baseHeight * mobileVideoZoomScale - boxHeight) / 2);
+mobileVideoZoomX = Math.max(-maxX, Math.min(maxX, mobileVideoZoomX));
+mobileVideoZoomY = Math.max(-maxY, Math.min(maxY, mobileVideoZoomY));
+};
+
+resetMobileVideoZoom = () => {
+mobileVideoZoomPointers.clear();
+mobileVideoZoomScale = 1;
+mobileVideoZoomX = 0;
+mobileVideoZoomY = 0;
+mobileVideoPinchDistance = 0;
+box.classList.remove('pk-mobile-video-zoomed');
+applyTransform();
+};
+
+const getMobileVideoPinch = () => {
+const [first, second] = Array.from(mobileVideoZoomPointers.values());
+if (!first || !second) return null;
+return {
+distance: Math.max(1, Math.hypot(second.x - first.x, second.y - first.y)),
+midX: (first.x + second.x) / 2,
+midY: (first.y + second.y) / 2
+};
+};
+
+const onMobileVideoZoomPointerDown = (event) => {
+if (event.pointerType !== 'touch' || !isMobileManagerEnvironment() || document.fullscreenElement !== box) return;
+if (event.target.closest('.pk-player-top,.pk-player-controls,.pk-p-plist-ov,.pk-p-plist-strip,.pk-p-plist-tab,.pk-p-sub-pop,.pk-err-dialog,button,input,select,textarea,a,[data-pk-no-swipe]')) return;
+mobileVideoZoomPointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+if (mobileVideoZoomPointers.size >= 2) {
+cleanupMobileVideoSwipe.cancel(true);
+releaseMobileVideoHold(true);
+if (mobileVideoTapTimer) { clearTimeout(mobileVideoTapTimer); mobileVideoTapTimer = 0; }
+const pinch = getMobileVideoPinch();
+mobileVideoPinchDistance = pinch.distance;
+mobileVideoPinchMidX = pinch.midX;
+mobileVideoPinchMidY = pinch.midY;
+mobileVideoZoomSuppressClickUntil = Date.now() + 500;
+}
+};
+
+const onMobileVideoZoomPointerMove = (event) => {
+if (!mobileVideoZoomPointers.has(event.pointerId) || document.fullscreenElement !== box) return;
+mobileVideoZoomPointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+if (mobileVideoZoomPointers.size >= 2) {
+const pinch = getMobileVideoPinch();
+const nextScale = Math.max(1, Math.min(4, mobileVideoZoomScale * pinch.distance / mobileVideoPinchDistance));
+const rect = box.getBoundingClientRect();
+const centerX = rect.left + rect.width / 2;
+const centerY = rect.top + rect.height / 2;
+const ratio = nextScale / mobileVideoZoomScale;
+mobileVideoZoomX = pinch.midX - centerX - (mobileVideoPinchMidX - centerX - mobileVideoZoomX) * ratio;
+mobileVideoZoomY = pinch.midY - centerY - (mobileVideoPinchMidY - centerY - mobileVideoZoomY) * ratio;
+mobileVideoZoomScale = nextScale;
+mobileVideoPinchDistance = pinch.distance;
+mobileVideoPinchMidX = pinch.midX;
+mobileVideoPinchMidY = pinch.midY;
+clampMobileVideoZoomPan();
+box.classList.toggle('pk-mobile-video-zoomed', mobileVideoZoomScale > 1);
+applyTransform();
+mobileVideoZoomSuppressClickUntil = Date.now() + 500;
+if (event.cancelable) event.preventDefault();
+return;
+}
+};
+
+const onMobileVideoZoomPointerEnd = (event) => {
+const wasMultiTouch = mobileVideoZoomPointers.size >= 2;
+if (!mobileVideoZoomPointers.delete(event.pointerId)) return;
+if (wasMultiTouch) mobileVideoZoomSuppressClickUntil = Date.now() + 500;
+if (mobileVideoZoomPointers.size >= 2) {
+const pinch = getMobileVideoPinch();
+mobileVideoPinchDistance = pinch.distance;
+mobileVideoPinchMidX = pinch.midX;
+mobileVideoPinchMidY = pinch.midY;
+return;
+}
+if (mobileVideoZoomScale <= 1 && mobileVideoPinchDistance > 0) resetMobileVideoZoom();
+};
+
+box.addEventListener('pointerdown', onMobileVideoZoomPointerDown, { capture: true, passive: true });
+box.addEventListener('pointermove', onMobileVideoZoomPointerMove, { capture: true, passive: false });
+box.addEventListener('pointerup', onMobileVideoZoomPointerEnd, true);
+box.addEventListener('pointercancel', onMobileVideoZoomPointerEnd, true);
+const endMobileBrightnessGesture = (event = null) => {
+const gesture = mobileBrightnessPointer;
+if (!gesture || (event && event.pointerId !== gesture.id)) return;
+mobileBrightnessPointer = null;
+if (!gesture.active) return;
+if (box.hasPointerCapture && box.hasPointerCapture(gesture.id)) {
+try { box.releasePointerCapture(gesture.id); } catch (err) {}
+}
+mobileVideoZoomSuppressClickUntil = Date.now() + 500;
+if (mobileBrightnessHideTimer) clearTimeout(mobileBrightnessHideTimer);
+mobileBrightnessHideTimer = setTimeout(() => {
+mobileBrightnessHideTimer = 0;
+if (mobileBrightnessPointer && mobileBrightnessPointer.active) return;
+box.classList.remove('pk-mobile-video-brightness-active');
+if (mobileBrightnessIndicator) mobileBrightnessIndicator.setAttribute('aria-hidden', 'true');
+}, 650);
+if (event) {
+if (event.cancelable) event.preventDefault();
+event.stopPropagation();
+}
+};
+const onMobileBrightnessPointerDown = (event) => {
+if (event.pointerType !== 'touch' || !isMobileManagerEnvironment()) return;
+if (mobileBrightnessPointer && event.pointerId !== mobileBrightnessPointer.id) endMobileBrightnessGesture();
+if (event.isPrimary === false || mobileBrightnessPointer || mobileVideoZoomPointers.size > 1) return;
+if (event.target.closest('.pk-player-top,.pk-player-controls,.pk-p-prog-wrap,.pk-p-plist-ov,.pk-p-plist-strip,.pk-p-plist-tab,.pk-p-sub-pop,.pk-err-dialog,button,input,select,textarea,a,[data-pk-no-swipe]')) return;
+const rect = box.getBoundingClientRect();
+if (!isMobileVideoBrightnessZone(event.clientX, rect)) return;
+mobileBrightnessPointer = { id:event.pointerId, x:event.clientX, y:event.clientY, level:mobileBrightnessLevel, active:false };
+};
+const onMobileBrightnessPointerMove = (event) => {
+const gesture = mobileBrightnessPointer;
+if (!gesture || event.pointerId !== gesture.id) return;
+if (mobileVideoZoomPointers.size > 1) { endMobileBrightnessGesture(event); return; }
+const dx = event.clientX - gesture.x;
+const dy = event.clientY - gesture.y;
+if (!gesture.active) {
+if (Math.abs(dx) >= 10 && Math.abs(dx) > Math.abs(dy)) { mobileBrightnessPointer = null; return; }
+if (Math.abs(dy) < 10 || Math.abs(dy) <= Math.abs(dx) * 1.4) return;
+gesture.active = true;
+cleanupMobileVideoSwipe.cancel(true);
+releaseMobileVideoHold(true);
+if (mobileVideoTapTimer) { clearTimeout(mobileVideoTapTimer); mobileVideoTapTimer = 0; }
+if (mobileBrightnessHideTimer) { clearTimeout(mobileBrightnessHideTimer); mobileBrightnessHideTimer = 0; }
+if (box.setPointerCapture) { try { box.setPointerCapture(gesture.id); } catch (err) {} }
+box.classList.add('pk-mobile-video-brightness-active');
+if (mobileBrightnessIndicator) mobileBrightnessIndicator.setAttribute('aria-hidden', 'false');
+}
+mobileBrightnessLevel = Math.max(0.25, Math.min(2, gesture.level - dy / Math.max(200, box.clientHeight * 0.4)));
+box.style.setProperty('--pk-mobile-video-brightness', mobileBrightnessLevel.toFixed(2));
+if (mobileBrightnessValue) mobileBrightnessValue.textContent = `${Math.round(mobileBrightnessLevel * 100)}%`;
+if (event.cancelable) event.preventDefault();
+event.stopPropagation();
+};
+const onMobileBrightnessPointerEnd = (event) => endMobileBrightnessGesture(event);
+box.addEventListener('pointerdown', onMobileBrightnessPointerDown, { capture:true, passive:true });
+box.addEventListener('pointermove', onMobileBrightnessPointerMove, { capture:true, passive:false });
+box.addEventListener('pointerup', onMobileBrightnessPointerEnd, { capture:true, passive:false });
+box.addEventListener('pointercancel', onMobileBrightnessPointerEnd, { capture:true, passive:false });
+zoomResetBtn.onclick = (event) => {
+event.preventDefault();
+event.stopPropagation();
+resetMobileVideoZoom();
+};
 
 const applyTransform = () => {
 if (document.pictureInPictureElement === v) {
@@ -54163,7 +55887,10 @@ autoScale = Math.min(scaleW, scaleH);
 }
 }
 
-v.style.transform = `translateZ(0) rotate(${transformState.rotate}deg) scale(${autoScale}) scale(${transformState.flipH}, ${transformState.flipV})`;
+clampMobileVideoZoomPan();
+const zoomTransform = `translate3d(${mobileVideoZoomX}px, ${mobileVideoZoomY}px, 0) rotate(${transformState.rotate}deg) scale(${autoScale * mobileVideoZoomScale}) scale(${transformState.flipH}, ${transformState.flipV})`;
+v.style.setProperty('transform', zoomTransform, mobileVideoZoomScale > 1 ? 'important' : '');
+if (posterOrientationImg) posterOrientationImg.style.transform = zoomTransform;
 };
 
 const onResizeTransform = () => requestAnimationFrame(() => {
@@ -54522,7 +56249,7 @@ d.tabIndex = 0;
 if (imageOptions.browserOverlayId) d.dataset.pkBrowserOverlayId = String(imageOptions.browserOverlayId);
 
 const icons = {
-close: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>',
+close: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>',
 full: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg>',
 exitFull: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 14h6v6"/><path d="M20 10h-6V4"/><path d="M14 10l7-7"/><path d="M3 21l7-7"/></svg>',
 prev: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>',
@@ -56469,16 +58196,17 @@ if (typeof GM_xmlhttpRequest === 'undefined') throw new Error("Missing GM_xmlhtt
 
 const FAST_TIMEOUT = 4000;
 
-const uploadTask = (url, formData, parseType, stageText) => {
+const uploadTask = (url, formData, parseType, stageText, timeout = FAST_TIMEOUT, headers) => {
 return new Promise((resolve, reject) => {
 if (progressTask) progressTask.update(stageText);
 
 GM_xmlhttpRequest({
     method: "POST", url: url, data: formData,
-    timeout: FAST_TIMEOUT,
+    timeout,
+    headers,
     responseType: parseType === 'json' ? 'json' : 'text',
     onload: (res) => {
-        if (res.status === 200) resolve(res);
+        if (res.status >= 200 && res.status < 300) resolve(res);
         else reject(new Error(`HTTP ${res.status}`));
     },
     onerror: () => reject(new Error("Network Error")),
@@ -56531,20 +58259,50 @@ L.str_upload_2
 return res.responseText.trim();
 };
 
+const tryNode4 = async () => {
+const fd = new FormData();
+fd.append('file', finalBlob, 'pk_4.jpg');
+
+const res = await uploadTask(
+"https://imgdb.io/api/v1/upload?ttl=3600",
+fd, 'json',
+L.str_upload_2, 12000
+);
+const body = typeof res.response === 'object' && res.response !== null
+    ? res.response : JSON.parse(res.responseText || res.response || '{}');
+if (body && typeof body.url === 'string' && /^https:\/\/imgdb\.io\/i\/[^/?#]+$/.test(body.url)) {
+return body.url;
+}
+throw new Error("ImgDB API Error");
+};
+
+const tryNode5 = async () => {
+const fd = new FormData();
+fd.append('file', finalBlob, 'pk_5.jpg');
+fd.append('expiration', '15m');
+
+const res = await uploadTask(
+"https://img4.you/images",
+fd, 'json',
+L.str_upload_1, 20000, { Accept: 'application/json' }
+);
+const body = typeof res.response === 'object' && res.response !== null
+    ? res.response : JSON.parse(res.responseText || res.response || '{}');
+if (body && typeof body.download === 'string' && /^https:\/\/img4\.you\/i\/[^/?#]+\/raw$/.test(body.download)) {
+return body.download;
+}
+throw new Error("Img4 API Error");
+};
+
+const enabledNodes = [tryNode1, tryNode2, tryNode3, tryNode4, tryNode5];
+for (const node of enabledNodes) {
 try {
-return await tryNode1();
-} catch (e1) {
-try {
-return await tryNode2();
-} catch (e2) {
-try {
-    return await tryNode3();
-} catch (e3) {
-    console.error("All upload hosts failed:", e1, e2, e3);
-    throw new Error("All Upload Hosts Failed");
+return await node();
+} catch (error) {
+console.error("Image upload host failed:", error);
 }
 }
-}
+throw new Error("All Upload Hosts Failed");
 };
 
 try {
@@ -57663,8 +59421,8 @@ setLoad(true, false, DEFERRED_LOAD_MASK_DELAY);
 
 const isPartialScan = specificTargets && specificTargets.length > 0;
 const scanIndexProgressOptions = isPartialScan
-? { folderText: count => L.status_scanning_selection.replace('{n}', count + " " + formatI18nUnit(L.unit_folders, count)) }
-: {};
+? { showScanDetails: true, folderText: (countText, count) => L.status_scanning_selection.replace('{n}', countText + " " + formatI18nUnit(L.unit_folders, count)) }
+: { showScanDetails: true };
 updateLoadTxt(formatIndexProgress({}, scanIndexProgressOptions));
 
 let rootNodes =[];
@@ -57951,7 +59709,7 @@ const m = showLargeModal(`
 </div>
 
 <div id="pane_scan" class="pk-file-analysis-pane" style="display:${initialTab === 'scan' ? 'flex' : 'none'}; flex-direction:column; padding: 0 30px;">
-<div class="pk-file-analysis-desc" style="font-size:13px; color:#888; margin-bottom:20px; line-height:1.5;">${scanTargetDesc}</div>
+<div class="pk-file-analysis-desc" style="display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:13px; color:#888; margin-bottom:20px; line-height:1.5;"><span style="min-width:0;">${scanTargetDesc}</span><button type="button" id="pk_file_scan_help" style="display:flex; align-items:center; justify-content:center; flex:0 0 32px; width:32px; height:32px; padding:0; border:0; border-radius:6px; background:transparent; color:#888; cursor:pointer;" aria-label="${esc(L.title_file_scan_help)}" data-pk-tip="${esc(L.title_file_scan_help)}">${CONF.icons.help}</button></div>
 
 <div class="pk-keyword-resize-wrap pk-file-analysis-keyword" style="margin-bottom:20px; position:relative;">
 <textarea id="sc_keyword" class="pk-keyword-resize-input" placeholder="${L.ph_keyword_filter}"
@@ -57995,7 +59753,7 @@ const m = showLargeModal(`
 </div>
 
 <div id="pane_dup" class="pk-scroll pk-file-analysis-pane pk-file-analysis-dup-pane" style="display:${initialTab === 'dup' ? 'flex' : 'none'}; flex-direction:column; gap:16px; padding: 0 30px 25px 30px;">
-<div class="pk-file-analysis-desc" style="font-size:13px; color:#888; margin-bottom:4px; line-height:1.5;">${dupTargetDesc}</div>
+<div class="pk-file-analysis-desc" style="display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:13px; color:#888; margin-bottom:4px; line-height:1.5;"><span style="min-width:0;">${dupTargetDesc}</span><button type="button" id="pk_file_dup_help" style="display:flex; align-items:center; justify-content:center; flex:0 0 32px; width:32px; height:32px; padding:0; border:0; border-radius:6px; background:transparent; color:#888; cursor:pointer;" aria-label="${esc(L.title_file_dup_help)}" data-pk-tip="${esc(L.title_file_dup_help)}">${CONF.icons.help}</button></div>
 <div class="pk-file-analysis-option" style="position:relative;">
 <label for="scan_video" class="pk-file-analysis-option-label"
         onmouseover="this.style.borderColor='var(--pk-pri)'"
@@ -58056,6 +59814,14 @@ analysisActions.style.setProperty('margin-top', '0', 'important');
 analysisActions.style.setProperty('gap', '8px', 'important');
 }
 bindPlainTextMaxLengthLimits(m, [['#sc_keyword', ((getConfigLimitSchema('pk_scan_last_keyword') || {}).localLimit || {}).maxItemLen || 2048]]);
+m.querySelector('#pk_file_scan_help').onclick = event => {
+event.stopPropagation();
+showAlert(L.file_scan_help_content, L.title_file_scan_help);
+};
+m.querySelector('#pk_file_dup_help').onclick = event => {
+event.stopPropagation();
+showAlert(L.file_dup_help_content, L.title_file_dup_help);
+};
 
 m.querySelectorAll('.pk-s-tab').forEach(tab => {
 tab.onclick = () => {
@@ -58262,8 +60028,8 @@ setLoad(true, false, DEFERRED_LOAD_MASK_DELAY);
 
 const isPartialScan = selectedTargets.length > 0;
 const duplicateIndexProgressOptions = isPartialScan
-? { folderText: count => L.status_scanning_selection.replace('{n}', count + " " + formatI18nUnit(L.unit_folders, count)) }
-: {};
+? { showScanDetails: true, folderText: (countText, count) => L.status_scanning_selection.replace('{n}', countText + " " + formatI18nUnit(L.unit_folders, count)) }
+: { showScanDetails: true };
 let rootNodes =[];
 if (isPartialScan) {
 selectedTargets.forEach(item => {
@@ -58403,6 +60169,7 @@ rememberFolderFirstBeforeStrictMode();
 rememberLastRealHomePath();
 
 S.dupMode = true;
+S.hasShownDupSimWarn = false;
 S.mobileDupFiltersOpen = false;
 clearScanResultSelectionState();
 if (typeof applyResolvedViewMode === 'function') applyResolvedViewMode('file_dup');
@@ -58654,7 +60421,8 @@ pop.className = 'pk-ana-pop';
 pop.innerHTML = `
 <div class="pk-ana-pop-row"><div class="pk-ana-opt" data-op="new">${L.opt_keep_new}</div><div class="pk-ana-opt" data-op="old">${L.opt_keep_old}</div></div>
 <div class="pk-ana-pop-row"><div class="pk-ana-opt" data-op="large">${L.opt_keep_large}</div><div class="pk-ana-opt" data-op="small">${L.opt_keep_small}</div></div>
-<div class="pk-ana-pop-row"><div class="pk-ana-opt" data-op="short">${L.opt_keep_short}</div><div class="pk-ana-opt" data-op="long">${L.opt_keep_long}</div></div>`;
+<div class="pk-ana-pop-row"><div class="pk-ana-opt" data-op="short">${L.opt_keep_short}</div><div class="pk-ana-opt" data-op="long">${L.opt_keep_long}</div></div>
+<div class="pk-ana-pop-row pk-ana-path-row"><div class="pk-ana-opt" data-op="pathShort">${L.opt_keep_path_short}</div><div class="pk-ana-opt" data-op="pathLong">${L.opt_keep_path_long}</div></div>`;
 
 const sortPop = document.createElement('div');
 sortPop.className = 'pk-ana-pop';
@@ -58696,9 +60464,14 @@ targetPop.style.display = 'none';
 activeTargetBtn = null;
 activePop = null;
 } else {
+if (targetPop === pop) pop.querySelector('.pk-ana-path-row').style.display = S.dupMode ? '' : 'none';
 if (targetPop === pop && S.analyzeMode && !S.hasShownAnaWarn) {
 showToast(L.msg_ana_warn, 'warning', 6000);
 S.hasShownAnaWarn = true;
+}
+if (targetPop === pop && S.dupMode && !S.hasShownDupSimWarn && (UI.chkName?.checked || (UI.chkSim?.checked && S.dupConfig?.video))) {
+showToast(L.msg_file_dup_sim_warn, 'warning', 6000);
+S.hasShownDupSimWarn = true;
 }
 if (targetPop === sortPop) {
 if (!S.groupSortOp) { S.groupSortOp = 'path'; S.groupSortDir = 1; }
@@ -58725,6 +60498,1359 @@ updatePopPos();
 }
 };
 
+const folderMergeButtons = [UI.btnAnaSort, UI.btnDupSort].filter(Boolean).map(anchor => {
+const button = document.createElement('button');
+button.type = 'button';
+button.className = 'pk-ana-select-btn';
+button.classList.add('pk-folder-merge-entry');
+button.dataset.mergeMode = anchor === UI.btnAnaSort ? 'folder' : 'file';
+button.style.display = 'none';
+button.innerHTML = `<svg width="14" height="14" viewBox="0 0 1024 1024" fill="currentColor" aria-hidden="true"><path d="M99.555556 248.888889a135.111111 135.111111 0 1 1 197.404444 119.921778 277.347556 277.347556 0 0 0 195.626667 111.744c6.144-0.512 12.344889-0.853333 18.574222-0.995556l9.372444-0.142222 251.847111 0.014222-93.781333-67.797333a32.014222 32.014222 0 0 1-13.098667-23.367111l-0.099555-2.545778v-46.890667c0-6.072889 6.442667-9.784889 11.605333-7.168l1.095111 0.668445 245.987556 177.991111a7.964444 7.964444 0 0 1 1.095111 11.946666l-1.095111 0.952889L678.115556 701.226667a8.035556 8.035556 0 0 1-12.615112-5.233778l-0.085333-1.265778V647.822222c0-9.429333 4.110222-18.289778 11.192889-24.32l1.991111-1.564444 95.203556-68.878222H520.533333c-9.386667 0-18.688-0.369778-27.904-1.109334a277.304889 277.304889 0 0 0-198.712889 115.939556A135.111111 135.111111 0 1 1 99.555556 789.333333c0-68.906667 51.555556-125.752889 118.186666-134.072889a348.942222 348.942222 0 0 1 146.816-139.050666 348.771556 348.771556 0 0 1-143.217778-132.878222A135.111111 135.111111 0 0 1 99.555556 248.888889z m71.111111 0a64 64 0 1 0 128 0 64 64 0 0 0-128 0z m0 540.444444a64 64 0 1 0 128 0 64 64 0 0 0-128 0z"></path></svg><span>${esc(L.folder_merge_entry)}</span>`;
+button.setAttribute('aria-label', L.folder_merge_entry);
+button.setAttribute('data-pk-tip', L.folder_merge_entry_tip);
+anchor.insertAdjacentElement('afterend', button);
+return button;
+});
+const mergeJobKey = 'pk_folder_merge_active_job';
+let mergeRuntime = null;
+const mergeLockKey = 'pk_folder_merge_lock';
+const mergeOwner = `${Date.now()}_${Math.random().toString(36).slice(2)}`;
+const ownsMergeLock = () => { try { return JSON.parse(localStorage.getItem(mergeLockKey) || 'null')?.owner === mergeOwner; } catch (error) { return false; } };
+const acquireMergeLock = () => {
+let lock = null;
+try { lock = JSON.parse(localStorage.getItem(mergeLockKey) || 'null'); } catch (error) {}
+if (lock && lock.owner !== mergeOwner && Date.now() - Number(lock.time || 0) < 30000) return false;
+localStorage.setItem(mergeLockKey, JSON.stringify({ owner: mergeOwner, time: Date.now() }));
+return ownsMergeLock();
+};
+const releaseMergeLock = () => {
+try { const lock = JSON.parse(localStorage.getItem(mergeLockKey) || 'null'); if (lock?.owner === mergeOwner) localStorage.removeItem(mergeLockKey); } catch (error) {}
+};
+window.addEventListener('pagehide', releaseMergeLock);
+const mergeDock = document.createElement('button');
+mergeDock.type = 'button';
+mergeDock.className = 'pk-btn pk-folder-merge-dock';
+mergeDock.style.cssText = 'display:none;position:fixed;right:max(12px,env(safe-area-inset-right,0px));bottom:calc(70px + env(safe-area-inset-bottom,0px));z-index:998;width:min(280px,80vw);height:52px!important;min-height:52px!important;box-sizing:border-box;padding:6px 12px!important;border:1px solid var(--pk-bd,#444);border-radius:10px;background:var(--pk-bg,#202020);color:var(--pk-fg,#fff);box-shadow:0 4px 18px rgba(0,0,0,.35);flex-direction:column;align-items:stretch;justify-content:center;gap:2px;text-align:left;white-space:normal;touch-action:none;user-select:none;cursor:grab';
+const dockTitle = document.createElement('div');
+dockTitle.style.cssText = 'display:block;width:100%;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;line-height:18px';
+const dockDetail = document.createElement('div');
+dockDetail.style.cssText = 'display:block;width:100%;min-width:0;min-height:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;line-height:16px';
+const dockCounts = document.createElement('div');
+dockCounts.style.cssText = 'display:none;width:100%;min-width:0;min-height:16px;align-items:center;justify-content:space-between;gap:4px;overflow:hidden;white-space:nowrap;font-size:clamp(9px,2.7vw,11px);line-height:16px';
+const dockCountItems = Array.from({ length: 3 }, () => {
+const item = document.createElement('span');
+item.style.cssText = 'min-width:0;white-space:nowrap';
+dockCounts.appendChild(item);
+return item;
+});
+mergeDock.replaceChildren(dockTitle, dockDetail, dockCounts);
+UI.win.appendChild(mergeDock);
+const dockPositionKey = 'pk_folder_merge_dock_position';
+const placeDock = (left, top) => {
+const width = mergeDock.offsetWidth || Math.min(280, window.innerWidth * .8);
+const height = mergeDock.offsetHeight || 52;
+mergeDock.style.left = `${Math.max(8, Math.min(left, window.innerWidth - width - 8))}px`;
+mergeDock.style.top = `${Math.max(8, Math.min(top, window.innerHeight - height - 8))}px`;
+mergeDock.style.right = 'auto';
+mergeDock.style.bottom = 'auto';
+};
+try { const saved = JSON.parse(localStorage.getItem(dockPositionKey) || 'null'); if (saved && Number.isFinite(saved.left) && Number.isFinite(saved.top)) placeDock(saved.left, saved.top); } catch (error) {}
+window.addEventListener('resize', () => { if (mergeDock.style.left) placeDock(parseFloat(mergeDock.style.left), parseFloat(mergeDock.style.top)); });
+let dockPointer = null;
+let dockLongPress = null;
+let dockSuppressClick = false;
+mergeDock.addEventListener('dragstart', event => event.preventDefault());
+mergeDock.addEventListener('contextmenu', event => event.preventDefault());
+mergeDock.addEventListener('pointerdown', event => {
+if (event.button !== 0 || dockPointer) return;
+dockPointer = { id: event.pointerId, x: event.clientX, y: event.clientY, left: mergeDock.getBoundingClientRect().left, top: mergeDock.getBoundingClientRect().top, touch: event.pointerType === 'touch', active: false };
+if (dockPointer.touch) dockLongPress = setTimeout(() => { if (dockPointer?.id === event.pointerId) { dockPointer.active = true; mergeDock.style.cursor = 'grabbing'; mergeDock.setPointerCapture(event.pointerId); } }, 350);
+});
+mergeDock.addEventListener('pointermove', event => {
+if (!dockPointer || event.pointerId !== dockPointer.id) return;
+const dx = event.clientX - dockPointer.x, dy = event.clientY - dockPointer.y;
+if (dockPointer.touch && !dockPointer.active && Math.hypot(dx, dy) > 8) { clearTimeout(dockLongPress); return; }
+if (!dockPointer.touch && !dockPointer.active && (event.buttons & 1) && Math.hypot(dx, dy) > 8) { dockPointer.active = true; mergeDock.style.cursor = 'grabbing'; mergeDock.setPointerCapture(event.pointerId); }
+if (!dockPointer.active) return;
+event.preventDefault();
+placeDock(dockPointer.left + dx, dockPointer.top + dy);
+});
+const finishDockDrag = event => {
+if (!dockPointer || event.pointerId !== dockPointer.id) return;
+clearTimeout(dockLongPress);
+if (dockPointer.active) {
+dockSuppressClick = true;
+try { localStorage.setItem(dockPositionKey, JSON.stringify({ left: parseFloat(mergeDock.style.left), top: parseFloat(mergeDock.style.top) })); } catch (error) {}
+setTimeout(() => { dockSuppressClick = false; }, 400);
+}
+mergeDock.style.cursor = 'grab';
+dockPointer = null;
+};
+mergeDock.addEventListener('pointerup', finishDockDrag);
+mergeDock.addEventListener('pointercancel', finishDockDrag);
+mergeDock.addEventListener('click', event => { if (dockSuppressClick) { event.preventDefault(); event.stopImmediatePropagation(); dockSuppressClick = false; } }, true);
+const readMergeJob = () => { try { const value = JSON.parse(gmGet(mergeJobKey, 'null')); return value && Array.isArray(value.roots) && value.roots.length === 2 && value.roots.every(root => root && typeof root.id === 'string' && root.id && typeof root.name === 'string') && [0, 1].includes(Number(value.winner)) ? value : null; } catch (error) { return null; } };
+const openFolderMergePreview = async (resume = false, retryPaused = false) => {
+if (mergeRuntime && mergeRuntime.overlay.isConnected) { mergeRuntime.overlay.style.display = 'flex'; mergeDock.style.display = 'none'; return; }
+const savedJob = resume ? readMergeJob() : null;
+if (resume && (!savedJob || !['running', 'paused'].includes(savedJob.state))) return;
+const selected = savedJob ? [] : S.getSelectedIds().map(id => S.itemMap.get(id)).filter(Boolean);
+if (!savedJob && selected.length !== 2) { showToast(`${L.folder_merge_select_two}。`, 'warning'); return; }
+const folderMode = savedJob ? !!savedJob.folderMode : (S.analyzeMode && !!S.analyzeSimGroups);
+if (!savedJob && !folderMode && !S.dupMode) return;
+if (!savedJob && folderMode && selected.some(item => item.kind !== 'drive#folder')) { showToast(`${L.folder_merge_select_two_folders}。`, 'warning'); return; }
+if (!savedJob && !folderMode && selected.some(item => item.kind === 'drive#folder')) { showToast(`${L.folder_merge_select_files_in_other_dirs}。`, 'warning'); return; }
+if (!savedJob && folderMode && !S.analyzeSimGroups.some(group => selected.every(item => group.ids.includes(item.id)))) { showToast(`${L.folder_merge_select_same_folder_group}。`, 'warning'); return; }
+if (!savedJob && !folderMode && (S.dupGroups.get(selected[0].id) === undefined || S.dupGroups.get(selected[0].id) !== S.dupGroups.get(selected[1].id))) { showToast(`${L.folder_merge_select_same_file_group}。`, 'warning'); return; }
+const controller = new AbortController();
+const overlay = document.createElement('div');
+overlay.className = 'pk-modal-ov pk-folder-merge-modal';
+overlay.style.zIndex = '2147483640';
+const helpItems = [L.folder_merge_help_scope, L.folder_merge_help_preview, L.folder_merge_help_keep, L.folder_merge_help_cleanup, L.folder_merge_help_folders, L.folder_merge_help_run];
+overlay.innerHTML = `<div class="pk-modal" style="width:min(900px,96vw);max-height:90vh;display:flex;flex-direction:column;gap:12px"><div class="pk-modal-head"><h3 class="pk-modal-title" style="font-size:18px;font-weight:700;color:var(--pk-fg);display:flex;align-items:center;gap:6px">${esc(L.folder_merge_dedupe_title)}<button type="button" data-merge-help class="pk-merge-help-button" aria-label="${esc(L.folder_merge_help_label)}" aria-expanded="false" aria-controls="pk-folder-merge-help" data-pk-tip="${esc(L.folder_merge_help_label)}">${CONF.icons.help}</button></h3><button type="button" data-merge-close class="pk-modal-head-close" aria-label="${esc(L.tip_close || L.btn_close)}">${CONF.icons.close}</button></div><div id="pk-folder-merge-help" class="pk-merge-help-panel" data-merge-help-panel role="dialog" aria-label="${esc(L.folder_merge_help_label)}" tabindex="-1" hidden><strong>${esc(L.folder_merge_help_label)}</strong><ol>${helpItems.map(item => `<li>${esc(item)}</li>`).join('')}</ol></div><div data-merge-status>${L.folder_merge_checking}…</div><div data-merge-target style="display:flex;gap:12px;flex-wrap:wrap"></div><div data-merge-actions style="display:flex;gap:8px;flex-wrap:wrap"></div><div class="pk-scroll" data-merge-results style="overflow-y:auto;overflow-x:hidden;min-height:80px;max-height:55vh;overscroll-behavior:contain"></div><div data-merge-note style="display:none;font-size:12px;opacity:.75"></div></div>`;
+UI.win.appendChild(overlay);
+overlay.querySelector('[data-merge-status]').insertAdjacentHTML('afterend', '<div data-merge-scope style="display:grid;gap:4px;font-size:12px;opacity:.82;min-width:0"></div>');
+overlay.querySelector('[data-merge-results]').insertAdjacentHTML('beforebegin', '<div data-merge-progress aria-live="polite" hidden></div>');
+const mergeStyle = document.createElement('style');
+mergeStyle.textContent = '.pk-folder-merge-modal .pk-merge-root-path{min-width:0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}.pk-folder-merge-modal .pk-merge-row{border-bottom:1px solid var(--pk-bd);min-width:0}.pk-folder-merge-modal .pk-merge-row summary{display:flex;align-items:center;gap:10px;padding:8px 4px;cursor:pointer;list-style:none;min-width:0}.pk-folder-merge-modal .pk-merge-row summary::-webkit-details-marker{display:none}.pk-folder-merge-modal .pk-merge-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}.pk-folder-merge-modal .pk-merge-top{display:flex;align-items:flex-start;gap:6px;min-width:0}.pk-folder-merge-modal .pk-merge-tag{flex:none;font-weight:600;color:var(--pk-pri);white-space:nowrap}.pk-folder-merge-modal .pk-merge-name{min-width:0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere;line-height:1.35}.pk-folder-merge-modal .pk-merge-sub{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.72;font-size:12px}.pk-folder-merge-modal .pk-merge-chevron{flex:none;opacity:.6;transition:transform .15s}.pk-folder-merge-modal .pk-merge-row[open] .pk-merge-chevron{transform:rotate(180deg)}.pk-folder-merge-modal .pk-merge-expanded{padding:0 8px 10px 44px;font-size:12px;line-height:1.55;overflow-wrap:anywhere}.pk-folder-merge-modal .pk-merge-expanded div+div{margin-top:5px}@media(max-width:600px){.pk-folder-merge-modal .pk-modal{height:min(92dvh,760px)!important;max-height:92dvh!important;gap:8px!important}.pk-folder-merge-modal [data-merge-target]{display:grid!important;grid-template-columns:minmax(0,1fr);gap:8px!important;flex:none}.pk-folder-merge-modal [data-merge-root]{width:100%;min-height:48px;display:flex;align-items:center;text-align:left;white-space:normal!important;padding:8px 12px;border:1px solid var(--pk-bd);border-radius:9px}.pk-folder-merge-modal [data-merge-root].is-selected{border-color:var(--pk-pri)!important;background:color-mix(in srgb,var(--pk-pri) 12%,transparent)}.pk-folder-merge-modal .pk-merge-choice{display:flex;align-items:center;gap:10px;min-width:0;width:100%}.pk-folder-merge-modal .pk-merge-choice-radio{width:17px;height:17px;border:2px solid var(--pk-bd);border-radius:50%;flex:none;display:grid;place-items:center}.pk-folder-merge-modal [data-merge-root].is-selected .pk-merge-choice-radio{border-color:var(--pk-pri)}.pk-folder-merge-modal [data-merge-root].is-selected .pk-merge-choice-radio:after{content:"";width:7px;height:7px;border-radius:50%;background:var(--pk-pri)}.pk-folder-merge-modal .pk-merge-choice-text{min-width:0;display:flex;flex-direction:column;gap:2px}.pk-folder-merge-modal .pk-merge-choice-title{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pk-folder-merge-modal [data-merge-results]{order:1;flex:1 1 auto;min-height:80px!important;max-height:none!important}.pk-folder-merge-modal [data-merge-note]{order:2}.pk-folder-merge-modal [data-merge-actions]{order:3;flex:none;display:grid!important;grid-template-columns:minmax(0,1fr);gap:8px!important;padding-top:8px;border-top:1px solid var(--pk-bd)}.pk-folder-merge-modal [data-merge-actions] .pk-btn{width:100%;min-height:44px}.pk-folder-merge-modal [data-merge-actions] .pk-btn.pri:not(:disabled){background:var(--pk-pri)!important;color:#fff!important;border-color:var(--pk-pri)!important}}';
+mergeStyle.textContent += '@media(min-width:601px){.pk-folder-merge-modal [data-merge-target]{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px!important}.pk-folder-merge-modal [data-merge-root]{width:100%;height:auto;min-width:0;min-height:64px;padding:10px 14px;display:flex;align-items:center;text-align:left;white-space:normal!important;border:1px solid var(--pk-bd);border-radius:9px;background:var(--pk-bg)}.pk-folder-merge-modal [data-merge-root].is-selected{border-color:var(--pk-pri)!important;background:color-mix(in srgb,var(--pk-pri) 12%,var(--pk-bg))}.pk-folder-merge-modal .pk-merge-choice{display:flex;align-items:center;gap:10px;min-width:0;width:100%}.pk-folder-merge-modal .pk-merge-choice-radio{width:17px;height:17px;border:2px solid var(--pk-bd);border-radius:50%;flex:none;display:grid;place-items:center}.pk-folder-merge-modal [data-merge-root].is-selected .pk-merge-choice-radio{border-color:var(--pk-pri)}.pk-folder-merge-modal [data-merge-root].is-selected .pk-merge-choice-radio:after{content:"";width:7px;height:7px;border-radius:50%;background:var(--pk-pri)}.pk-folder-merge-modal .pk-merge-choice-text{min-width:0;display:flex;flex-direction:column;gap:3px}.pk-folder-merge-modal .pk-merge-choice-title{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pk-folder-merge-modal [data-merge-results]{order:1;min-height:80px}.pk-folder-merge-modal [data-merge-note]{order:2}.pk-folder-merge-modal [data-merge-actions]{order:3;justify-content:flex-end;flex:none;gap:8px!important;padding-top:12px;border-top:1px solid var(--pk-bd)}.pk-folder-merge-modal [data-merge-actions] .pk-btn{min-width:160px;min-height:38px;border:1px solid var(--pk-bd);border-radius:7px}.pk-folder-merge-modal [data-merge-actions] .pk-btn.pri:not(:disabled){background:var(--pk-pri)!important;color:#fff!important;border-color:var(--pk-pri)!important}}';
+mergeStyle.textContent += '@media(min-width:601px){.pk-folder-merge-modal [data-merge-actions]{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px!important;margin-top:5px;padding-top:0;border-top:0}.pk-folder-merge-modal [data-merge-actions] .pk-btn{width:100%;min-width:0;min-height:44px;height:44px;border-radius:8px;font-size:15px;justify-content:center}.pk-folder-merge-modal [data-merge-cancel],.pk-folder-merge-modal [data-merge-recheck]{background:transparent!important;border-color:transparent!important;font-weight:600}.pk-folder-merge-modal [data-merge-actions] .pk-btn.pri{background:var(--pk-pri)!important;color:#fff!important;border:0!important;font-weight:700}}@media(max-width:600px){.pk-folder-merge-modal [data-merge-cancel]{display:none!important}}';
+mergeStyle.textContent += '.pk-folder-merge-modal [data-merge-root]{display:grid!important;grid-template-columns:17px minmax(0,1fr);grid-template-rows:auto;column-gap:10px;row-gap:3px;align-content:center;justify-content:stretch!important;color:var(--pk-fg)!important}.pk-folder-merge-modal [data-merge-root] .pk-merge-choice-radio{grid-column:1;grid-row:1;align-self:center;display:grid!important;visibility:visible!important;opacity:1!important}.pk-folder-merge-modal [data-merge-root] .pk-merge-choice-title{grid-column:2;display:block!important;visibility:visible!important;opacity:1!important;min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap!important;text-align:left;color:var(--pk-fg)!important}.pk-folder-merge-modal [data-merge-root] .pk-merge-choice-title{grid-row:1;font-size:13px;font-weight:600}';
+mergeStyle.textContent += '.pk-folder-merge-modal .pk-merge-help-button{display:inline-flex;align-items:center;justify-content:center;flex:none;width:32px;height:32px;padding:0;border:0;border-radius:6px;background:transparent;color:var(--pk-icon-c);cursor:pointer}.pk-folder-merge-modal .pk-merge-help-button:hover,.pk-folder-merge-modal .pk-merge-help-button[aria-expanded="true"]{background:var(--pk-hl);color:var(--pk-pri)}.pk-folder-merge-modal .pk-merge-help-button:focus-visible{outline:2px solid var(--pk-pri);outline-offset:2px}.pk-folder-merge-modal .pk-merge-help-button svg{width:17px;height:17px;display:block}.pk-folder-merge-modal .pk-merge-help-panel{position:absolute;top:67px;left:25px;z-index:5;width:min(440px,calc(100% - 50px));max-height:min(60dvh,440px);overflow:auto;overscroll-behavior:contain;padding:15px 18px;border:1px solid var(--pk-bd);border-radius:10px;background:var(--pk-bg);box-shadow:0 8px 26px rgba(0,0,0,.35);font-size:13px;line-height:1.55;box-sizing:border-box}.pk-folder-merge-modal .pk-merge-help-panel[hidden]{display:none!important}.pk-folder-merge-modal .pk-merge-help-panel strong{display:block;margin-bottom:7px;font-size:14px}.pk-folder-merge-modal .pk-merge-help-panel ol{margin:0;padding-left:22px}.pk-folder-merge-modal .pk-merge-help-panel li+li{margin-top:9px}@media(max-width:600px){.pk-folder-merge-modal .pk-merge-help-button{width:36px;height:36px}.pk-folder-merge-modal .pk-merge-help-panel{top:62px;left:12px;right:12px;width:auto;max-height:min(58dvh,460px);padding:14px}}';
+mergeStyle.textContent += '.pk-folder-merge-modal.is-help-open .pk-modal{min-height:min(560px,90dvh)}';
+mergeStyle.textContent += '.pk-folder-merge-modal [data-merge-actions].pk-merge-paused-actions{grid-template-columns:repeat(2,minmax(0,1fr))!important}.pk-folder-merge-modal [data-merge-actions].pk-merge-invalidated-actions{grid-template-columns:minmax(0,1fr)!important}.pk-folder-merge-modal [data-merge-actions] .pk-merge-end{grid-column:auto;background:transparent!important;border:1px solid var(--pk-bd)!important;color:var(--pk-fg)!important;font-size:14px!important;font-weight:500}.pk-folder-merge-modal [data-merge-actions] .pk-merge-end:hover{color:var(--pk-pri)!important;border-color:var(--pk-pri)!important}';
+mergeStyle.textContent += '.pk-folder-merge-modal [data-merge-progress]{font-size:12px;color:var(--pk-fg);opacity:.82;flex:none}.pk-folder-merge-modal [data-merge-progress][hidden]{display:none!important}.pk-folder-merge-modal .pk-merge-row-state{flex:none;font-size:11px;opacity:.72;white-space:nowrap}.pk-folder-merge-modal .pk-merge-row.is-verified .pk-merge-row-state{color:var(--pk-pri);opacity:1}.pk-folder-merge-modal .pk-merge-row.is-active .pk-merge-row-state{color:var(--pk-pri);opacity:1}@media(max-width:600px){.pk-folder-merge-modal [data-merge-progress]{order:1}.pk-folder-merge-modal [data-merge-results]{order:2}.pk-folder-merge-modal [data-merge-note]{order:3}.pk-folder-merge-modal [data-merge-actions]{order:4}.pk-folder-merge-modal .pk-merge-row-state{font-size:10px}}';
+overlay.appendChild(mergeStyle);
+const helpButton = overlay.querySelector('[data-merge-help]');
+const helpPanel = overlay.querySelector('[data-merge-help-panel]');
+helpPanel.addEventListener('wheel', event => event.stopPropagation(), { passive: true });
+const setHelpOpen = (open, restoreFocus = false) => {
+helpPanel.hidden = !open;
+overlay.classList.toggle('is-help-open', open);
+helpButton.setAttribute('aria-expanded', String(open));
+if (open) helpPanel.focus();
+else if (restoreFocus) helpButton.focus();
+};
+helpButton.onclick = event => { event.stopPropagation(); setHelpOpen(helpPanel.hidden); };
+const onHelpKeydown = event => {
+if (event.key !== 'Escape' || helpPanel.hidden || !overlay.isConnected || overlay.style.display === 'none') return;
+event.preventDefault();
+event.stopPropagation();
+setHelpOpen(false, true);
+};
+document.addEventListener('keydown', onHelpKeydown, true);
+let job = savedJob;
+const mergeSourceText = template => String(template || '').replace('{side}', `${L.folder_merge_directory_label} ${Number(job?.winner) === 0 ? 'B' : 'A'}`);
+let busy = savedJob?.state === 'running' || (retryPaused && savedJob?.state === 'paused');
+let dockProgress = null;
+let dockMessage = null;
+const endSavedMergeTask = async () => {
+if (!job || !['paused', 'invalidated'].includes(job.state) || busy) return;
+if (!await showConfirm(L.folder_merge_end_confirm, L.folder_merge_end_task, { enterAction: 'no' })) return;
+if (readMergeJob()?.id !== job.id || !acquireMergeLock()) { showToast(`${L.folder_merge_other_tab_working}。`, 'warning'); return; }
+try {
+job.state = 'cancelled';
+job.phase = 'cancelled';
+job.updatedAt = Date.now();
+gmSet(mergeJobKey, JSON.stringify(job));
+close(true);
+} finally { releaseMergeLock(); }
+};
+const updateDock = ({ label = '', detail = '', prompt = '' } = {}) => {
+dockMessage = { label, detail, prompt };
+const title = job?.state === 'complete' ? L.folder_merge_completed : job?.state === 'paused' ? L.folder_merge_paused : job?.state === 'running' ? L.folder_merge_running : label;
+const cleaningSource = ['checking_empty_source_tree', 'deleting_empty_folder', 'empty_folder_verified'].includes(job?.phase);
+const counts = cleaningSource && job?.phase !== 'deleting_empty_folder' && job?.cleanupTotal ? [[mergeSourceText(L.folder_merge_progress_source_check), Number(job.cleanupChecked || 0), job.cleanupTotal]] : cleaningSource ? null : dockProgress ? [[L.folder_merge_progress_move, dockProgress.moveDone, dockProgress.moveTotal], [L.folder_merge_progress_delete, dockProgress.deleteDone, dockProgress.deleteTotal], [L.folder_merge_progress_folder, dockProgress.folderDone, dockProgress.folderTotal]] : null;
+const countText = counts ? counts.map(([label, done, total]) => `${label} ${done}/${total}`).join(' · ') : '';
+dockTitle.textContent = title;
+dockDetail.textContent = cleaningSource ? mergeSourceText(L.folder_merge_removing_source_tree) : detail;
+dockDetail.style.display = counts ? 'none' : 'block';
+dockCounts.style.display = counts ? 'flex' : 'none';
+dockCountItems.forEach((item, index) => {
+const count = counts?.[index];
+item.textContent = count ? `${count[0]} ${count[1]}/${count[2]}` : '';
+item.style.display = count ? '' : 'none';
+});
+const tipText = [label, detail, prompt, countText].filter(Boolean).join(' · ');
+mergeDock.setAttribute('data-pk-tip', tipText);
+mergeDock.setAttribute('data-pk-tip-html', esc(tipText));
+mergeDock.setAttribute('aria-label', [title, countText || dockDetail.textContent, prompt].filter(Boolean).join(' · '));
+mergeDock.style.display = overlay.style.display === 'none' ? 'flex' : 'none';
+};
+const close = (discard = false) => { setHelpOpen(false); if (!discard && job && ['running', 'paused'].includes(job.state)) { overlay.style.display = 'none'; updateDock(job.state === 'paused' ? { label: L.folder_merge_paused, detail: L.folder_merge_click_resume } : { label: L.folder_merge_running, detail: L.folder_merge_click_progress }); return; } controller.abort(); document.removeEventListener('keydown', onHelpKeydown, true); overlay.remove(); if (mergeRuntime?.overlay === overlay) mergeRuntime = null; mergeDock.style.display = 'none'; };
+mergeRuntime = { overlay, close };
+mergeDock.onclick = () => { overlay.style.display = 'flex'; mergeDock.style.display = 'none'; };
+if (savedJob) { overlay.style.display = 'none'; updateDock({ label: L.folder_merge_checking_previous, detail: L.folder_merge_click_view }); }
+overlay.querySelector('[data-merge-close]').onclick = () => close();
+overlay.addEventListener('click', event => { if (!helpPanel.hidden && !helpPanel.contains(event.target) && !helpButton.contains(event.target)) { event.preventDefault(); event.stopPropagation(); setHelpOpen(false); } }, true);
+const status = overlay.querySelector('[data-merge-status]');
+const target = overlay.querySelector('[data-merge-target]');
+const actions = overlay.querySelector('[data-merge-actions]');
+const results = overlay.querySelector('[data-merge-results]');
+const note = overlay.querySelector('[data-merge-note]');
+const showMergeNote = message => { note.textContent = message || ''; note.style.display = message ? '' : 'none'; };
+let ids;
+try {
+ids = savedJob ? savedJob.roots.map(root => String(root.id || '')) : (folderMode ? selected.map(item => String(item.id || '')) : await Promise.all(selected.map(async item => String(item.parent_id || (await apiGet(item.id, { signal: controller.signal })).parent_id || ''))));
+} catch (error) { if (!controller.signal.aborted) { close(true); showToast(`${L.folder_merge_parent_lookup_failed}。`, 'warning'); } return; }
+if (controller.signal.aborted) return;
+if (ids.some(id => !id)) { close(true); showToast(`${L.folder_merge_parent_unavailable}。`, 'warning'); return; }
+if (ids[0] === ids[1]) { close(true); showToast(`${folderMode ? L.folder_merge_same_folder_directory : L.folder_merge_same_file_directory}。`, 'warning'); return; }
+if (!savedJob) {
+const metadata = new Map(selected.filter(item => item.kind === 'drive#folder' && item.parent_id != null).map(item => [String(item.id), item]));
+const getFolder = async id => { if (!metadata.has(id)) metadata.set(id, await apiGet(id, { signal: controller.signal })); return metadata.get(id); };
+const contains = async (childId, ancestorId) => {
+let id = String(childId);
+const seen = new Set();
+for (let depth = 0; id && id !== 'root' && depth < 100; depth++) {
+if (id === ancestorId) return true;
+if (seen.has(id)) throw new Error(`${L.folder_merge_path_cycle}，${L.folder_merge_cannot_verify}`);
+seen.add(id);
+const folder = await getFolder(id);
+if (!Object.prototype.hasOwnProperty.call(folder, 'parent_id')) throw new Error(`${L.folder_merge_missing_parent_info}，${L.folder_merge_cannot_verify}`);
+id = String(folder.parent_id || '');
+}
+if (id && id !== 'root') throw new Error(`${L.folder_merge_too_deep}，${L.folder_merge_cannot_verify}`);
+return false;
+};
+try {
+if (await contains(ids[0], ids[1]) || await contains(ids[1], ids[0])) {
+if (controller.signal.aborted) return;
+close(true);
+showAlert(`${L.folder_merge_nested_selection}，${L.folder_merge_cannot_compare}。${L.folder_merge_advise_file_dedupe}。`, `${L.folder_merge_cannot_merge}`);
+return;
+}
+} catch (error) { if (!controller.signal.aborted) { close(true); showAlert(`${L.folder_merge_cannot_verify_relation}：${error.message || error}`, `${L.folder_merge_cannot_merge}`); } return; }
+}
+if (controller.signal.aborted) return;
+const roots = savedJob ? savedJob.roots : await Promise.all(ids.map(async (id, index) => {
+const detail = selected.find(item => String(item.id) === id) || await apiGet(id, { signal: controller.signal });
+const selectedItem = selected[index] || selected.find(item => String(folderMode ? item.id : item.parent_id) === id);
+const rawPath = String(selectedItem?._dupFullPath || selectedItem?._pathStr || selectedItem?.path || '').trim().replace(/[/\\]+$/, '');
+const name = String(detail.name || id);
+const displayPath = folderMode && rawPath && rawPath.split(/[/\\]+/).pop() !== name ? `${rawPath}/${name}` : rawPath || name;
+return { id, name, parent_id: String(detail.parent_id || ''), displayPath };
+})).catch(error => { if (!controller.signal.aborted) status.textContent = `${L.folder_merge_read_failed}：${error.message || error}`; return null; });
+if (!roots || controller.signal.aborted) return;
+const pathCache = new Map();
+const pathResults = savedJob ? [] : await Promise.allSettled(roots.map(async root => {
+const parts = [];
+const seen = new Set();
+let id = String(root.id);
+for (let depth = 0; id && id !== 'root' && depth < 30; depth++) {
+if (seen.has(id)) throw new Error(L.folder_merge_path_cycle);
+seen.add(id);
+let folder = pathCache.get(id);
+if (!folder) {
+folder = await apiGet(id, { signal: controller.signal });
+pathCache.set(id, folder);
+}
+if (!folder || !folder.name || !Object.prototype.hasOwnProperty.call(folder, 'parent_id')) throw new Error(L.folder_merge_missing_parent_info);
+parts.unshift(String(folder.name));
+id = String(folder.parent_id || '');
+}
+if (id && id !== 'root') throw new Error(L.folder_merge_too_deep);
+root.displayPath = `${L.btn_nav_home}/${parts.join('/')}`;
+root.pathVerified = true;
+}));
+pathResults.forEach((result, index) => { if (result.status === 'rejected') roots[index].pathVerified = false; });
+if (controller.signal.aborted) return;
+const isProtectedMergeRoot = item => !!item && (item._isSystemRoot || item.folder_type === 'DOWNLOAD' || (item.name === CONF.SYSTEM_FOLDER_NAME && (!item.parent_id || item.parent_id === 'root')) || !item.id || item.id === 'root');
+const verifyMergeRoots = async () => {
+await Promise.all(roots.map(async root => {
+let current;
+try { current = await apiGet(root.id, { signal: controller.signal }); }
+catch (error) {
+const statusCode = Number(error?.status || error?.statusCode);
+if (statusCode !== 404 && statusCode !== 400) throw error;
+if (statusCode === 400) {
+    const siblings = await apiList(root.parent_id || '', 1000, null, controller.signal);
+    if (!Array.isArray(siblings) || siblings._pkNotFound) throw error;
+    const listed = siblings.find(item => String(item.id || '') === String(root.id));
+    if (listed) current = listed;
+}
+if (!current) {
+const unavailable = new Error(`${L.folder_merge_root_unavailable}：${root.name}`);
+unavailable.mergeInvalidated = true;
+throw unavailable;
+}
+}
+if (!current || current.trashed || String(current.id || '') !== String(root.id) || current.kind !== 'drive#folder') {
+const unavailable = new Error(`${L.folder_merge_root_unavailable}：${root.name}`);
+unavailable.mergeInvalidated = true;
+throw unavailable;
+}
+if (String(current.parent_id || '') !== String(root.parent_id || '') || String(current.name || '') !== String(root.name || '')) {
+const changed = new Error(`${L.folder_merge_root_changed}：${root.name}`);
+changed.mergeInvalidated = true;
+throw changed;
+}
+}));
+};
+const viewKeptDirectory = async () => {
+if (busy || job?.state !== 'complete') return;
+const kept = roots[Number(job.winner) || 0];
+const button = actions.querySelector('[data-merge-view-kept]');
+if (button) button.disabled = true;
+try {
+const path = [];
+const seen = new Set();
+let id = String(kept.id);
+for (let depth = 0; id && id !== 'root' && depth < 30; depth++) {
+if (seen.has(id)) throw new Error(L.folder_merge_path_cycle);
+seen.add(id);
+let folder;
+try { folder = await apiGet(id, { signal: controller.signal }); }
+catch (error) {
+const statusCode = Number(error?.status || error?.statusCode);
+if (statusCode === 404 && id === String(kept.id)) throw new Error(`${L.folder_merge_root_unavailable}：${kept.name}`);
+if (id !== String(kept.id) || statusCode !== 400) throw error;
+const siblings = await apiList(kept.parent_id || '', 1000, null, controller.signal);
+folder = Array.isArray(siblings) ? siblings.find(item => String(item.id || '') === id) : null;
+}
+if (!folder || folder.trashed || String(folder.id || '') !== id || folder.kind !== 'drive#folder') throw new Error(`${L.folder_merge_root_unavailable}：${kept.name}`);
+if (!Object.prototype.hasOwnProperty.call(folder, 'parent_id')) throw new Error(L.folder_merge_missing_parent_info);
+if (id === String(kept.id) && (String(folder.name || '') !== String(kept.name) || String(folder.parent_id || '') !== String(kept.parent_id || ''))) throw new Error(`${L.folder_merge_root_changed}：${kept.name}`);
+path.unshift({ id, name: String(folder.name || id) });
+id = String(folder.parent_id || '');
+}
+if (id && id !== 'root') throw new Error(L.folder_merge_too_deep);
+path.unshift({ id: '', name: L.btn_nav_home });
+switchTab('home', path);
+close();
+} catch (error) {
+if (!controller.signal.aborted) showToast(`${L.folder_merge_check_failed}：${error.message || error}`, 'warning');
+if (button?.isConnected) button.disabled = false;
+}
+};
+const readTrees = async (progressLabel = L.folder_merge_reading_both) => {
+const progress = overlay.querySelector('[data-merge-progress]');
+if (results.childElementCount) { results.classList.add('pk-merge-results-stale'); progress.hidden = false; progress.textContent = L.folder_merge_plan_rechecking; }
+await verifyMergeRoots();
+const entries = [new Map(), new Map()];
+const queue = roots.map((root, side) => ({ id: root.id, path: '', side }));
+const visited = [new Set(), new Set()];
+const scheduled = [new Set(), new Set()];
+const active = new Set();
+const configuredLimit = Number(localStorage.getItem('pk_user_limit'));
+const maxConcurrency = Math.min(128, Math.max(2, Number.isFinite(configuredLimit) && configuredLimit > 0 ? Math.floor(configuredLimit) : 50));
+const minConcurrency = Math.min(5, maxConcurrency);
+let concurrency = Math.min(10, maxConcurrency);
+let queueIndex = 0;
+let lastIncreaseAt = 0, lastDecreaseAt = 0, recoveryUntil = 0, lastProgressAt = 0;
+let failure = null;
+const showReadProgress = (force = false) => {
+const now = performance.now();
+if (!force && now - lastProgressAt < 150) return;
+lastProgressAt = now;
+status.textContent = `${progressLabel}：${visited[0].size + visited[1].size} ${L.folder_merge_folder_unit}，${entries[0].size + entries[1].size} ${L.folder_merge_item_unit}`;
+};
+const readFolder = async current => {
+if (controller.signal.aborted) throw new DOMException(`${L.folder_merge_cancelled}`, 'AbortError');
+let files;
+for (let attempt = 0; attempt < 3; attempt++) {
+const startedAt = performance.now();
+try {
+files = await apiList(current.id, 1000, null, controller.signal);
+if (!Array.isArray(files) || files._pkNotFound) throw new Error(`${L.folder_merge_read_incomplete}：${current.path || roots[current.side].name}`);
+const now = performance.now(), rtt = now - startedAt;
+if (rtt > 3000 && startedAt >= lastDecreaseAt) {
+concurrency = Math.max(minConcurrency, Math.floor(concurrency * 0.8));
+lastDecreaseAt = now;
+recoveryUntil = now + 1000;
+} else if (rtt < 800 && startedAt >= lastDecreaseAt && now >= recoveryUntil && now - lastIncreaseAt >= 20 && concurrency < maxConcurrency) {
+concurrency++;
+lastIncreaseAt = now;
+}
+break;
+} catch (error) {
+if (controller.signal.aborted) throw error;
+const now = performance.now();
+if (startedAt >= lastDecreaseAt) {
+concurrency = Math.max(minConcurrency, Math.floor(concurrency * 0.5));
+lastDecreaseAt = now;
+recoveryUntil = now + 2000;
+}
+const retryable = Number(error?.status || error?.statusCode) === 429 || /429|timeout|network|fetch/i.test(String(error?.message || ''));
+if (!retryable || attempt === 2) throw error;
+await sleep(Math.min(1000 * 2 ** attempt, 4000));
+if (controller.signal.aborted) throw new DOMException(`${L.folder_merge_cancelled}`, 'AbortError');
+}
+}
+if (!Array.isArray(files) || files._pkNotFound) throw new Error(`${L.folder_merge_read_incomplete}：${current.path || roots[current.side].name}`);
+for (const file of files) {
+if (!file || !file.id || file.trashed) continue;
+const path = current.path ? `${current.path}/${file.name}` : String(file.name || '');
+if (entries[current.side].has(path)) throw new Error(`${L.folder_merge_duplicate_path}：${path}`);
+entries[current.side].set(path, file);
+if (file.kind === 'drive#folder') queue.push({ id: String(file.id), path, side: current.side });
+}
+visited[current.side].add(current.id);
+showReadProgress();
+};
+while ((queueIndex < queue.length || active.size) && !failure) {
+while (queueIndex < queue.length && active.size < concurrency && !failure) {
+const current = queue[queueIndex++];
+if (scheduled[current.side].has(current.id)) continue;
+scheduled[current.side].add(current.id);
+const task = readFolder(current).catch(error => { failure = error; }).finally(() => active.delete(task));
+active.add(task);
+}
+if (active.size) await Promise.race(active);
+}
+if (failure) { await Promise.allSettled([...active]); throw failure; }
+showReadProgress(true);
+results.classList.remove('pk-merge-results-stale');
+return entries;
+};
+let trees;
+try { trees = await readTrees(); }
+catch (error) {
+if (controller.signal.aborted) return;
+status.textContent = `${L.folder_merge_preview_incomplete}：${error.message || error}`;
+if (!job) return;
+const sourceIndex = 1 - (Number(job.winner) || 0);
+if (['deleting_empty_folder', 'empty_folder_verified'].includes(job.phase) && roots[sourceIndex].parent_id) {
+try {
+const [siblings, targetRoot] = await Promise.all([apiList(roots[sourceIndex].parent_id, 1000, null, controller.signal), apiGet(roots[Number(job.winner) || 0].id, { signal: controller.signal })]);
+if (!siblings._pkNotFound && !siblings.some(item => String(item.id) === String(roots[sourceIndex].id)) && targetRoot?.id === roots[Number(job.winner) || 0].id && !targetRoot.trashed && targetRoot.kind === 'drive#folder' && String(targetRoot.parent_id || '') === String(roots[Number(job.winner) || 0].parent_id || '') && String(targetRoot.name || '') === String(roots[Number(job.winner) || 0].name || '')) {
+job.state = 'complete'; job.emptied = true; job.phase = 'complete'; gmSet(mergeJobKey, JSON.stringify(job));
+status.textContent = `${mergeSourceText(L.folder_merge_source_empty_removed)}，${L.folder_merge_completed}。`;
+busy = false; updateDock({ label: L.folder_merge_completed, detail: L.folder_merge_click_result }); return;
+}
+} catch (verifyError) {}
+}
+job.state = error.mergeInvalidated ? 'invalidated' : 'paused';
+job.error = String(error.message || error);
+gmSet(mergeJobKey, JSON.stringify(job));
+busy = false;
+actions.classList.toggle('pk-merge-paused-actions', job.state === 'paused');
+actions.classList.toggle('pk-merge-invalidated-actions', job.state === 'invalidated');
+actions.innerHTML = `${job.state === 'invalidated' ? '' : `<button type="button" class="pk-btn pri" data-merge-retry>${L.folder_merge_recheck_plan}</button>`}<button type="button" class="pk-btn pk-merge-end" data-merge-end>${L.folder_merge_end_task}</button>`;
+if (actions.querySelector('[data-merge-retry]')) actions.querySelector('[data-merge-retry]').onclick = () => { close(true); openFolderMergePreview(true, true); };
+actions.querySelector('[data-merge-end]').onclick = endSavedMergeTask;
+if (job.state === 'invalidated') { overlay.style.display = 'flex'; mergeDock.style.display = 'none'; }
+else updateDock({ label: L.folder_merge_paused_short, detail: L.folder_merge_click_reason });
+return;
+}
+if (controller.signal.aborted) return;
+const previewReadAt = Date.now();
+const previewReuseMs = 60000;
+let winnerIndex = savedJob ? Number(savedJob.winner) || 0 : 0;
+const sameFile = (a, b) => {
+if (!a || !b || a.kind === 'drive#folder' || b.kind === 'drive#folder' || a.kind !== b.kind) return false;
+if (a.size == null || b.size == null || String(a.size).trim() === '' || String(b.size).trim() === '') return false;
+const sizeA = Number(a.size), sizeB = Number(b.size);
+if (!Number.isSafeInteger(sizeA) || !Number.isSafeInteger(sizeB) || sizeA < 0 || sizeA !== sizeB) return false;
+const keys = ['gcid', 'md5_checksum', 'hash'].filter(key => String(a[key] || '').trim() && String(b[key] || '').trim());
+return keys.length > 0 && keys.every(key => String(a[key]).trim().toLowerCase() === String(b[key]).trim().toLowerCase());
+};
+const parentOf = path => path.includes('/') ? path.slice(0, path.lastIndexOf('/')) : '';
+const fileTokens = item => {
+if (!item || item.kind === 'drive#folder' || item.size == null || String(item.size).trim() === '') return [];
+const size = Number(item.size);
+if (!Number.isSafeInteger(size) || size < 0) return [];
+return ['gcid', 'md5_checksum', 'hash'].map(key => {
+const hash = String(item[key] || '').trim().toLowerCase();
+return hash ? JSON.stringify([item.kind, size, key, hash]) : '';
+}).filter(Boolean);
+};
+const buildGlobalPlan = (winner, inputTrees = trees) => {
+const files = [0, 1].flatMap(side => [...inputTrees[side]].filter(([, item]) => item.kind !== 'drive#folder').map(([path, item]) => ({ side, path, item })));
+files.sort((a, b) => Number(a.side !== winner) - Number(b.side !== winner) || a.path.split('/').length - b.path.split('/').length || a.path.localeCompare(b.path) || String(a.item.id).localeCompare(String(b.item.id)));
+const keepers = [], duplicates = [], index = new Map();
+for (const entry of files) {
+const tokens = fileTokens(entry.item);
+const candidates = new Set(tokens.flatMap(token => index.get(token) || []));
+const keeper = [...candidates].find(candidate => sameFile(entry.item, candidate.item));
+if (keeper) { duplicates.push({ entry, keeper }); continue; }
+keepers.push(entry);
+for (const token of tokens) {
+if (!index.has(token)) index.set(token, []);
+index.get(token).push(entry);
+}
+}
+return { keepers, duplicates, moveIds: keepers.filter(entry => entry.side !== winner).map(entry => String(entry.item.id)), deletePairs: duplicates.map(({ entry, keeper }) => ({ deleteId: String(entry.item.id), deleteSide: entry.side, keepId: String(keeper.item.id) })) };
+};
+const iconHtml = item => {
+if (!item) return '';
+const thumbnail = item.thumbnail_link && item.thumbnail_link !== item.icon_link && !isPreviewIconFailed(item.thumbnail_link) ? String(item.thumbnail_link) : '';
+const icon = item.icon_link && !isPreviewIconFailed(item.icon_link) ? String(item.icon_link) : '';
+return getDirListIconSlotHtml(item, { size: 30, remoteSrc: esc(thumbnail || icon), remoteObjectFit: thumbnail ? 'cover' : 'contain', remoteRadius: thumbnail ? '5px' : '0' });
+};
+const refreshTrees = async progressLabel => {
+try { trees = await readTrees(progressLabel); }
+catch (error) { results.classList.remove('pk-merge-results-stale'); updateMergeProgress(); throw error; }
+if (job) {
+const targetIds = new Set([...trees[Number(job.winner) || 0].values()].map(item => String(item.id)));
+const sourceIds = new Set([...trees[1 - (Number(job.winner) || 0)].values()].map(item => String(item.id)));
+job.verifiedMoveIds = [...new Set([...(job.verifiedMoveIds || []), ...(job.moveIds || []).filter(id => targetIds.has(String(id)) && !sourceIds.has(String(id))).map(String)])];
+}
+updateMergeProgress();
+};
+const mergeEntry = (path, item) => [path, String(item.id || ''), String(item.kind || ''), Number(item.size || 0), String(item.gcid || ''), String(item.md5_checksum || ''), String(item.hash || '')];
+const getNeededFolderPaths = (entries, moveIds) => {
+const nonEmptyFolders = new Set(), neededFolders = new Set();
+const addAncestors = (path, set, includeSelf = false) => {
+let current = includeSelf ? path : parentOf(path);
+while (current) { set.add(current); current = parentOf(current); }
+};
+for (const entry of entries) addAncestors(entry[0], nonEmptyFolders);
+for (const entry of entries) {
+if (moveIds.has(entry[1])) addAncestors(entry[0], neededFolders);
+if (entry[2] === 'drive#folder' && !nonEmptyFolders.has(entry[0])) addAncestors(entry[0], neededFolders, true);
+}
+return neededFolders;
+};
+const verifyApprovedMove = async (path, item) => {
+if (!Array.isArray(job.approvedSourceEntries)) throw new Error(`${L.folder_merge_subtree_changed}：${path}`);
+const approved = job.approvedSourceEntries.find(entry => entry[1] === String(item.id));
+const originalPath = approved?.[0];
+const renameIntent = job.renameIntents?.[String(item.id)];
+if (!originalPath || path !== originalPath && (renameIntent?.fromPath !== originalPath || renameIntent?.toPath !== path)) throw new Error(`${L.folder_merge_subtree_changed}：${path}`);
+const expected = job.approvedSourceEntries.filter(entry => entry[0] === originalPath || item.kind === 'drive#folder' && entry[0].startsWith(`${originalPath}/`)).sort((a, b) => a[0].localeCompare(b[0]));
+if (!expected.length || expected[0][1] !== String(item.id)) throw new Error(`${L.folder_merge_subtree_changed}：${path}`);
+const actual = [mergeEntry(originalPath, item)];
+if (item.kind === 'drive#folder') {
+const pending = [{ id: item.id, path: originalPath }];
+const seen = new Set();
+while (pending.length) {
+const current = pending.shift();
+if (seen.has(String(current.id))) throw new Error(`${L.folder_merge_subtree_changed}：${path}`);
+seen.add(String(current.id));
+const children = await apiList(current.id, 1000, null, controller.signal);
+if (!Array.isArray(children) || children._pkNotFound) throw new Error(`${L.folder_merge_subtree_changed}：${path}`);
+for (const child of children) {
+if (!child || !child.id || child.trashed) continue;
+const childPath = `${current.path}/${child.name}`;
+actual.push(mergeEntry(childPath, child));
+if (child.kind === 'drive#folder') pending.push({ id: child.id, path: childPath });
+}
+}
+}
+actual.sort((a, b) => a[0].localeCompare(b[0]));
+if (JSON.stringify(actual) !== JSON.stringify(expected)) throw new Error(`${L.folder_merge_subtree_changed}：${path}`);
+};
+const rootsNested = () => trees.some((tree, index) => [...tree.values()].some(item => String(item.id) === roots[1 - index].id));
+const updateMergeProgress = () => {
+const progress = overlay.querySelector('[data-merge-progress]');
+if (!job) { progress.hidden = true; dockProgress = null; return; }
+if (results.classList.contains('pk-merge-results-stale')) { progress.hidden = false; progress.textContent = L.folder_merge_plan_rechecking; return; }
+const moved = new Set((job.verifiedMoveIds || []).map(String));
+const deleted = new Set((job.verifiedDeleteIds || []).map(String));
+const active = new Set(Object.values(job.inflightBatches || {}).flatMap(batch => batch.ids || []).concat(job.activeDeleteIds || []).map(String));
+const folderDestinations = job.folderDestinations || {};
+const rows = [...results.querySelectorAll('.pk-merge-row[data-merge-kind]')];
+const folderTargetPaths = new Map([['', '']]);
+const folderRows = rows.filter(row => row.dataset.mergeKind === 'folder').sort((a, b) => a.dataset.mergePath.split('/').length - b.dataset.mergePath.split('/').length);
+for (const row of folderRows) {
+const path = row.dataset.mergePath;
+const parent = folderTargetPaths.get(parentOf(path)) || '';
+const destination = folderDestinations[row.dataset.mergeId];
+const name = destination?.name || job.folderIntents?.[row.dataset.mergeId]?.name || path.split('/').pop();
+const targetPath = `${L.folder_merge_directory_label} ${Number(job.winner) === 0 ? 'A' : 'B'} / ${parent ? `${parent}/` : ''}${name}`;
+folderTargetPaths.set(path, `${parent ? `${parent}/` : ''}${name}`);
+const label = destination ? L.folder_merge_target_path : L.folder_merge_expected_target_path;
+const subtitle = row.querySelector('.pk-merge-sub');
+if (subtitle) { subtitle.textContent = `${label}：${targetPath}`; subtitle.setAttribute('data-pk-tip', subtitle.textContent); subtitle.setAttribute('data-pk-tip-html', esc(subtitle.textContent)); }
+const detail = row.querySelector('.pk-merge-expanded div:last-child');
+if (detail) { const heading = detail.querySelector('strong'); if (heading) { heading.textContent = `${label}：`; detail.replaceChildren(heading, document.createTextNode(targetPath)); } }
+}
+const liveTargetPaths = new Map([...trees[Number(job.winner) || 0]].map(([path, item]) => [String(item.id), path]));
+for (const row of rows.filter(row => row.dataset.mergeKind === 'move')) {
+const path = row.dataset.mergePath;
+const parent = folderTargetPaths.get(parentOf(path)) || '';
+const actual = moved.has(row.dataset.mergeId) || (job.state === 'complete' && liveTargetPaths.has(row.dataset.mergeId));
+const intent = job.renameIntents?.[row.dataset.mergeId];
+const name = intent ? intent.toPath.split('/').pop() : path.split('/').pop();
+const label = actual ? L.folder_merge_target_path : L.folder_merge_expected_target_path;
+const relativeTargetPath = actual && liveTargetPaths.has(row.dataset.mergeId) ? liveTargetPaths.get(row.dataset.mergeId) : `${parent ? `${parent}/` : ''}${name}`;
+const targetPath = `${L.folder_merge_directory_label} ${Number(job.winner) === 0 ? 'A' : 'B'} / ${relativeTargetPath}`;
+const subtitle = row.querySelector('.pk-merge-sub');
+if (subtitle) { subtitle.textContent = `${label}：${targetPath}`; subtitle.setAttribute('data-pk-tip', subtitle.textContent); subtitle.setAttribute('data-pk-tip-html', esc(subtitle.textContent)); }
+const detail = row.querySelector('.pk-merge-expanded div:last-child');
+if (detail) { const heading = detail.querySelector('strong'); if (heading) { heading.textContent = `${label}：`; detail.replaceChildren(heading, document.createTextNode(targetPath)); } }
+const title = row.querySelector('.pk-merge-name');
+if (title && actual) { const actualName = relativeTargetPath.split('/').pop(); title.textContent = actualName; title.setAttribute('data-pk-tip', actualName); title.setAttribute('data-pk-tip-html', esc(actualName)); }
+}
+let moveTotal = 0, deleteTotal = 0, folderTotal = 0, moveDone = 0, deleteDone = 0, folderDone = 0;
+for (const row of rows) {
+const id = row.dataset.mergeId, kind = row.dataset.mergeKind;
+const verified = job.state === 'complete' || (kind === 'move' ? moved.has(id) : kind === 'delete' ? deleted.has(id) : !!folderDestinations[id]);
+const working = job.state === 'running' && !verified && active.has(id);
+if (kind === 'move') { moveTotal++; if (verified) moveDone++; }
+else if (kind === 'delete') { deleteTotal++; if (verified) deleteDone++; }
+else { folderTotal++; if (verified) folderDone++; }
+row.classList.toggle('is-verified', verified);
+row.classList.toggle('is-active', working);
+const state = row.querySelector('.pk-merge-row-state');
+if (state) state.textContent = verified ? L.folder_merge_progress_verified : working ? L.folder_merge_progress_active : L.folder_merge_progress_pending;
+}
+progress.hidden = false;
+progress.textContent = `${L.folder_merge_progress_move} ${moveDone}/${moveTotal} · ${L.folder_merge_progress_delete} ${deleteDone}/${deleteTotal} · ${L.folder_merge_progress_folder} ${folderDone}/${folderTotal}${job.phase === 'deleting_empty_folder' ? ` · ${mergeSourceText(L.folder_merge_removing_source_tree)}` : ['checking_empty_source_tree', 'empty_folder_verified'].includes(job.phase) && job.cleanupTotal ? ` · ${mergeSourceText(L.folder_merge_progress_source_check)} ${Number(job.cleanupChecked || 0)}/${job.cleanupTotal}` : ''}`;
+dockProgress = { moveDone, moveTotal, deleteDone, deleteTotal, folderDone, folderTotal };
+if (overlay.style.display === 'none' && dockMessage) updateDock(dockMessage);
+};
+const renderPlan = winner => {
+winnerIndex = winner;
+const source = winner === 0 ? 1 : 0;
+const liveItems = new Map(trees.flatMap(tree => [...tree.values()]).map(item => [String(item.id), item]));
+const displayTrees = job?.approvedSourceEntries && job?.approvedTargetEntries ? [0, 1].map(side => new Map((side === winner ? job.approvedTargetEntries : job.approvedSourceEntries).map(entry => {
+const [path, id, kind, size, gcid, md5, hash] = entry;
+return [path, { ...(job.displayItems?.[String(id)] || {}), ...(liveItems.get(String(id)) || {}), id, name: path.split('/').pop(), kind, size, gcid, md5_checksum: md5, hash }];
+}))) : trees;
+const plan = (() => {
+if (!job?.approvedSourceEntries || !job?.approvedTargetEntries) return buildGlobalPlan(winner, displayTrees);
+const byId = new Map([0, 1].flatMap(side => [...displayTrees[side]].map(([path, item]) => [String(item.id), { side, path, item }])));
+return {
+duplicates: (job.deletePairs || []).map(pair => ({ entry: byId.get(String(pair.deleteId)), keeper: byId.get(String(pair.keepId)) })).filter(pair => pair.entry && pair.keeper),
+keepers: (job.moveIds || []).map(id => byId.get(String(id))).filter(Boolean),
+moveIds: job.moveIds || []
+};
+})();
+const rootLabel = side => `${L.folder_merge_directory_label} ${side === 0 ? 'A' : 'B'}`;
+const rootPath = side => String(roots[side].displayPath || roots[side].name);
+const showPath = entry => `${rootLabel(entry.side)} / ${entry.path}`;
+const row = (item, action, subtitle, paths, kind, sourcePath = '') => {
+const cover = item?.thumbnail_link && item.thumbnail_link !== item.icon_link && !isPreviewIconFailed(item.thumbnail_link) ? String(item.thumbnail_link) : '';
+const thumbAttr = cover ? ` data-pk-thumb="${esc(cover)}"` : '';
+return `<details class="pk-merge-row" data-merge-kind="${kind}" data-merge-id="${esc(String(item.id))}"${kind === 'folder' || kind === 'move' ? ` data-merge-path="${esc(sourcePath)}"` : ''}><summary data-pk-tip="${esc(L.folder_merge_expand_details)}"${thumbAttr}><span style="flex:none">${iconHtml(item)}</span><span class="pk-merge-main"><span class="pk-merge-top"><span class="pk-merge-tag">${esc(action)}</span><span class="pk-merge-name" data-pk-tip="${esc(item.name || '')}" data-pk-tip-html="${esc(esc(item.name || ''))}"${thumbAttr}>${esc(item.name || '')}</span></span><span class="pk-merge-sub" data-pk-tip="${esc(subtitle)}" data-pk-tip-html="${esc(esc(subtitle))}"${thumbAttr}>${esc(subtitle)}</span></span><span class="pk-merge-row-state"></span><span class="pk-merge-chevron">⌄</span></summary><div class="pk-merge-expanded">${paths.map(([label, path]) => `<div><strong>${esc(label)}：</strong>${esc(path)}</div>`).join('')}</div></details>`;
+};
+const duplicateRows = plan.duplicates.map(({ entry, keeper }) => row(entry.item, L.folder_merge_clean_file, `${L.folder_merge_keep_file}：${showPath(keeper)}`, [[L.folder_merge_clean_path, showPath(entry)], [L.folder_merge_keep_path, showPath(keeper)]], 'delete'));
+const moveRows = plan.keepers.filter(entry => entry.side === source).map(entry => row(entry.item, L.folder_merge_move_and_keep, `${L.folder_merge_expected_target_path}：${rootLabel(winner)} / ${entry.path}`, [[L.folder_merge_source_path, showPath(entry)], [L.folder_merge_expected_target_path, `${rootLabel(winner)} / ${entry.path}`]], 'move', entry.path));
+const neededFolders = getNeededFolderPaths([...displayTrees[source]].map(([path, item]) => mergeEntry(path, item)), new Set(plan.moveIds));
+const folderEntries = [...displayTrees[source]].filter(([path, item]) => item.kind === 'drive#folder' && neededFolders.has(path));
+const targetFolderPaths = new Set([...displayTrees[winner]].filter(([, item]) => item.kind === 'drive#folder').map(([path]) => path));
+const reusedFolderPaths = new Set();
+for (const [path] of [...folderEntries].sort((a, b) => a[0].split('/').length - b[0].split('/').length)) {
+if ((!parentOf(path) || reusedFolderPaths.has(parentOf(path))) && targetFolderPaths.has(path)) reusedFolderPaths.add(path);
+}
+const folderRows = folderEntries.map(([path, item]) => row(item, reusedFolderPaths.has(path) ? L.folder_merge_reuse_folder : L.folder_merge_create_folder, `${L.folder_merge_expected_target_path}：${rootLabel(winner)} / ${path}`, [[L.folder_merge_source_path, `${rootLabel(source)} / ${path}`], [L.folder_merge_expected_target_path, `${rootLabel(winner)} / ${path}`]], 'folder', path));
+status.textContent = `${L.folder_merge_global_scope}：${rootLabel(source)} → ${rootLabel(winner)}；${L.folder_merge_needs_move} ${moveRows.length}，${L.folder_merge_clean_file} ${duplicateRows.length}，${L.folder_merge_reuse_folder} ${reusedFolderPaths.size}，${L.folder_merge_create_folder} ${folderRows.length - reusedFolderPaths.size}。${L.folder_merge_global_plan}。`;
+if (job?.state === 'invalidated') status.textContent = `${L.folder_merge_task_invalidated}：${job.error || L.folder_merge_root_unavailable}。`;
+const ambiguous = rootPath(0) === rootPath(1);
+overlay.querySelector('[data-merge-scope]').innerHTML = [0, 1].map(side => {
+const verified = !!roots[side].pathVerified;
+const pathText = verified ? rootPath(side).replace(`${L.btn_nav_home}/`, '') : rootPath(side);
+const homeIcon = `<i style="display:inline-flex;flex:none;width:14px;height:14px;align-self:flex-start;margin-top:2px">${CONF.icons.home.replace('<svg ', '<svg style="width:14px;height:14px;display:block" ')}</i>`;
+const tooltipHtml = `<span style="display:flex;align-items:flex-start;gap:4px;text-align:left">${verified ? homeIcon : ''}<span style="line-height:18px;overflow-wrap:anywhere">${verified ? esc(L.btn_nav_home) + '/' : esc(L.folder_merge_cannot_verify) + '：'}${esc(pathText)}</span></span>`;
+return `<div style="display:flex;gap:6px;min-width:0"><strong style="flex:none">${esc(rootLabel(side))}：</strong><span class="pk-force-tip" data-pk-tip="${esc(rootPath(side))}" data-pk-tip-html="${esc(tooltipHtml)}" style="display:flex;align-items:flex-start;gap:4px;min-width:0">${verified ? homeIcon : ''}<span class="pk-merge-root-path" style="line-height:18px">${verified ? `${esc(L.btn_nav_home)}/` : `${esc(L.folder_merge_cannot_verify)}：`}${esc(pathText)}${ambiguous ? ` · #${esc(String(roots[side].id).slice(-6))}` : ''}</span></span></div>`;
+}).join('');
+const scrollTop = results.scrollTop;
+const openRows = new Set([...results.querySelectorAll('.pk-merge-row[open]')].map(row => `${row.dataset.mergeKind}:${row.dataset.mergeId}`));
+results.innerHTML = [...duplicateRows, ...moveRows, ...folderRows].join('');
+for (const row of results.querySelectorAll('.pk-merge-row')) if (openRows.has(`${row.dataset.mergeKind}:${row.dataset.mergeId}`)) row.open = true;
+results.scrollTop = scrollTop;
+updateMergeProgress();
+const paused = job?.state === 'paused';
+const invalidated = job?.state === 'invalidated';
+actions.classList.toggle('pk-merge-paused-actions', paused);
+actions.classList.toggle('pk-merge-invalidated-actions', invalidated);
+actions.innerHTML = invalidated ? `<button type="button" class="pk-btn pk-merge-end" data-merge-end>${L.folder_merge_end_task}</button>` : paused ? `<button type="button" class="pk-btn pri" data-merge-recheck ${busy ? 'disabled' : ''}>${L.folder_merge_recheck_plan}</button><button type="button" class="pk-btn pk-merge-end" data-merge-end>${L.folder_merge_end_task}</button>` : job?.state === 'complete' ? `<button type="button" class="pk-btn" data-merge-cancel>${L.btn_close}</button><button type="button" class="pk-btn pri" data-merge-view-kept>${esc(L.folder_merge_view_kept_directory.replace('{side}', Number(job.winner) === 1 ? 'B' : 'A'))}</button>` : `<button type="button" class="pk-btn" data-merge-cancel>${job ? L.btn_close : L.btn_cancel}</button><button type="button" class="pk-btn pri" data-merge-start ${busy || rootsNested() || job?.state === 'running' ? 'disabled' : ''}>${job?.state === 'running' ? L.folder_merge_working : L.folder_merge_organize}</button>`;
+if (actions.querySelector('[data-merge-cancel]')) actions.querySelector('[data-merge-cancel]').onclick = () => close();
+if (actions.querySelector('[data-merge-start]')) actions.querySelector('[data-merge-start]').onclick = startAutomaticMerge;
+if (actions.querySelector('[data-merge-view-kept]')) actions.querySelector('[data-merge-view-kept]').onclick = viewKeptDirectory;
+if (actions.querySelector('[data-merge-end]')) actions.querySelector('[data-merge-end]').onclick = endSavedMergeTask;
+if (actions.querySelector('[data-merge-recheck]')) actions.querySelector('[data-merge-recheck]').onclick = async () => {
+if (busy || readMergeJob()?.id !== job?.id || readMergeJob()?.state !== 'paused') return;
+if (job.pauseKind !== 'replan' || Object.keys(job.inflightBatches || {}).length) { close(true); openFolderMergePreview(true, true); return; }
+if (!acquireMergeLock()) { showToast(`${L.folder_merge_other_tab_working}。`, 'warning'); return; }
+busy = true;
+try {
+await refreshTrees();
+job.state = 'cancelled';
+gmSet(mergeJobKey, JSON.stringify(job));
+job = null;
+showMergeNote('');
+} catch (error) {
+if (error.mergeInvalidated) { job.state = 'invalidated'; job.pauseKind = 'invalidated'; job.error = String(error.message || error); gmSet(mergeJobKey, JSON.stringify(job)); overlay.style.display = 'flex'; mergeDock.style.display = 'none'; }
+showMergeNote(`${L.folder_merge_check_failed}：${error.message || error}`);
+}
+finally { busy = false; releaseMergeLock(); renderPlan(winnerIndex); }
+};
+target.querySelectorAll('[data-merge-root]').forEach(button => { button.disabled = busy || !!job; const selected = Number(button.dataset.mergeRoot) === winner; button.style.borderColor = selected ? 'var(--pk-pri)' : ''; button.classList.toggle('is-selected', selected); button.setAttribute('aria-pressed', String(selected)); });
+};
+const journalKey = `pk_folder_merge_${roots.map(root => root.id).sort().join('_')}`;
+try {
+const history = JSON.parse(gmGet(journalKey, '[]'));
+const latest = Array.isArray(history) ? history[history.length - 1] : null;
+if (latest && ['moving', 'trashing', 'trashing_empty_folder', 'stopped'].includes(latest.phase)) showMergeNote(`${L.folder_merge_previous_stopped}“${latest.path || latest.phase}”。${L.folder_merge_review_then_continue}。`);
+} catch (error) {}
+const record = (phase, path, message = '') => {
+let journal = [];
+try { journal = JSON.parse(gmGet(journalKey, '[]')); if (!Array.isArray(journal)) journal = []; } catch (error) { journal = []; }
+journal.push({ phase, path, message, target: roots[winnerIndex].id, time: Date.now() });
+gmSet(journalKey, JSON.stringify(journal.slice(-200)));
+};
+const waitForLocation = async (itemId, sourceParentId, targetParentId = '') => {
+for (let attempt = 0; attempt < 8; attempt++) {
+const sourceItems = await apiList(sourceParentId, 1000, null, controller.signal);
+const targetItems = targetParentId ? await apiList(targetParentId, 1000, null, controller.signal) : [];
+if (sourceItems._pkNotFound || targetItems._pkNotFound) throw new Error(`${L.folder_merge_verify_unavailable}`);
+if (!sourceItems.some(entry => String(entry.id) === String(itemId)) && (!targetParentId || targetItems.some(entry => String(entry.id) === String(itemId)))) return;
+await sleep(650);
+}
+throw new Error(`${L.folder_merge_verify_after_action_failed}：${itemId}`);
+};
+const waitForLocations = async (ids, sourceParentId, targetParentId) => {
+const expected = new Set(ids.map(String));
+for (let attempt = 0; attempt < 8; attempt++) {
+const [sourceItems, targetItems] = await Promise.all([apiList(sourceParentId, 1000, null, controller.signal), apiList(targetParentId, 1000, null, controller.signal)]);
+if (sourceItems._pkNotFound || targetItems._pkNotFound) throw new Error(`${L.folder_merge_verify_unavailable}`);
+const sourceIds = new Set(sourceItems.map(item => String(item.id)));
+const targetIds = new Set(targetItems.map(item => String(item.id)));
+if ([...expected].every(id => !sourceIds.has(id) && targetIds.has(id))) return;
+await sleep(650);
+}
+throw new Error(`${L.folder_merge_verify_after_action_failed}：${ids.join(',')}`);
+};
+const persistJob = (phase, detail = '') => {
+if (!job) return;
+job.phase = phase;
+job.detail = detail;
+job.updatedAt = Date.now();
+gmSet(mergeJobKey, JSON.stringify(job));
+record(phase, detail);
+updateDock({ label: L.folder_merge_organizing, detail: detail || phase, prompt: L.folder_merge_click_progress });
+updateMergeProgress();
+};
+const allocateMergeName = (item, sourceItems, targetItems) => {
+const occupied = new Set([...sourceItems, ...targetItems].filter(entry => String(entry.id) !== String(item.id)).map(entry => String(entry.name)));
+const original = String(item.name || '');
+const extensionAt = item.kind === 'drive#folder' ? -1 : original.lastIndexOf('.');
+const extension = extensionAt > 0 ? original.slice(extensionAt) : '';
+const stem = (extension ? original.slice(0, extensionAt) : original).replace(/\(\d+\)$/, '');
+const maxLength = Number(CONF.fileNameMaxLen) || 1024;
+for (let number = 1; number <= 9999; number++) {
+const suffix = `(${number})`;
+const available = maxLength - extension.length - suffix.length;
+if (available < 1) break;
+const chars = Array.from(stem);
+while (chars.length && chars.join('').length > available) chars.pop();
+const name = `${chars.join('')}${suffix}${extension}`;
+if (!occupied.has(name) && !isPikPakFileNameTooLong(name)) return name;
+}
+throw new Error(`${L.folder_merge_name_exhausted}：${original}`);
+};
+const verifyApprovedFile = (item, side) => {
+const entries = side === Number(job.winner) ? job.approvedTargetEntries : job.approvedSourceEntries;
+const approved = entries?.find(entry => entry[1] === String(item.id));
+if (!approved || JSON.stringify(mergeEntry(approved[0], item).slice(1)) !== JSON.stringify(approved.slice(1))) throw new Error(`${L.folder_merge_subtree_changed}：${item.name}`);
+};
+const createMergeFolder = async (parentId, name) => {
+await assertFolderMergeWriteAllowed([parentId], job.id);
+const response = await fetch('https://api-drive.mypikpak.com/drive/v1/files', { method: 'POST', headers: getHeaders(), body: JSON.stringify({ kind: 'drive#folder', parent_id: parentId, name }) });
+if (!response.ok) {
+const data = await response.json().catch(() => ({}));
+throw new Error(data.error_description || `API Error ${response.status}`);
+}
+syncTime(response.headers);
+const data = await response.json();
+const folder = data.file || (Array.isArray(data.files) ? data.files[0] : null) || data;
+if (!folder?.id || folder.name && folder.name !== name) throw new Error(`${L.folder_merge_create_folder_failed}：${name}`);
+return folder;
+};
+const runAutomaticMerge = async (reusePreview = false, firstRun = false) => {
+if (!job || !acquireMergeLock()) { busy = false; showMergeNote(`${L.folder_merge_other_tab_working}，${L.folder_merge_view_later}。`); renderPlan(winnerIndex); actions.innerHTML = `<button type="button" class="pk-btn" data-merge-retry>${L.folder_merge_retry_task_status}</button>`; actions.querySelector('[data-merge-retry]').onclick = () => runAutomaticMerge(); updateDock({ label: L.folder_merge_working_other_tab }); return; }
+const heartbeat = setInterval(() => { if (ownsMergeLock()) localStorage.setItem(mergeLockKey, JSON.stringify({ owner: mergeOwner, time: Date.now() })); }, 8000);
+busy = true;
+winnerIndex = Number(job.winner) || 0;
+try {
+job.state = 'running';
+job.activeDeleteIds = [];
+renderPlan(winnerIndex);
+showMergeNote('');
+persistJob('checking', `${L.folder_merge_checking_both}`);
+if (job.planVersion !== 2) throw new Error(`${L.folder_merge_old_job_recheck}`);
+if (!job.inflightBatches) job.inflightBatches = {};
+const inflightEntries = Object.entries(job.inflightBatches);
+if (inflightEntries.length) await verifyMergeRoots();
+for (const [batchKey, batch] of inflightEntries) {
+if (!ownsMergeLock()) throw new Error(`${L.folder_merge_taken_over}`);
+try { await waitForLocations(batch.ids, batch.sourceParentId, batch.targetParentId); }
+catch (error) {
+if (!batch.taskId) throw new Error(`${L.folder_merge_batch_pending}：${batch.ids.join(',')}`);
+await waitFileTransferTask({ task_id: batch.taskId });
+await waitForLocations(batch.ids, batch.sourceParentId, batch.targetParentId);
+}
+delete job.inflightBatches[batchKey];
+job.verifiedMoveIds = [...new Set([...(job.verifiedMoveIds || []), ...batch.ids.map(String)])];
+persistJob('move_verified', batch.ids.join(','));
+}
+const snapshotTargetIds = new Set([...trees[winnerIndex].values()].map(item => String(item.id)));
+const snapshotSourceIds = new Set([...trees[1 - winnerIndex].values()].map(item => String(item.id)));
+const snapshotHasInflightMoves = inflightEntries.every(([, batch]) => (batch.ids || []).every(id =>
+    snapshotTargetIds.has(String(id)) && !snapshotSourceIds.has(String(id))));
+const usePreviewTrees = reusePreview && snapshotHasInflightMoves && (!firstRun || Date.now() - previewReadAt < previewReuseMs);
+if (usePreviewTrees) await verifyMergeRoots();
+else await refreshTrees(firstRun ? L.folder_merge_preview_expired : undefined);
+if (firstRun && !usePreviewTrees) {
+const sortedEntries = entries => [...entries].sort((a, b) => a[0].localeCompare(b[0]) || a[1].localeCompare(b[1]));
+for (let side = 0; side < 2; side++) {
+const approved = side === winnerIndex ? job.approvedTargetEntries : job.approvedSourceEntries;
+const current = [...trees[side]].map(([path, item]) => mergeEntry(path, item));
+if (JSON.stringify(sortedEntries(current)) !== JSON.stringify(sortedEntries(approved || []))) throw new Error(`${L.folder_merge_subtree_changed}：${roots[side].name}`);
+}
+}
+if (rootsNested()) throw new Error(`${L.folder_merge_nested_roots}`);
+const sourceIndex = 1 - winnerIndex;
+await assertNoActiveFolderMergeTasks(roots, S);
+const assertNoUnplannedEntries = () => {
+const approvedIds = new Set([...(job.approvedSourceEntries || []), ...(job.approvedTargetEntries || [])].map(entry => String(entry[1])));
+for (const destination of Object.values(job.folderDestinations || {})) approvedIds.add(String(destination.id));
+for (let side = 0; side < 2; side++) {
+for (const [path, item] of trees[side]) if (!approvedIds.has(String(item.id))) throw new Error(`${L.folder_merge_unplanned_item}：${roots[side].name}/${path}`);
+}
+};
+const sourceTree = trees[sourceIndex];
+let treeChangedSinceRead = false;
+const allowedMoveIds = new Set(job.moveIds || []);
+const approvedPaths = job.approvedSourceEntries || [];
+const neededFolders = getNeededFolderPaths(approvedPaths, allowedMoveIds);
+const destinations = new Map([['', roots[winnerIndex]]]);
+const sourceFolders = [...sourceTree].filter(([, item]) => item.kind === 'drive#folder').sort((a, b) => a[0].split('/').length - b[0].split('/').length || a[0].localeCompare(b[0]));
+const folderLevels = new Map();
+for (const entry of sourceFolders) {
+const path = entry[0];
+if (!neededFolders.has(path)) continue;
+const depth = path.split('/').length;
+if (!folderLevels.has(depth)) folderLevels.set(depth, new Map());
+const groups = folderLevels.get(depth), parentPath = parentOf(path);
+if (!groups.has(parentPath)) groups.set(parentPath, []);
+groups.get(parentPath).push(entry);
+}
+let folderFailure = null;
+const alignFolderGroup = async (parentPath, entries) => {
+const destinationParent = destinations.get(parentPath);
+const sourceParent = parentPath ? sourceTree.get(parentPath) : roots[sourceIndex];
+if (!destinationParent || !sourceParent) throw new Error(`${L.folder_merge_verify_directory_incomplete}：${entries[0][0]}`);
+const [sourceItems, initialTargetItems] = await Promise.all([apiList(sourceParent.id, 1000, null, controller.signal), apiList(destinationParent.id, 1000, null, controller.signal)]);
+if (sourceItems._pkNotFound || initialTargetItems._pkNotFound) throw new Error(`${L.folder_merge_verify_directory_incomplete}：${entries[0][0]}`);
+let targetItems = initialTargetItems;
+for (const [path, folder] of entries) {
+if (folderFailure) return;
+if (!ownsMergeLock()) throw new Error(`${L.folder_merge_taken_over}`);
+const approved = job.approvedSourceEntries?.find(entry => entry[1] === String(folder.id));
+if (!approved || approved[0] !== path || approved[2] !== 'drive#folder' || !sourceItems.some(item => String(item.id) === String(folder.id) && item.name === folder.name)) throw new Error(`${L.folder_merge_subtree_changed}：${path}`);
+const stored = job.folderDestinations?.[String(folder.id)];
+if (stored) {
+const live = targetItems.find(item => String(item.id) === String(stored.id) && item.name === stored.name && item.kind === 'drive#folder');
+if (!live || String(stored.parentId) !== String(destinationParent.id)) throw new Error(`${L.folder_merge_subtree_changed}：${path}`);
+destinations.set(path, live);
+continue;
+}
+if (!job.folderIntents) job.folderIntents = {};
+const intent = job.folderIntents[String(folder.id)];
+const resolveName = items => {
+const sameName = items.find(item => item.name === folder.name);
+return intent?.name || (sameName && sameName.kind !== 'drive#folder' ? allocateMergeName(folder, [], items) : folder.name);
+};
+let name = resolveName(targetItems);
+if (intent && (intent.parentId !== String(destinationParent.id) || intent.name !== name)) throw new Error(`${L.folder_merge_subtree_changed}：${path}`);
+let destination = targetItems.find(item => item.name === name && item.kind === 'drive#folder');
+if (!destination) {
+targetItems = await apiList(destinationParent.id, 1000, null, controller.signal);
+if (targetItems._pkNotFound) throw new Error(`${L.folder_merge_verify_directory_incomplete}：${path}`);
+name = resolveName(targetItems);
+if (intent && (intent.parentId !== String(destinationParent.id) || intent.name !== name)) throw new Error(`${L.folder_merge_subtree_changed}：${path}`);
+destination = targetItems.find(item => item.name === name && item.kind === 'drive#folder');
+}
+if (!destination) {
+if (targetItems.some(item => item.name === name)) throw new Error(`${L.folder_merge_name_exhausted}：${name}`);
+job.folderIntents[String(folder.id)] = { parentId: String(destinationParent.id), name };
+persistJob('folder_planned', path);
+destination = await createMergeFolder(destinationParent.id, name);
+treeChangedSinceRead = true;
+let verified = false;
+for (let attempt = 0; attempt < 8; attempt++) {
+const current = await apiList(destinationParent.id, 1000, null, controller.signal);
+if (current._pkNotFound) throw new Error(`${L.folder_merge_create_folder_failed}：${path}`);
+if (current.some(item => String(item.id) === String(destination.id) && item.name === name && item.kind === 'drive#folder')) { targetItems = current; verified = true; break; }
+await sleep(650);
+}
+if (!verified) throw new Error(`${L.folder_merge_create_folder_failed}：${path}`);
+}
+if (!job.folderDestinations) job.folderDestinations = {};
+job.folderDestinations[String(folder.id)] = { id: String(destination.id), parentId: String(destinationParent.id), name };
+persistJob('folder_verified', path);
+destinations.set(path, destination);
+}
+};
+const folderConcurrency = Math.min(4, Math.max(1, Number(localStorage.getItem('pk_user_limit')) || 4));
+for (const depth of [...folderLevels.keys()].sort((a, b) => a - b)) {
+const groups = [...folderLevels.get(depth)];
+let nextGroup = 0;
+await Promise.all(Array.from({ length: Math.min(folderConcurrency, groups.length) }, async () => {
+while (nextGroup < groups.length && !folderFailure) {
+const [parentPath, entries] = groups[nextGroup++];
+try { await alignFolderGroup(parentPath, entries); }
+catch (error) { folderFailure = folderFailure || error; }
+}
+}));
+if (folderFailure) throw folderFailure;
+}
+const candidates = [...sourceTree].filter(([, item]) => item.kind !== 'drive#folder' && allowedMoveIds.has(String(item.id))).sort((a, b) => a[0].split('/').length - b[0].split('/').length || a[0].localeCompare(b[0]));
+const workByTarget = new Map();
+for (const [path, item] of candidates) {
+const parentPath = parentOf(path);
+const sourceParent = parentPath ? sourceTree.get(parentPath) : roots[sourceIndex];
+const targetParent = destinations.get(parentPath);
+if (!sourceParent || !targetParent) throw new Error(`${L.folder_merge_verify_directory_incomplete}：${path}`);
+const key = String(targetParent.id);
+if (!workByTarget.has(key)) workByTarget.set(key, []);
+workByTarget.get(key).push({ path, item, sourceParent, targetParent });
+}
+const moveBatch = async (items, sourceParent, targetParent) => {
+if (!items.length || !ownsMergeLock()) throw new Error(`${L.folder_merge_taken_over}`);
+const ids = items.map(item => String(item.id));
+const key = `${sourceParent.id}|${targetParent.id}`;
+if (job.inflightBatches[key]) throw new Error(`${L.folder_merge_batch_pending}：${ids.join(',')}`);
+const batch = { ids, sourceParentId: String(sourceParent.id), targetParentId: String(targetParent.id), state: 'prepared', taskId: '' };
+job.inflightBatches[key] = batch;
+persistJob('move_submitting', ids.join(','));
+for (let attempt = 0; attempt < 3; attempt++) {
+try {
+await requestFileTransferChunk('files:batchMove', items, targetParent.id, new Map(ids.map(id => [id, sourceParent.id])), job.id, data => {
+batch.state = 'submitted';
+batch.taskId = String(data.task_id || '');
+persistJob('move_submitted', ids.join(','));
+});
+break;
+} catch (error) {
+if (!batch.taskId && [429, 503].includes(Number(error.status)) && attempt < 2) { await sleep((attempt + 1) * 1500); continue; }
+if (error.status && batch.state === 'prepared') { delete job.inflightBatches[key]; persistJob('move_rejected', ids.join(',')); }
+throw error;
+}
+}
+await waitForLocations(ids, sourceParent.id, targetParent.id);
+delete job.inflightBatches[key];
+job.verifiedMoveIds = [...new Set([...(job.verifiedMoveIds || []), ...ids.map(String)])];
+treeChangedSinceRead = true;
+persistJob('move_verified', ids.join(','));
+};
+let moveFailure = null;
+const targetQueues = [...workByTarget.values()];
+const processTargetQueue = async queue => {
+const bySource = new Map();
+for (const entry of queue) {
+const key = String(entry.sourceParent.id);
+if (!bySource.has(key)) bySource.set(key, []);
+bySource.get(key).push(entry);
+}
+for (const entries of bySource.values()) {
+if (moveFailure) return;
+if (!ownsMergeLock()) throw new Error(`${L.folder_merge_taken_over}`);
+const { sourceParent, targetParent } = entries[0];
+const [sourceItems, targetItems] = await Promise.all([apiList(sourceParent.id, 1000, null, controller.signal), apiList(targetParent.id, 1000, null, controller.signal)]);
+if (sourceItems._pkNotFound || targetItems._pkNotFound) throw new Error(`${L.folder_merge_read_incomplete}：${entries[0].path}`);
+const ready = [], colliding = [];
+for (const entry of entries) {
+const liveItem = sourceItems.find(item => String(item.id) === String(entry.item.id));
+if (!liveItem) continue;
+await verifyApprovedMove(entry.path, liveItem);
+if (targetItems.some(item => sameFile(liveItem, item))) throw new Error(`${L.folder_merge_subtree_changed}：${entry.path}`);
+if (targetItems.some(item => item.name === liveItem.name) || job.renameIntents?.[String(liveItem.id)]) colliding.push(entry);
+else ready.push(liveItem);
+}
+for (let index = 0; index < ready.length; index += 20) {
+if (moveFailure) return;
+await moveBatch(ready.slice(index, index + 20), sourceParent, targetParent);
+}
+for (const entry of colliding) {
+if (moveFailure) return;
+const [currentSource, currentTarget] = await Promise.all([apiList(sourceParent.id, 1000, null, controller.signal), apiList(targetParent.id, 1000, null, controller.signal)]);
+if (currentSource._pkNotFound || currentTarget._pkNotFound) throw new Error(`${L.folder_merge_read_incomplete}：${entry.path}`);
+const liveItem = currentSource.find(item => String(item.id) === String(entry.item.id));
+if (!liveItem) continue;
+await verifyApprovedMove(entry.path, liveItem);
+if (currentTarget.some(item => sameFile(liveItem, item))) throw new Error(`${L.folder_merge_subtree_changed}：${entry.path}`);
+if (!job.renameIntents) job.renameIntents = {};
+const itemId = String(liveItem.id);
+let intent = job.renameIntents[itemId];
+if (!intent) {
+intent = { fromPath: entry.path, toPath: `${parentOf(entry.path) ? `${parentOf(entry.path)}/` : ''}${allocateMergeName(liveItem, currentSource, currentTarget)}`, fromName: String(liveItem.name) };
+job.renameIntents[itemId] = intent;
+persistJob('rename_planned', entry.path);
+}
+const newName = intent.toPath.slice(parentOf(entry.path) ? parentOf(entry.path).length + 1 : 0);
+if (liveItem.name === intent.fromName) { await apiAction(`/${itemId}`, { name: newName }, job.id); persistJob('renamed', intent.toPath); }
+else if (liveItem.name !== newName) throw new Error(`${L.folder_merge_subtree_changed}：${entry.path}`);
+const [renamedSource, renamedTarget] = await Promise.all([apiList(sourceParent.id, 1000, null, controller.signal), apiList(targetParent.id, 1000, null, controller.signal)]);
+if (renamedSource._pkNotFound || renamedTarget._pkNotFound || !renamedSource.some(item => String(item.id) === itemId && item.name === newName)) throw new Error(`${L.folder_merge_rename_failed}：${entry.path}`);
+if (renamedTarget.some(item => item.name === newName)) throw new Error(`${L.folder_merge_name_exhausted}：${newName}`);
+await moveBatch([liveItem], sourceParent, targetParent);
+}
+}
+};
+const workerCount = Math.min(targetQueues.length, Math.max(1, Math.min(2, Number(localStorage.getItem('pk_user_limit')) || 2)));
+await Promise.all(Array.from({ length: workerCount }, async () => {
+while (targetQueues.length && !moveFailure) {
+const queue = targetQueues.shift();
+try { await processTargetQueue(queue); }
+catch (error) { moveFailure = moveFailure || error; }
+}
+}));
+if (moveFailure) throw moveFailure;
+persistJob('checking_after_move', `${L.folder_merge_move_verified} ${job.moveIds.length} ${L.folder_merge_item_unit_short}`);
+if (treeChangedSinceRead) await refreshTrees(L.folder_merge_verifying_moved);
+assertNoUnplannedEntries();
+const entriesById = new Map([0, 1].flatMap(side => [...trees[side]].map(([path, item]) => [String(item.id), { side, path, item }])));
+for (const id of job.moveIds || []) {
+const located = entriesById.get(String(id));
+if (!located || located.side !== winnerIndex) throw new Error(`${L.folder_merge_verify_after_action_failed}：${id}`);
+verifyApprovedFile(located.item, sourceIndex);
+}
+const sourceApprovedIds = new Set((job.approvedSourceEntries || []).map(entry => entry[1]));
+const approvedEntriesById = new Map([...(job.approvedSourceEntries || []), ...(job.approvedTargetEntries || [])].map(entry => [String(entry[1]), entry]));
+const liveFolderItems = new Map();
+const getLiveFolderItems = async id => {
+const key = String(id);
+if (!liveFolderItems.has(key)) {
+const items = await apiList(id, 1000, null, controller.signal);
+if (items._pkNotFound) throw new Error(`${L.folder_merge_verify_directory_incomplete}：${id}`);
+liveFolderItems.set(key, items);
+}
+return liveFolderItems.get(key);
+};
+const safeItems = [];
+const recoveredDeleteIds = [];
+const savedVerifiedDeleteIds = (job.verifiedDeleteIds || []).map(String);
+const liveVerifiedDeleteIds = new Set(savedVerifiedDeleteIds.filter(id => !entriesById.has(id)));
+const deletionParentIds = new Set();
+for (const pair of job.deletePairs || []) {
+if (!ownsMergeLock()) throw new Error(`${L.folder_merge_taken_over}`);
+const redundant = entriesById.get(String(pair.deleteId));
+const keeper = entriesById.get(String(pair.keepId));
+if (!keeper) throw new Error(`${L.folder_merge_verify_after_action_failed}：${pair.keepId}`);
+if (!redundant) {
+const approved = approvedEntriesById.get(String(pair.deleteId));
+const original = approved && { kind: approved[2], size: approved[3], gcid: approved[4], md5_checksum: approved[5], hash: approved[6] };
+if (!original || !sameFile(original, keeper.item)) throw new Error(`${L.folder_merge_subtree_changed}：${pair.deleteId}`);
+verifyApprovedFile(keeper.item, sourceApprovedIds.has(String(pair.keepId)) ? sourceIndex : winnerIndex);
+recoveredDeleteIds.push(String(pair.deleteId));
+continue;
+}
+if (!keeper || redundant.side !== pair.deleteSide || !sameFile(redundant.item, keeper.item)) throw new Error(`${L.folder_merge_subtree_changed}：${redundant.path}`);
+const redundantParentPath = parentOf(redundant.path), keeperParentPath = parentOf(keeper.path);
+const redundantParent = redundantParentPath ? trees[redundant.side].get(redundantParentPath) : roots[redundant.side];
+const keeperParent = keeperParentPath ? trees[keeper.side].get(keeperParentPath) : roots[keeper.side];
+if (!redundantParent || !keeperParent) throw new Error(`${L.folder_merge_verify_directory_incomplete}：${redundant.path}`);
+deletionParentIds.add(String(redundantParent.id));
+deletionParentIds.add(String(keeperParent.id));
+const [redundantItems, keeperItems] = await Promise.all([getLiveFolderItems(redundantParent.id), getLiveFolderItems(keeperParent.id)]);
+const liveRedundant = redundantItems.find(item => String(item.id) === String(pair.deleteId));
+const liveKeeper = keeperItems.find(item => String(item.id) === String(pair.keepId));
+if (!liveRedundant || !liveKeeper || !sameFile(liveRedundant, liveKeeper) || isSystemItem(liveRedundant)) throw new Error(`${L.folder_merge_subtree_changed}：${redundant.path}`);
+if (redundant.side === sourceIndex) await verifyApprovedMove(redundant.path, liveRedundant);
+else {
+const approved = job.approvedTargetEntries?.find(entry => entry[1] === String(pair.deleteId));
+if (!approved || approved[0] !== redundant.path) throw new Error(`${L.folder_merge_subtree_changed}：${redundant.path}`);
+}
+verifyApprovedFile(liveRedundant, redundant.side);
+verifyApprovedFile(liveKeeper, sourceApprovedIds.has(String(pair.keepId)) ? sourceIndex : winnerIndex);
+safeItems.push(liveRedundant);
+}
+if (recoveredDeleteIds.length || liveVerifiedDeleteIds.size !== savedVerifiedDeleteIds.length) {
+job.verifiedDeleteIds = [...new Set([...liveVerifiedDeleteIds, ...recoveredDeleteIds])];
+job.updatedAt = Date.now();
+gmSet(mergeJobKey, JSON.stringify(job));
+updateMergeProgress();
+}
+if (safeItems.length) {
+if (!ownsMergeLock()) throw new Error(`${L.folder_merge_taken_over}`);
+await assertNoActiveFolderMergeTasks(roots, S);
+const signature = item => JSON.stringify([String(item.id || ''), String(item.parent_id || ''), String(item.name || ''), String(item.kind || ''), String(item.size || ''), String(item.hash || '')]);
+for (const parentId of deletionParentIds) {
+const expected = trees.flatMap(tree => [...tree.values()]).filter(item => String(item.parent_id || '') === parentId).map(signature).sort();
+const current = await apiList(parentId, 1000, null, controller.signal);
+if (!Array.isArray(current) || current._pkNotFound || JSON.stringify(current.filter(item => !item.trashed).map(signature).sort()) !== JSON.stringify(expected)) throw new Error(`${L.folder_merge_subtree_changed}：${parentId}`);
+}
+job.activeDeleteIds = safeItems.map(item => String(item.id));
+persistJob('deleting', `${L.folder_merge_cleaning} ${safeItems.length} ${L.folder_merge_verified_duplicate_files}`);
+const confirmedDeleteIds = new Set((job.verifiedDeleteIds || []).map(String));
+const result = await executeBatchDelete(safeItems.map(item => item.id), { hardDelete: !!job.hardDelete, explicitItems: safeItems, preserveSelection: true, mergeJobId: job.id, onVerifiedProgress: ids => {
+let changed = false;
+for (const id of ids) if (!confirmedDeleteIds.has(String(id))) { confirmedDeleteIds.add(String(id)); changed = true; }
+if (!changed) return;
+job.verifiedDeleteIds = [...confirmedDeleteIds];
+job.activeDeleteIds = job.activeDeleteIds.filter(id => !confirmedDeleteIds.has(String(id)));
+job.updatedAt = Date.now();
+gmSet(mergeJobKey, JSON.stringify(job));
+updateMergeProgress();
+} });
+if (!result.success) throw new Error(`${L.folder_merge_delete_incomplete}，${L.folder_merge_review_remaining}`);
+const deletedIds = new Set((result.deletedIds || []).map(String));
+if (safeItems.some(item => !deletedIds.has(String(item.id)))) throw new Error(`${L.folder_merge_deleted_still_present}`);
+for (const tree of trees) for (const [path, item] of tree) if (deletedIds.has(String(item.id))) tree.delete(path);
+job.verifiedDeleteIds = [...new Set([...(job.verifiedDeleteIds || []), ...deletedIds])];
+job.activeDeleteIds = [];
+persistJob('delete_verified', `${L.folder_merge_cleanup_verified} ${result.deletedCount} ${L.folder_merge_item_unit_short}`);
+}
+const remainingIds = new Set(trees.flatMap(tree => [...tree.values()].map(item => String(item.id))));
+if ((job.deletePairs || []).some(pair => remainingIds.has(String(pair.deleteId)))) throw new Error(`${L.folder_merge_deleted_still_present}`);
+const readCleanupItems = async folderId => {
+for (let attempt = 0; attempt < 3; attempt++) {
+if (!ownsMergeLock()) throw new Error(`${L.folder_merge_taken_over}`);
+const items = await apiList(folderId, 1000, null, controller.signal);
+if (Array.isArray(items) && !items._pkNotFound) return items;
+if (attempt < 2) await sleep(250 * (attempt + 1));
+}
+throw new Error(`${L.folder_merge_verify_unavailable}：${folderId}`);
+};
+let emptied = false;
+if (roots[sourceIndex].parent_id && !isProtectedMergeRoot(roots[sourceIndex]) && [...trees[sourceIndex].values()].every(item => item.kind === 'drive#folder' && !isSystemItem(item))) {
+const siblings = await readCleanupItems(roots[sourceIndex].parent_id);
+const liveRoot = siblings.find(item => String(item.id) === String(roots[sourceIndex].id));
+if (!liveRoot || liveRoot.kind !== 'drive#folder' || liveRoot.name !== roots[sourceIndex].name || String(liveRoot.parent_id || '') !== String(roots[sourceIndex].parent_id)) throw new Error(`${L.folder_merge_source_changed}，${L.folder_merge_recheck}`);
+if (!isProtectedMergeRoot(liveRoot)) {
+const expectedFolders = [liveRoot, ...[...trees[sourceIndex].values()].filter(item => item.kind === 'drive#folder')];
+const expectedById = new Map(expectedFolders.map(item => [String(item.id), item]));
+const expectedChildren = new Map(expectedFolders.map(item => [String(item.id), new Set()]));
+for (const folder of expectedFolders.slice(1)) {
+const children = expectedChildren.get(String(folder.parent_id));
+if (!children) throw new Error(`${L.folder_merge_subtree_changed}：${folder.name}`);
+children.add(String(folder.id));
+}
+job.cleanupTotal = expectedFolders.length;
+job.cleanupChecked = 0;
+persistJob('checking_empty_source_tree', mergeSourceText(L.folder_merge_progress_source_check));
+status.textContent = `${mergeSourceText(L.folder_merge_progress_source_check)}：0/${job.cleanupTotal}`;
+let nextFolder = 0;
+const checks = await Promise.allSettled(Array.from({ length: Math.min(10, expectedFolders.length) }, async () => {
+while (nextFolder < expectedFolders.length) {
+if (!ownsMergeLock()) throw new Error(`${L.folder_merge_taken_over}`);
+const folder = expectedFolders[nextFolder++];
+const children = await readCleanupItems(folder.id);
+const expected = expectedChildren.get(String(folder.id));
+if (children.length !== expected.size || children.some(item => !expected.has(String(item.id)) || item.kind !== 'drive#folder' || item.trashed || String(item.parent_id) !== String(folder.id) || item.name !== expectedById.get(String(item.id))?.name)) throw new Error(`${L.folder_merge_subtree_changed}：${folder.name}`);
+job.cleanupChecked++;
+status.textContent = `${mergeSourceText(L.folder_merge_progress_source_check)}：${job.cleanupChecked}/${job.cleanupTotal}`;
+updateMergeProgress();
+}
+}));
+const failedCheck = checks.find(result => result.status === 'rejected');
+if (failedCheck) throw failedCheck.reason;
+await assertNoActiveFolderMergeTasks(roots, S);
+const finalChildren = await readCleanupItems(liveRoot.id);
+if (finalChildren.length !== expectedChildren.get(String(liveRoot.id)).size || finalChildren.some(item => !expectedChildren.get(String(liveRoot.id)).has(String(item.id)))) throw new Error(`${L.folder_merge_subtree_changed}：${liveRoot.name}`);
+persistJob('deleting_empty_folder', liveRoot.name);
+status.textContent = mergeSourceText(L.folder_merge_removing_source_tree);
+const result = await executeBatchDelete([liveRoot.id], { hardDelete: !!job.hardDelete, explicitItems: [liveRoot], preserveSelection: true, mergeJobId: job.id });
+if (!result?.success) throw new Error(`${L.folder_merge_source_empty_cleanup_failed}`);
+await waitForLocation(liveRoot.id, liveRoot.parent_id);
+trees[sourceIndex].clear();
+emptied = true;
+job.emptied = true;
+persistJob('empty_folder_verified', liveRoot.name);
+}
+}
+if (!emptied) {
+{
+const cleanupIds = new Set(job.cleanupFolderIds || []);
+const folders = [...trees[sourceIndex].keys()].filter(path => trees[sourceIndex].get(path).kind === 'drive#folder' && cleanupIds.has(String(trees[sourceIndex].get(path).id))).sort((a, b) => b.split('/').length - a.split('/').length);
+job.cleanupTotal = folders.length;
+job.cleanupChecked = 0;
+if (folders.length) persistJob('checking_empty_source_tree', mergeSourceText(L.folder_merge_progress_source_check));
+const levels = [...new Set(folders.map(path => path.split('/').length))].sort((a, b) => b - a);
+const limit = Math.min(10, Math.max(1, Number(localStorage.getItem('pk_user_limit')) || 10));
+const mapLimited = async (items, worker) => {
+const results = new Array(items.length);
+let next = 0;
+await Promise.all(Array.from({ length: Math.min(limit, items.length) }, async () => {
+while (next < items.length) {
+const index = next++;
+results[index] = await worker(items[index]);
+}
+}));
+return results;
+};
+for (const level of levels) {
+if (!ownsMergeLock()) throw new Error(`${L.folder_merge_taken_over}`);
+const levelPaths = folders.filter(path => path.split('/').length === level);
+const parents = new Map();
+const ready = (await mapLimited(levelPaths, async path => {
+if (!ownsMergeLock()) throw new Error(`${L.folder_merge_taken_over}`);
+const folder = trees[sourceIndex].get(path);
+const parentPath = parentOf(path);
+const parent = parentPath ? trees[sourceIndex].get(parentPath) : roots[sourceIndex];
+if (!folder || !parent) return null;
+const children = await readCleanupItems(folder.id);
+if (children.length) return null;
+const parentId = String(parent.id);
+if (!parents.has(parentId)) parents.set(parentId, readCleanupItems(parentId));
+const siblings = await parents.get(parentId);
+if (!siblings.some(item => String(item.id) === String(folder.id))) return null;
+return { path, folder, parentId };
+})).filter(Boolean);
+for (let offset = 0; offset < ready.length; offset += 200) {
+if (!ownsMergeLock()) throw new Error(`${L.folder_merge_taken_over}`);
+const batch = ready.slice(offset, offset + 200);
+await assertNoActiveFolderMergeTasks(roots, S);
+const freshParents = new Map();
+const fresh = await mapLimited(batch, async entry => {
+if (!freshParents.has(entry.parentId)) freshParents.set(entry.parentId, readCleanupItems(entry.parentId));
+const [children, siblings] = await Promise.all([readCleanupItems(entry.folder.id), freshParents.get(entry.parentId)]);
+if (children.length) return false;
+return siblings.some(item => String(item.id) === String(entry.folder.id) && item.kind === 'drive#folder' && item.name === entry.folder.name);
+});
+if (fresh.some(valid => !valid)) throw new Error(`${L.folder_merge_subtree_changed}：${batch.find((entry, index) => !fresh[index]).path}`);
+persistJob('deleting_empty_folder', `${batch.length} ${L.folder_merge_folder_unit}`);
+const result = await executeBatchDelete(batch.map(entry => entry.folder.id), { silent: true, hardDelete: !!job.hardDelete, explicitItems: batch.map(entry => entry.folder), preserveSelection: true, mergeJobId: job.id });
+if (!result?.success) throw new Error(`${L.folder_merge_empty_dir_cleanup_failed}：${batch[0].path}`);
+const byParent = new Map();
+for (const entry of batch) {
+if (!byParent.has(entry.parentId)) byParent.set(entry.parentId, new Set());
+byParent.get(entry.parentId).add(String(entry.folder.id));
+}
+await mapLimited([...byParent], async ([parentId, ids]) => {
+for (let attempt = 0; attempt < 8; attempt++) {
+const siblings = await readCleanupItems(parentId);
+if (siblings.every(item => !ids.has(String(item.id)))) return;
+await sleep(650);
+}
+throw new Error(`${L.folder_merge_empty_dir_cleanup_failed}：${parentId}`);
+});
+job.cleanupChecked += batch.length;
+persistJob('empty_folder_verified', `${job.cleanupChecked}/${job.cleanupTotal} ${L.folder_merge_folder_unit}`);
+}
+}
+await refreshTrees(L.folder_merge_verifying_final);
+assertNoUnplannedEntries();
+}
+if (trees[sourceIndex].size === 0 && roots[sourceIndex].parent_id && !isProtectedMergeRoot(roots[sourceIndex])) {
+if (!ownsMergeLock()) throw new Error(`${L.folder_merge_taken_over}`);
+const sourceItems = await readCleanupItems(roots[sourceIndex].id);
+if (!sourceItems.length) {
+await assertNoActiveFolderMergeTasks(roots, S);
+const siblings = await readCleanupItems(roots[sourceIndex].parent_id);
+const liveRoot = siblings.find(item => String(item.id) === String(roots[sourceIndex].id));
+if (!liveRoot) throw new Error(`${L.folder_merge_source_changed}，${L.folder_merge_recheck}`);
+if (!isProtectedMergeRoot(liveRoot)) {
+persistJob('deleting_empty_folder', roots[sourceIndex].name);
+const folder = { id: roots[sourceIndex].id, kind: 'drive#folder', parent_id: roots[sourceIndex].parent_id, name: roots[sourceIndex].name };
+const result = await executeBatchDelete([folder.id], { hardDelete: !!job.hardDelete, explicitItems: [folder], preserveSelection: true, mergeJobId: job.id });
+if (!result.success) throw new Error(`${L.folder_merge_source_empty_cleanup_failed}`);
+await waitForLocation(folder.id, folder.parent_id);
+emptied = true;
+job.emptied = true;
+persistJob('empty_folder_verified', roots[sourceIndex].name);
+}
+}
+}
+}
+try {
+if (S.analyzeMode && S.analyzeMap) {
+for (let side = 0; side < 2; side++) {
+const tree = trees[side];
+const folderIds = new Map([['', String(roots[side].id)]]);
+for (const [path, item] of tree) if (item.kind === 'drive#folder') folderIds.set(path, String(item.id));
+const totals = new Map([...folderIds.keys()].map(path => [path, 0]));
+let valid = true;
+for (const [path, item] of tree) {
+if (item.kind === 'drive#folder') continue;
+const size = Number(item.size);
+if (!Number.isSafeInteger(size) || size < 0) { valid = false; break; }
+let parent = parentOf(path);
+while (totals.has(parent)) {
+totals.set(parent, totals.get(parent) + size);
+if (!parent) break;
+parent = parentOf(parent);
+}
+}
+if (!valid || [...totals.values()].some(size => !Number.isSafeInteger(size))) continue;
+const rootNode = S.analyzeMap.get(String(roots[side].id));
+const rootDelta = rootNode ? totals.get('') - Number(rootNode.size || 0) : 0;
+for (const [path, id] of folderIds) {
+const node = S.analyzeMap.get(id);
+if (node) node.size = totals.get(path);
+}
+let parentId = rootNode?.parentId;
+const seenParents = new Set();
+while (rootDelta && parentId && S.analyzeMap.has(parentId) && !seenParents.has(parentId)) {
+seenParents.add(parentId);
+const parent = S.analyzeMap.get(parentId);
+parent.size = Math.max(0, Number(parent.size || 0) + rootDelta);
+parentId = parent.parentId;
+}
+for (const item of S.analyzeResultItems || []) {
+const node = S.analyzeMap.get(String(item.id));
+if (node) item.size = String(node.size);
+}
+}
+if (S.path?.[S.path.length - 1]?.id === 'analyze_root') {
+clearGroupedGridMetaCache();
+clearGridStableRows(UI.in);
+await refresh();
+updateStat();
+}
+}
+} catch (error) { console.warn('[Folder Merge] Result size refresh failed:', error); }
+job.state = 'complete';
+persistJob('complete', `${L.folder_merge_moved} ${job.moveIds.length} ${L.folder_merge_item_unit_short}，${L.folder_merge_cleaned} ${job.deletePairs.length} ${L.folder_merge_item_unit_short}${emptied ? `，${mergeSourceText(L.folder_merge_clean_empty_source)}` : ''}`);
+showMergeNote(`${L.folder_merge_finished}：${L.folder_merge_move} ${job.moveIds.length} ${L.folder_merge_item_unit_short}，${L.folder_merge_cleaned} ${job.deletePairs.length} ${L.folder_merge_item_unit_short}${emptied ? `，${mergeSourceText(L.folder_merge_clean_empty_source)}` : ''}。`);
+showToast(`${L.folder_merge_completed}。`, 'success');
+} catch (error) {
+if (!ownsMergeLock()) { showMergeNote(`${L.folder_merge_other_page_took_over}，${L.folder_merge_view_other_page}。`); return; }
+const terminalTask = error.isTerminalTaskError || String(error.message || '').startsWith(L.folder_merge_batch_pending);
+job.state = error.mergeInvalidated || terminalTask ? 'invalidated' : 'paused';
+job.activeDeleteIds = [];
+job.pauseKind = job.state === 'invalidated' ? 'invalidated' : [L.folder_merge_subtree_changed, L.folder_merge_unplanned_item, L.folder_merge_verify_directory_incomplete, L.folder_merge_old_job_recheck, L.folder_merge_source_changed, L.folder_merge_nested_roots].some(message => String(error.message || '').startsWith(message)) ? 'replan' : 'retry';
+job.error = String(error.message || error);
+persistJob(job.state, job.error);
+showMergeNote(`${job.state === 'invalidated' ? L.folder_merge_task_invalidated : L.folder_merge_paused_task}：${job.error}。${job.pauseKind === 'retry' ? L.folder_merge_resume_checks_cloud : L.folder_merge_replan_required}。`);
+showToast(`${job.state === 'invalidated' ? L.folder_merge_task_invalidated : L.folder_merge_paused}：${job.error}`, 'warning');
+} finally {
+clearInterval(heartbeat);
+releaseMergeLock();
+busy = false;
+if (overlay.isConnected) { renderPlan(winnerIndex); if (overlay.style.display === 'none') { if (job.state === 'invalidated') { overlay.style.display = 'flex'; mergeDock.style.display = 'none'; } else updateDock(job.state === 'complete' ? { label: L.folder_merge_completed, detail: L.folder_merge_click_result } : { label: L.folder_merge_paused, detail: L.folder_merge_click_view }); } }
+}
+};
+const startAutomaticMerge = async () => {
+if (busy || rootsNested()) return;
+const existing = readMergeJob();
+if (existing && ['running', 'paused'].includes(existing.state)) { showToast(`${L.folder_merge_pending_task}，${L.folder_merge_continue_pending}。`, 'warning'); return; }
+const source = 1 - winnerIndex;
+const plan = buildGlobalPlan(winnerIndex);
+const moveCount = plan.moveIds.length;
+const duplicateCount = plan.deletePairs.length;
+const targetDuplicateCount = plan.deletePairs.filter(pair => pair.deleteSide === winnerIndex).length;
+busy = true;
+renderPlan(winnerIndex);
+const decision = await showDeleteConfirm(`${L.folder_merge_global_scope}：${L.folder_merge_directory_label} ${source === 0 ? 'A' : 'B'} → ${L.folder_merge_directory_label} ${winnerIndex === 0 ? 'A' : 'B'}。${L.folder_merge_move_missing} ${moveCount} ${L.folder_merge_item_unit_short}，${L.folder_merge_cleanup_exact_duplicates} ${duplicateCount} ${L.folder_merge_item_unit_short}（${L.folder_merge_target_duplicates.replace('{target}', `${L.folder_merge_directory_label} ${winnerIndex === 0 ? 'A' : 'B'}`)} ${targetDuplicateCount} ${L.folder_merge_item_unit_short}）；${L.folder_merge_empty_source_will_clean.replace('{source}', `${L.folder_merge_directory_label} ${source === 0 ? 'A' : 'B'}`)}。${L.folder_merge_closing_keeps_running}。`);
+if (!decision.confirm) { busy = false; renderPlan(winnerIndex); return; }
+if (controller.signal.aborted) return;
+const pending = readMergeJob();
+if (pending && ['running', 'paused'].includes(pending.state)) { busy = false; renderPlan(winnerIndex); showToast(`${L.folder_merge_pending_task}，${L.folder_merge_continue_pending}。`, 'warning'); return; }
+try { await assertNoActiveFolderMergeTasks(roots, S); }
+catch (error) { busy = false; renderPlan(winnerIndex); showMergeNote(String(error.message || error)); showToast(String(error.message || error), 'warning'); return; }
+const moveIds = plan.moveIds;
+const deletePairs = plan.deletePairs;
+const cleanupFolderIds = [...trees[source].values()].filter(item => item.kind === 'drive#folder').map(item => String(item.id));
+const approvedSourceEntries = [...trees[source]].map(([path, item]) => mergeEntry(path, item));
+const approvedTargetEntries = [...trees[winnerIndex]].map(([path, item]) => mergeEntry(path, item));
+const previewFolders = getNeededFolderPaths(approvedSourceEntries, new Set(moveIds));
+const displayFolderIds = approvedSourceEntries.filter(entry => entry[2] === 'drive#folder' && previewFolders.has(entry[0])).map(entry => entry[1]);
+const displayIds = new Set([...moveIds, ...deletePairs.flatMap(pair => [pair.deleteId, pair.keepId]), ...displayFolderIds].map(String));
+const displayItems = Object.fromEntries(trees.flatMap(tree => [...tree.values()]).filter(item => displayIds.has(String(item.id))).map(item => [String(item.id), { icon_link: item.icon_link || '', thumbnail_link: item.thumbnail_link || '', mime_type: item.mime_type || '' }]));
+job = { id: `${Date.now()}_${Math.random().toString(36).slice(2)}`, planVersion: 2, roots, folderMode, winner: winnerIndex, hardDelete: !!decision.hardDelete, moveIds, deletePairs, cleanupFolderIds, approvedSourceEntries, approvedTargetEntries, displayItems, folderIntents: {}, folderDestinations: {}, renameIntents: {}, state: 'running', phase: 'start', createdAt: Date.now() };
+gmSet(mergeJobKey, JSON.stringify(job));
+runAutomaticMerge(true, true);
+};
+target.innerHTML = roots.map((root, index) => {
+const path = String(root.displayPath || root.name);
+const verified = !!root.pathVerified;
+const icon = verified ? `<i style="display:inline-flex;flex:none;width:14px;height:14px;margin-top:2px">${CONF.icons.home.replace('<svg ', '<svg style="width:14px;height:14px;display:block" ')}</i>` : '';
+const pathText = verified ? path.replace(`${L.btn_nav_home}/`, '') : path;
+const tooltipHtml = `<span style="display:flex;align-items:flex-start;gap:4px;text-align:left">${icon}<span style="line-height:18px;overflow-wrap:anywhere">${verified ? `${esc(L.btn_nav_home)}/` : `${esc(L.folder_merge_cannot_verify)}：`}${esc(pathText)}</span></span>`;
+return `<button type="button" class="pk-btn" data-merge-root="${index}" data-pk-tip="${esc(path)}" data-pk-tip-html="${esc(tooltipHtml)}" aria-label="${esc(`${L.folder_merge_keep} ${L.folder_merge_directory_label} ${index === 0 ? 'A' : 'B'}：${root.name}，${path}`)}" style="max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"><i class="pk-merge-choice-radio" aria-hidden="true"></i><b class="pk-merge-choice-title">${L.folder_merge_keep} ${L.folder_merge_directory_label} ${index === 0 ? 'A' : 'B'}：${esc(root.name)}</b></button>`;
+}).join('');
+target.querySelectorAll('[data-merge-root]').forEach(button => button.onclick = () => renderPlan(Number(button.dataset.mergeRoot)));
+renderPlan(savedJob ? Number(savedJob.winner) || 0 : 0);
+if (savedJob?.state === 'running' || (retryPaused && savedJob?.state === 'paused')) runAutomaticMerge(true);
+};
+folderMergeButtons.forEach(button => button.onclick = () => openFolderMergePreview(false));
+setTimeout(() => { const pending = readMergeJob(); if (pending && ['running', 'paused'].includes(pending.state)) openFolderMergePreview(true); }, 1200);
 if (UI.btnAnaSelect) UI.btnAnaSelect.onclick = (e) => togglePop(e, UI.btnAnaSelect, pop);
 if (UI.btnAnaSort) UI.btnAnaSort.onclick = (e) => togglePop(e, UI.btnAnaSort, sortPop);
 if (UI.btnDupSmart) UI.btnDupSmart.onclick = (e) => togglePop(e, UI.btnDupSmart, pop);
@@ -58736,6 +61862,20 @@ pop.querySelectorAll('.pk-ana-opt').forEach(opt => {
 opt.onclick = () => {
 const op = opt.dataset.op;
 const nextSel = [];
+const comparePath = (a, b) => {
+const getPath = item => {
+const parent = String(item._dupFullPath || item._pathStr || item.path || '').trim();
+if (!parent) return null;
+const full = item.kind === 'drive#folder' ? `${parent.replace(/[/\\]+$/, '')}/${item.name || ''}` : parent;
+const parts = full.split(/[/\\]+/).filter(Boolean);
+return parts.length ? { full, depth: parts.length, lastLength: Array.from(parts[parts.length - 1]).length } : null;
+};
+const pa = getPath(a), pb = getPath(b);
+if (!pa || !pb) return null;
+return pa.depth - pb.depth || pa.lastLength - pb.lastLength || pa.full.localeCompare(pb.full) || String(a.id).localeCompare(String(b.id));
+};
+const isPathOp = op === 'pathShort' || op === 'pathLong';
+const hasPath = item => !!String(item._dupFullPath || item._pathStr || item.path || '').trim();
 
 const isBetter = (type, curW, curM) => {
 if (type === 'new') return new Date(curM.modified_time) > new Date(curW.modified_time);
@@ -58744,6 +61884,10 @@ if (type === 'large') return BigInt(curM.size || 0) > BigInt(curW.size || 0);
 if (type === 'small') return BigInt(curM.size || 0) < BigInt(curW.size || 0);
 if (type === 'short') return curM.name.length < curW.name.length;
 if (type === 'long') return curM.name.length > curW.name.length;
+if (isPathOp) {
+const order = comparePath(curM, curW);
+return order !== null && (type === 'pathShort' ? order < 0 : order > 0);
+}
 return false;
 };
 
@@ -58751,6 +61895,7 @@ if (S.analyzeMode && S.analyzeSimGroups) {
 S.analyzeSimGroups.forEach(g => {
 const members = g.ids.map(id => S.itemMap.get(id)).filter(Boolean);
 if (members.length < 2) return;
+if (isPathOp && members.some(m => !hasPath(m))) return;
 let winner = members[0];
 members.forEach(m => { if (isBetter(op, winner, m)) winner = m; });
 members.forEach(m => { if (m.id !== winner.id) nextSel.push(m.id); });
@@ -58767,6 +61912,7 @@ if (gIdx !== undefined) {
 });
 itemMap.forEach(members => {
 if (members.length < 2) return;
+if (isPathOp && members.some(m => !hasPath(m))) return;
 let winner = members[0];
 members.forEach(m => { if (isBetter(op, winner, m)) winner = m; });
 members.forEach(m => { if (m.id !== winner.id) nextSel.push(m.id); });
@@ -59178,7 +62324,7 @@ const m = showLargeModal(`
 </div>
 
 <div id="ana_pane_large" class="pk-folder-analysis-pane" style="display:flex; flex-direction:column;">
-<div class="pk-folder-analysis-desc" style="font-size:13px; color:#888; margin-bottom:20px; line-height:1.5;">${analyzeTargetDesc}</div>
+<div class="pk-folder-analysis-desc" style="display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:13px; color:#888; margin-bottom:20px; line-height:1.5;"><span style="min-width:0;">${analyzeTargetDesc}</span><button type="button" id="pk_folder_scan_help" style="display:flex; align-items:center; justify-content:center; flex:0 0 32px; width:32px; height:32px; padding:0; border:0; border-radius:6px; background:transparent; color:#888; cursor:pointer;" aria-label="${esc(L.title_folder_scan_help)}" data-pk-tip="${esc(L.title_folder_scan_help)}">${CONF.icons.help}</button></div>
 
 <div class="pk-keyword-resize-wrap pk-folder-analysis-keyword" style="margin-bottom:20px; position:relative;">
     <textarea id="an_keyword" class="pk-keyword-resize-input" placeholder="${L.ph_keyword_filter}"
@@ -59222,7 +62368,12 @@ const m = showLargeModal(`
 </div>
 
 <div id="ana_pane_similar" class="pk-folder-analysis-pane" style="display:none; flex-direction:column;">
-<div class="pk-folder-analysis-desc" style="font-size:13px; color:#888; margin-bottom:15px; line-height:1.5;">${anaSimTargetDesc}</div>
+<div class="pk-folder-analysis-desc" style="display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:13px; color:#888; margin-bottom:15px; line-height:1.5;"><span style="min-width:0;">${anaSimTargetDesc}</span>
+    <div id="pk_algo_help" class="pk-folder-analysis-algo-help" style="display:flex; align-items:center; cursor:pointer; color:#888; transition:color 0.2s; flex-shrink:0; width:32px; height:32px; justify-content:center;" data-pk-tip="${L.title_algo_help}" onmouseover="this.style.color=document.querySelector('.pk-ov').classList.contains('pk-dark')?'#ddd':'#666'" onmouseout="this.style.color='#888'">
+        ${CONF.icons.help}
+        <span class="pk-folder-analysis-algo-help-text">${L.title_algo_help}</span>
+    </div>
+</div>
 <div class="pk-folder-analysis-algo-grid" style="display:flex; flex-wrap:wrap; gap:12px; margin-bottom:20px; align-items:center; width:100%;">
     <label class="pk-folder-analysis-algo-option" style="display:flex; align-items:center; cursor:pointer; flex-shrink:0;">
         <input type="radio" name="ana_sim_algo" value="name" ${lastAlgo === 'name' ? 'checked' : ''} style="accent-color:var(--pk-pri); margin-right:6px;">
@@ -59236,10 +62387,6 @@ const m = showLargeModal(`
         <input type="radio" name="ana_sim_algo" value="contain" ${lastAlgo === 'contain' ? 'checked' : ''} style="accent-color:var(--pk-pri); margin-right:6px;">
         <span style="font-size:13px; color:var(--pk-fg); font-weight:500;">${L.lbl_contain_match}</span>
     </label>
-    <div id="pk_algo_help" class="pk-folder-analysis-algo-help" style="display:flex; align-items:center; cursor:pointer; color:#888; transition:color 0.2s; flex-shrink:0; width:20px; height:20px; justify-content:center;" data-pk-tip="${L.title_algo_help}" onmouseover="this.style.color=document.querySelector('.pk-ov').classList.contains('pk-dark')?'#ddd':'#666'" onmouseout="this.style.color='#888'">
-        ${CONF.icons.help}
-        <span class="pk-folder-analysis-algo-help-text">${L.title_algo_help}</span>
-    </div>
 </div>
 <div class="pk-custom-select pk-folder-analysis-threshold" id="cs_ana_sim" style="margin-bottom:25px;">
     <div class="pk-select-label">${L.lbl_threshold}</div>
@@ -59264,6 +62411,10 @@ const analysisActions = m.querySelector('.pk-folder-analysis-actions');
 if (analysisActions) analysisActions.style.setProperty('margin-top', '0', 'important');
 
 bindPlainTextMaxLengthLimits(m, [['#an_keyword', ((getConfigLimitSchema('pk_analyze_last_keyword') || {}).localLimit || {}).maxItemLen || 2048]]);
+m.querySelector('#pk_folder_scan_help').onclick = event => {
+event.stopPropagation();
+showAlert(L.folder_scan_help_content, L.title_folder_scan_help);
+};
 
 let currentMode = 'large';
 let currentSim = lastSim;
@@ -59420,7 +62571,7 @@ const simAlgo = result.algo || 'sim';
 
 setLoad(true, false, DEFERRED_LOAD_MASK_DELAY);
 isGUISensitive = true;
-updateLoadTxt(formatIndexProgress({}));
+updateLoadTxt(formatIndexProgress({}, { showScanDetails: true }));
 
 let nodeMap = new Map();
 const largeFolders = [];
@@ -60568,7 +63719,7 @@ scheduleBackgroundResume();
 
 UI.btnNewFolder.onclick = async () => {
 if (shouldHideNewFolderButtonForCurrentMode() || UI.btnNewFolder.disabled || UI.btnNewFolder.style.display === 'none') return;
-const name = await showPrompt(L.msg_newfolder_prompt, '', L.btn_newfolder, { maxLen: CONF.fileNameMaxLen });
+const name = await showPrompt(L.msg_newfolder_prompt, '', L.btn_newfolder, { maxLen: CONF.fileNameMaxLen, adaptiveNameInput: true });
 if (!name) return;
 if (isPikPakFileNameTooLong(name)) { showPikPakFileNameLimitTip(); return; }
 
@@ -60590,6 +63741,7 @@ createFolderProgressTask = FloatBarManager.create(L.msg_creating_folder);
 }, 500);
 
 try {
+await assertFolderMergeWriteAllowed([folderId || 'root']);
 const res = await fetch('https://api-drive.mypikpak.com/drive/v1/files', {
 method: 'POST',
 headers: getHeaders(),
@@ -60925,7 +64077,7 @@ const id = operationIds[0];
 const item = S.itemMap.get(id);
 if (!item || (!S.trashMode && isSystemItem(item))) return;
 
-const newName = await showPrompt(L.msg_rename_prompt, item.name, L.modal_rename_title, { maxLen: CONF.fileNameMaxLen });
+const newName = await showPrompt(L.msg_rename_prompt, item.name, L.modal_rename_title, { maxLen: CONF.fileNameMaxLen, renameKind: item.kind === 'drive#folder' ? 'folder' : 'file' });
 
 if (!newName || newName === item.name) return;
 if (isPikPakFileNameTooLong(newName)) { showPikPakFileNameLimitTip(); return; }
@@ -62677,14 +65829,13 @@ const selectedFolders = getOperationTargetIds()
 .map(id => S.itemMap.get(id))
 .filter(i => i && i.kind === 'drive#folder');
 
-if (selectedFolders.length === 0) return;
+if (selectedFolders.length === 0) { isGUISensitive = false; return; }
 const hasConflict = selectedFolders.some(f => isPathBusy(f.id));
 if (hasConflict) {
 showAlert(L.msg_op_blocked_moving);
+isGUISensitive = false;
 return;
 }
-if (!await showConfirm(L.msg_prune_confirm)) return;
-
 setLoad(true, false, DEFERRED_LOAD_MASK_DELAY);
 S.scanning = true;
 S.scanId = (S.scanId || 0) + 1;
@@ -62768,18 +65919,60 @@ if (toDeleteList.length === 0) {
 setLoad(false);
 showToast(L.msg_prune_none);
 } else {
+const topLevelCandidates = toDeleteList.filter(folder => !toDeleteIds.has(folder.parent_id));
 setLoad(false);
-let confirmMsg = formatI18nCount(L.msg_prune_found, { n: toDeleteList.length });
+const confirmMsg = L.msg_prune_found_trees.replace('{trees}', String(topLevelCandidates.length)).replace('{folders}', String(toDeleteList.length));
 
 const delRes = await showDeleteConfirm(confirmMsg);
 if (delRes.confirm) {
-const allIds = toDeleteList.map(f => f.id);
+setLoad(true, false, DEFERRED_LOAD_MASK_DELAY);
+const approvedRoots = [];
+const parentLists = new Map();
+let nextCandidate = 0;
+await Promise.all(Array.from({ length: Math.min(4, topLevelCandidates.length) }, async () => {
+while (nextCandidate < topLevelCandidates.length) {
+const folder = topLevelCandidates[nextCandidate++];
+if (!S.scanning || signal.aborted || myScanId !== S.scanId || !isManagerViewContextCurrent(pruneStartViewContext)) return;
+const expectedIds = new Set();
+const expectedQueue = [String(folder.id)];
+while (expectedQueue.length) {
+const id = expectedQueue.shift();
+if (expectedIds.has(id)) continue;
+expectedIds.add(id);
+for (const subId of folderMap.get(id)?.subFolderIds || []) if (toDeleteIds.has(subId)) expectedQueue.push(String(subId));
+}
+const parentId = folder.parent_id && folder.parent_id !== 'root' ? String(folder.parent_id) : '';
+if (!parentLists.has(parentId)) parentLists.set(parentId, apiList(parentId, 1000, null, signal));
+const parentItems = await parentLists.get(parentId);
+if (parentItems._pkNotFound || !parentItems.some(item => String(item.id) === String(folder.id) && item.kind === 'drive#folder' && !isSystemItem(item))) continue;
+const queue = [String(folder.id)];
+const seenIds = new Set();
+let valid = true;
+while (queue.length && valid) {
+const id = queue.shift();
+if (seenIds.has(id) || !expectedIds.has(id)) { valid = false; break; }
+seenIds.add(id);
+const children = await apiList(id, 1000, null, signal);
+if (children._pkNotFound) { valid = false; break; }
+for (const child of children) {
+if (child.kind !== 'drive#folder' || isSystemItem(child) || !expectedIds.has(String(child.id))) { valid = false; break; }
+queue.push(String(child.id));
+}
+}
+if (valid && seenIds.size === expectedIds.size) approvedRoots.push({ folder, expectedIds });
+updateLoadTxt(`${L.str_analyzing} ${nextCandidate}/${topLevelCandidates.length}`);
+}
+}));
+if (!S.scanning || signal.aborted || myScanId !== S.scanId || !isManagerViewContextCurrent(pruneStartViewContext)) return;
+setLoad(false);
+if (!approvedRoots.length) { showToast(L.msg_prune_changed); return; }
+const allIds = approvedRoots.map(root => root.folder.id);
 
 const deleteResult = await executeBatchDelete(allIds, {
 silent: true,
 forceRefresh: false,
 hardDelete: delRes.hardDelete,
-explicitItems: toDeleteList,
+explicitItems: approvedRoots.map(root => root.folder),
 originPathId: pruneStartPathId,
 originPathDepth: pruneStartPathDepth,
 originRecentMode: pruneStartModeSnapshot.recentMode,
@@ -62791,6 +65984,9 @@ suppressVirtualRootRefresh: pruneStartedFromVirtualResultRoot
 
 if (myScanId === S.scanId && isManagerViewContextCurrent(pruneStartViewContext)) {
 const deletedSet = new Set(deleteResult && Array.isArray(deleteResult.deletedIds) ? deleteResult.deletedIds : []);
+approvedRoots.forEach(root => {
+if (deletedSet.has(root.folder.id)) root.expectedIds.forEach(id => deletedSet.add(id));
+});
 if (deletedSet.size === 0) return;
 
 if (S.lastGlobalResults && S.lastGlobalResults.length > 0) {
@@ -62817,7 +66013,7 @@ if (!pruneStartedFromVirtualResultRoot && !isVirtualResultRootId(pruneStartPathI
     affectedParentIds.add(pruneStartPathId || 'root');
 }
 
-toDeleteList.forEach(folder => {
+approvedRoots.forEach(({ folder }) => {
     const pid = folder && folder.parent_id ? String(folder.parent_id) : 'root';
     if (!isVirtualResultRootId(pid)) affectedParentIds.add(pid);
 });
@@ -62844,7 +66040,10 @@ if (pruneStartedFromVirtualResultRoot) {
         updateStat();
     }
 }
-if (deleteResult && deleteResult.success && isManagerViewContextCurrent(pruneStartViewContext)) showToast(L.str_cleanup_done);
+if (deleteResult && deleteResult.success && isManagerViewContextCurrent(pruneStartViewContext)) {
+const skippedCount = topLevelCandidates.length - approvedRoots.length;
+showToast(skippedCount ? `${L.str_cleanup_done} ${L.msg_prune_skipped_trees.replace('{trees}', String(skippedCount))}` : L.str_cleanup_done);
+}
 }
 }
 }
@@ -63982,7 +67181,7 @@ if (!opts.sourceItem || vlcRetryRefreshPromise) return vlcRetryRefreshPromise;
 vlcRetryRefreshPromise = (async () => {
 if (runBtn) {
 runBtn.disabled = true;
-runBtn.textContent = 'VLC…';
+runBtn.textContent = L.msg_vlc_launching;
 }
 const fresh = await refreshExternalPlaybackSource(opts.sourceItem, selectedResName);
 if (fresh && fresh.url) {
@@ -65119,7 +68318,7 @@ name: pruneGroups(S.dupBuckets.name)
 S.dupResultSig = '';
 }
 
-async function verifyDeletedChunk(ids, hardDelete, updateProgress) {
+async function verifyDeletedChunk(ids, hardDelete, updateProgress, itemLookup = new Map()) {
 const pending = new Set((ids || []).map(id => String(id || '')).filter(Boolean));
 const isConfirmedError = error => {
 const status = Number(error && (error.status || error.statusCode || (error.response && error.response.status))) || 0;
@@ -65130,9 +68329,44 @@ return code === 'file_in_recycle_bin' || errorCode === 9;
 };
 
 for (let round = 0; pending.size > 0 && round < 20; round++) {
-const batch = Array.from(pending);
-for (let offset = 0; offset < batch.length; offset += 8) {
-await Promise.all(batch.slice(offset, offset + 8).map(async id => {
+let trashIds = null;
+try {
+const trash = await apiList('', 1000, null, null, true);
+if (Array.isArray(trash) && !trash._pkNotFound) trashIds = new Set(trash.map(item => String(item.id || '')));
+} catch (error) {
+if (error && (error.name === 'AbortError' || error.captchaRecoveryExhausted || isDownloadHydrateCaptchaInvalidError(error))) throw error;
+}
+
+if (trashIds) {
+const byParent = new Map();
+for (const id of pending) {
+if (hardDelete ? trashIds.has(id) : !trashIds.has(id)) continue;
+const item = itemLookup.get(id);
+if (!item || !Object.prototype.hasOwnProperty.call(item, 'parent_id')) continue;
+const parentId = String(item.parent_id || '');
+if (!byParent.has(parentId)) byParent.set(parentId, []);
+byParent.get(parentId).push(id);
+}
+const groups = [...byParent];
+let nextGroup = 0;
+await Promise.all(Array.from({ length: Math.min(4, groups.length) }, async () => {
+while (nextGroup < groups.length) {
+const [parentId, groupIds] = groups[nextGroup++];
+try {
+const siblings = await apiList(parentId, 1000);
+if (!Array.isArray(siblings) || siblings._pkNotFound) continue;
+const present = new Set(siblings.map(item => String(item.id || '')));
+groupIds.forEach(id => { if (!present.has(id)) pending.delete(id); });
+} catch (error) {
+if (error && (error.name === 'AbortError' || error.captchaRecoveryExhausted || isDownloadHydrateCaptchaInvalidError(error))) throw error;
+}
+}
+}));
+}
+
+const unresolved = [...pending].filter(id => !trashIds || !itemLookup.get(id) || !Object.prototype.hasOwnProperty.call(itemLookup.get(id), 'parent_id'));
+for (let offset = 0; offset < unresolved.length; offset += 8) {
+await Promise.all(unresolved.slice(offset, offset + 8).map(async id => {
 try {
 const meta = await apiGet(id);
 if (!hardDelete && meta && meta.trashed) pending.delete(id);
@@ -65142,8 +68376,8 @@ else if (error && (error.name === 'AbortError' || error.captchaRecoveryExhausted
 }
 }));
 }
+if (typeof updateProgress === 'function') updateProgress(pending.size, round + 1, ids.map(String).filter(id => !pending.has(id)));
 if (pending.size === 0) break;
-if (typeof updateProgress === 'function') updateProgress(pending.size, round + 1);
 await sleep(500);
 }
 
@@ -65174,6 +68408,7 @@ preserveSelection = false
 } = options;
 
 if (!ids || ids.length === 0) return;
+if (!(hardDelete && S.trashMode)) await assertFolderMergeWriteAllowed(ids, options.mergeJobId || '');
 
 const currentDeletePathId = String(originPathId || (S.path && S.path.length ? S.path[S.path.length - 1].id : '') || 'root');
 const currentDeletePathDepth = Number(originPathDepth || (Array.isArray(S.path) ? S.path.length : 0));
@@ -65314,10 +68549,11 @@ if (retry >= maxRetries) throw err;
 }
 
 if (!isTask && chunk.length > 0) {
-await verifyDeletedChunk(chunk, hardDelete, (pendingCount) => {
+await verifyDeletedChunk(chunk, hardDelete, (pendingCount, round, verifiedIds) => {
 const verifiedCount = Math.min(totalToDelete, deletedCount + Math.max(0, chunk.length - pendingCount));
 updateFloat(`${L.str_deleting} ${verifiedCount} / ${totalToDelete}`);
-});
+if (verifiedIds.length && typeof options.onVerifiedProgress === 'function') options.onVerifiedProgress(verifiedIds);
+}, tempItemLookup);
 }
 
 const chunkSet = new Set(chunk);
@@ -65754,10 +68990,24 @@ showAlert(L.msg_del_none);
 return;
 }
 
+try {
+await assertFolderMergeWriteAllowed([...new Set(toDeleteIds.map(id => {
+    const parentId = resolveKnownRealParentId(S.itemMap.get(id), null);
+    return parentId === null ? id : parentId || 'root';
+}))]);
+} catch (error) {
+showToast(formatCloudErrorMessage(error), 'warning');
+return;
+}
+
 const delRes = await showDeleteConfirm(formatI18nCount(L.warn_del, { n: toDeleteIds.length }));
 if (!delRes.confirm) return;
 
+try {
 await executeBatchDelete(toDeleteIds, { hardDelete: delRes.hardDelete });
+} catch (error) {
+showToast(formatCloudErrorMessage(error), 'warning');
+}
 };
 
 UI.btnDeselect.onclick = () => {
@@ -66300,6 +69550,7 @@ let uploadCompleted = false;
 
 try {
 let finalParentId = task.parentId;
+await assertFolderMergeWriteAllowed([finalParentId || 'root']);
 
 if (finalParentId === 'root' || finalParentId === 'upload_root' || finalParentId === '') {
 const UPLOAD_FOLDER_NAME = 'My Upload';
@@ -66373,6 +69624,7 @@ for (const name of folderNames) {
 
     if (!S.upMng._syncLocks.has(cacheKey)) {
         const createAction = (async () => {
+            await assertFolderMergeWriteAllowed([currentPid || 'root']);
             const checkExisting = async (pid, targetName) => {
                 try {
                     const list = await apiList(pid, 1000, null, null, false, true);
@@ -66430,6 +69682,7 @@ finalParentId = currentPid;
 }
 
 task.parentId = finalParentId;
+await assertFolderMergeWriteAllowed([finalParentId || 'root']);
 attachFolderMutationTarget(uploadMutation, finalParentId);
 if (task.relativeFolder && uploadOriginParentId !== normalizeRealFolderId(finalParentId)) {
 uploadRevalidateIds.add(uploadOriginParentId);
@@ -66484,6 +69737,7 @@ const maxCreateRetries = 5;
 
 while (createRetry < maxCreateRetries) {
     try {
+        await assertFolderMergeWriteAllowed([finalParentId || 'root']);
         res = await fetch('https://api-drive.mypikpak.com/drive/v1/files', {
             method: 'POST', headers: getHeaders(), body: JSON.stringify({
                 hash: hash, name: task.name, size: String(task.size), kind: "drive#file", id: "", parent_id: safePid, upload_type: "UPLOAD_TYPE_RESUMABLE", folder_type: "NORMAL", resumable: { provider: "PROVIDER_ALIYUN" }
@@ -66512,7 +69766,10 @@ while (createRetry < maxCreateRetries) {
 
             if (res.status === 404 || errMsg.toLowerCase().includes('not found') || errMsg.toLowerCase().includes('invalid parent')) {
                 if (S.upMng && S.upMng._syncLocks) S.upMng._syncLocks.clear();
-                throw new Error(L.err_parent_not_found);
+                const missingParent = new Error(L.err_parent_not_found);
+                missingParent.code = 'UPLOAD_PARENT_MISSING';
+                missingParent.isFatal = true;
+                throw missingParent;
             }
 
             throw new Error(errMsg);
@@ -66521,9 +69778,8 @@ while (createRetry < maxCreateRetries) {
         break;
 
     } catch (e) {
+        if (isFolderMergeWriteLockError(e) || e.isFatal) throw e;
         console.warn(`[Upload] Init request failed (${createRetry + 1}/${maxCreateRetries}):`, e.message);
-
-        if (e.isFatal) throw e;
 
         createRetry++;
         if (createRetry >= maxCreateRetries) throw e;
@@ -67016,6 +70272,7 @@ uploadCompleted = true;
 const isManualAbort = e.message === 'Aborted';
 task.status = isManualAbort ? 'PAUSED' : 'ERROR';
 task.message = isManualAbort ? L.msg_task_paused : formatCloudErrorMessage(e, L.err_unknown);
+if (isFolderMergeWriteLockError(e) || e.code === 'UPLOAD_PARENT_MISSING') showToast(task.message, 'warning');
 
 if (e.status === 403 && task.file_id) {
 const failedFileId = task.file_id;
@@ -67406,7 +70663,7 @@ if (S.upMng) S.upMng.scheduler();
 
 }
 
-const switchTab = (mode) => {
+const switchTab = (mode, browserRestorePath = null) => {
 cancelSharePhraseSearchLookup();
 invalidateViewportRenderGeneration();
 resetManagerModeTransitionUI();
@@ -67414,7 +70671,7 @@ const nextNavBucket = mode === 'home' || mode === 'starred' || mode === 'recent'
 const currentNavBucket = S.getNavBucketKey();
 S.browserNavModeSwitchPending = !!(nextNavBucket && nextNavBucket !== currentNavBucket);
 rememberLastRealHomePath();
-const restoreHomePath = mode === 'home' ? getLastRealHomePathForRestore() : null;
+const restoreHomePath = mode === 'home' ? (normalizeHomeRealPath(browserRestorePath) || getLastRealHomePathForRestore()) : null;
 stopLiveManualRefreshBeforePathChange('mode_change');
 const leavingShareParseMode = !!(S.shareParseMode && mode !== 'shareParse');
 const leavingLinkBookmarkMode = !!(S.linkBookmarkMode && mode !== 'linkBookmark');
@@ -67608,6 +70865,10 @@ S.path = [{ id: 'recent_root', name: rootName }];
 S.path = [{ id: 'history_root', name: rootName }];
 } else {
 S.path = mode === 'home' ? restoreHomePath : [{ id: '', name: rootName }];
+}
+if (nextNavBucket && Array.isArray(browserRestorePath) && browserRestorePath.length) {
+S.path = S.cloneNavPath(browserRestorePath);
+if (mode === 'home') S.lastRealHomePath = normalizeHomeRealPath(S.path);
 }
 
 if (mode === 'home') {
@@ -68359,7 +71620,7 @@ picker.remove();
 if (!fileFilter) {
 picker.querySelector('#pk_picker_new').onclick = async () => {
 const cur = currentPath[currentPath.length - 1];
-const name = await showPrompt(L.msg_newfolder_prompt, '', L.picker_new, { maxLen: CONF.fileNameMaxLen });
+const name = await showPrompt(L.msg_newfolder_prompt, '', L.picker_new, { maxLen: CONF.fileNameMaxLen, adaptiveNameInput: true });
 if (name) {
 if (isPikPakFileNameTooLong(name)) { showPikPakFileNameLimitTip(); return; }
 const parentId = normalizeRealFolderId(cur.id);
@@ -68367,6 +71628,7 @@ const pickerCreateMutation = beginFolderMutation([parentId], 'picker_create_fold
 let pickerCreateSucceeded = false;
 let pickerCreateNeedsRevalidate = false;
 try {
+await assertFolderMergeWriteAllowed([parentId || 'root']);
 const res = await fetch('https://api-drive.mypikpak.com/drive/v1/files', {
     method: 'POST', headers: getHeaders(),
     body: JSON.stringify({ kind: 'drive#folder', parent_id: cur.id || '', name: name })
@@ -70050,6 +73312,7 @@ const realPath = isHomeSubDir
 : null;
 return { id: isHomeSubDir ? curId : '', name: isHomeSubDir ? (curFolder.name || L.lbl_default_folder) : L.lbl_default_folder, path: realPath };
 };
+window.__pkGetDefaultMagnetSaveTarget = getDefaultMagnetSaveTarget;
 
 const createMagnetCloudTasks = (links, targetId) => {
 const submit = window.__pkSubmitCloudLinks;
@@ -70057,13 +73320,14 @@ if (typeof submit !== 'function') return Promise.reject(new Error('Cloud task su
 return submit(links, { targetId: targetId || '', skipSnapshot: true, skipMagnetSelection: true, logPrefix: 'Magnet Task Create Failed' });
 };
 
-const openCloudTaskModalWithClipboardMagnets = (links) => {
+const openCloudTaskModalWithClipboardMagnets = (links, target = null) => {
 const list = (Array.isArray(links) ? links : []).map(v => String(v || '').trim()).filter(v => /^magnet:\?/i.test(v));
 if (!list.length) return false;
 const text = list.join('\n');
 const apply = () => {
 const input = document.querySelector('#pk_cloud_input');
 if (!input) return false;
+if (target && typeof window.__pkSetCloudTaskSaveTarget === 'function') window.__pkSetCloudTaskSaveTarget(target);
 input.value = text;
 input.dispatchEvent(new Event('input', { bubbles: true }));
 try { input.focus(); input.setSelectionRange(input.value.length, input.value.length); } catch (e) {}
@@ -70089,7 +73353,7 @@ const result = await showMagnetPreviewModal([cleanLink], preview, options);
 if (!result || !result.confirm) return { successCount: 0, failCount: 0, cancelled: true };
 return await executeMagnetPreviewResult(cleanLink, result, options);
 } catch (e) {
-console.error('Magnet preview submit failed:', e);
+ if (!isFolderMergeWriteLockError(e)) console.error('Magnet preview submit failed:', e);
 const message = typeof formatCloudErrorMessage === 'function' ? formatCloudErrorMessage(e) : String(e && e.message || L.str_action_failed || 'Magnet task failed');
 const notify = window.__pkShowToast;
 if (typeof notify === 'function') notify(message, 'error');
@@ -71109,7 +74373,7 @@ if (isTouchPrimaryDevice()) return true;
 if (document.hidden) return true;
 if (!hasClipboardReadSupport()) return true;
 if (document.querySelector('#pk_cloud_input')) return true;
-if (document.querySelector('.pk-modal-ov') && !state.processing && !state.prompting) return true;
+if (S.getTopModalOverlay() && !state.processing && !state.prompting) return true;
 const now = Date.now();
 if (ignoreFocusCooldown !== true && now - state.lastCheckAt < CONF.clipboardMagnetFocusCooldown) return true;
 if (now - state.lastDeniedAt < CONF.clipboardMagnetDenyCooldown) return true;
@@ -71180,6 +74444,7 @@ const receivedLinks = Array.isArray(data.links) ? data.links : [];
 const parsedLinks = parseCloudLinks(receivedLinks.length ? receivedLinks.join('\n') : rawText, true)
 .filter(link => /^magnet:\?/i.test(link));
 const links = [...new Set(parsedLinks)];
+const saveTarget = window.__pkGetDefaultMagnetSaveTarget();
 if (!links.length) {
 if (requestId) postCompanionMessage('PK_MAGNET_REJECTED', { requestId, reason: 'no-magnet' });
 return;
@@ -71199,7 +74464,7 @@ if (oldest) window.__pkMagnetCompanionAcceptedIds.delete(oldest);
 window.__pkMagnetCompanionQueue = window.__pkMagnetCompanionQueue.then(async () => {
 const maxPreview = Math.max(1, Number(CONF.clipboardMagnetPreviewQueueMax) || 3);
 if (links.length > maxPreview) {
-if (!openCloudTaskModalWithClipboardMagnets(links)) {
+if (!openCloudTaskModalWithClipboardMagnets(links, saveTarget)) {
 console.warn('[PikPak] Magnet companion bulk panel is unavailable');
 }
 return;
@@ -71214,7 +74479,7 @@ console.warn('[PikPak] Magnet companion bridge is unavailable');
 return;
 }
 for (const link of links) {
-await window.__pkSubmitMagnetWithPreview(link, { source: 'browser-selection' });
+await window.__pkSubmitMagnetWithPreview(link, { source: 'browser-selection', targetId: saveTarget.id, targetName: saveTarget.name, currentPath: saveTarget.path });
 }
 }).catch(error => console.warn('[PikPak] Magnet companion bridge failed:', error));
 if (requestId) postCompanionMessage('PK_MAGNET_ACCEPTED', { requestId });
@@ -71319,6 +74584,13 @@ if (closeBtn) { closeBtn.style.top = "36px"; closeBtn.style.right = "30px"; }
 const input = m.querySelector('#pk_cloud_input');
 const submit = m.querySelector('#cloud_submit');
 const dirLabel = m.querySelector('#pk_cloud_dir_name');
+window.__pkSetCloudTaskSaveTarget = (target) => {
+if (!m.isConnected || !target) return;
+saveToId = target.id || '';
+saveToName = target.name || L.lbl_default_folder;
+currentSavePath = target.path || null;
+if (dirLabel) dirLabel.textContent = saveToName;
+};
 const dirHelp = m.querySelector('#pk_cloud_save_path_help');
 
 const openCloudPathTouchHelp = (event) => {
@@ -71575,9 +74847,14 @@ if (UI.btnTrashRefresh) {
 UI.btnTrashRefresh.onclick = () => { updateQuotaUI(); load(false, true); };
 }
 
+let restoreOperationInProgress = false;
 UI.btnRestore.onclick = async () => {
+if (restoreOperationInProgress) return;
 const ids = getOperationTargetIds();
 if (ids.length === 0) return;
+restoreOperationInProgress = true;
+UI.btnRestore.disabled = true;
+try {
 
 ensureItemMap();
 
@@ -71585,11 +74862,24 @@ const restoreStartViewContext = captureManagerViewContext();
 const restoreItems = ids.map(id => S.itemMap.get(id)).filter(Boolean);
 const restoreItemMap = new Map(restoreItems.map(item => [String(item.id || ''), item]));
 const restoreParentResolution = await resolveRealMutationParentMap(restoreItems, null);
+try {
+    const mergeJob = JSON.parse(gmGet('pk_folder_merge_active_job', 'null'));
+    if (mergeJob && ['running', 'paused'].includes(mergeJob.state) && restoreParentResolution.unresolvedIds.length) {
+        showToast(L.folder_merge_write_locked, 'warning');
+        return;
+    }
+    await assertFolderMergeWriteAllowed([...restoreParentResolution.parentIds].map(id => id || 'root'));
+} catch (error) {
+    showToast(formatCloudErrorMessage(error), 'warning');
+    return;
+}
 if (restoreParentResolution.unresolvedIds.length) invalidateCompleteGlobalIndexForUnknownParents();
 const affectedParentIds = new Set(restoreParentResolution.parentIds);
 const restoreFinalParentByItemId = new Map(restoreParentResolution.parentByItemId);
 const restoreMutation = beginFolderMutation(Array.from(affectedParentIds), 'restore');
 let restoreCompleted = false;
+const restoreTaskIds = [];
+let restoreDeferred = false;
 
 const progressTask = FloatBarManager.create(L.msg_prepare_restore);
 const updateFloat = progressTask.update;
@@ -71601,7 +74891,7 @@ if (isManagerViewContextCurrent(restoreStartViewContext)) S.clearSelection();
 try {
 const BATCH_SIZE = 500;
 const total = ids.length;
-const taskIds =[];
+const taskIds = restoreTaskIds;
 const restoredFolders = [];
 
 ids.forEach(id => {
@@ -71620,6 +74910,7 @@ updateFloat(L.msg_submit_request);
 for (let i = 0; i < total; i += BATCH_SIZE) {
 const chunk = ids.slice(i, i + BATCH_SIZE);
 
+await assertFolderMergeWriteAllowed(chunk.map(id => restoreParentResolution.parentByItemId.get(String(id))).filter(id => id !== undefined).map(id => id || 'root'));
 const res = await fetch(`https://api-drive.mypikpak.com/drive/v1/files:batchUntrash`, {
 method: 'POST',
 headers: getHeaders(),
@@ -71654,6 +74945,8 @@ defaultDownload: false,
 folderChecks,
 expectedItemIds: unresolvedRestoreIds
 });
+const watch = S.cloudTargetWatches && S.cloudTargetWatches.get(String(data.task_id));
+if (watch) watch.foregroundPolling = true;
 }
 
 updateFloat(L.msg_submit_request);
@@ -71661,9 +74954,9 @@ await sleep(50);
 }
 
 if (taskIds.length > 0) {
-updateFloat(L.msg_wait_server);
-
 const pendingTasks = new Set(taskIds);
+const updateRestoreTaskProgress = () => updateFloat(L.msg_wait_restore_tasks.replace('{done}', String(taskIds.length - pendingTasks.size)).replace('{total}', String(taskIds.length)));
+updateRestoreTaskProgress();
 let pollRetries = 0;
 const maxPollRetries = 120;
 
@@ -71687,12 +74980,13 @@ try {
     const record = S.cloudTargetWatches && S.cloudTargetWatches.get(String(taskId));
     const completed = phase === 'PHASE_TYPE_COMPLETE';
     if (record) {
+        record.foregroundPolling = false;
         syncCloudTargetWatchIndex(record, task, true);
         if (finishCloudTargetWatch(record, completed, task)) S.cloudTargetWatches.delete(String(taskId));
     }
     if (!completed && !terminalFailure) {
-        const code = String(task.code || task.error_code || task.error || 'RESTORE_TASK_ERROR');
-        terminalFailure = new Error(code);
+        const code = String(task.code || task.error_code || task.error || task.params?.error_detail || 'RESTORE_TASK_ERROR');
+        terminalFailure = new Error(String(task.message || task.params?.error_detail || code));
         terminalFailure.code = code;
     }
 } catch (err) {
@@ -71701,27 +74995,67 @@ try {
 }));
 if (terminalFailure) throw terminalFailure;
 }
-updateFloat(L.msg_server_processing);
+updateRestoreTaskProgress();
 }
 
 if (pendingTasks.size > 0) {
-console.warn(`[Restore] Timeout waiting for tasks: ${Array.from(pendingTasks)}`);
-const timeoutError = new Error('RESTORE_TASK_TIMEOUT');
-timeoutError.code = 'RESTORE_TASK_TIMEOUT';
-throw timeoutError;
+restoreDeferred = true;
+pendingTasks.forEach(taskId => {
+const record = S.cloudTargetWatches && S.cloudTargetWatches.get(String(taskId));
+if (record) {
+record.foregroundPolling = false;
+record.notifyOnComplete = true;
+}
+});
+persistCloudTargetWatches();
+scheduleCloudTargetWatch(1000);
+showToast(L.msg_restore_background_pending, 'warning');
+return;
 }
 }
 
-for (let i = 0; i < ids.length; i += 6) {
-await Promise.all(ids.slice(i, i + 6).map(async id => {
+progressTask.destroy();
+
+const pendingRestoreIds = new Set(ids.map(String));
+const restoreByParent = new Map();
+ids.forEach(id => {
+const parentId = restoreParentResolution.parentByItemId.get(String(id));
+if (parentId === undefined) return;
+if (!restoreByParent.has(parentId)) restoreByParent.set(parentId, []);
+restoreByParent.get(parentId).push(String(id));
+});
+const updateRestoreVerification = () => updateFloat(L.msg_verify_restore_locations.replace('{done}', String(ids.length - pendingRestoreIds.size)).replace('{total}', String(ids.length)));
+updateRestoreVerification();
+const parentGroups = [...restoreByParent].filter(([, groupIds]) => groupIds.length > 1);
+let nextParentGroup = 0;
+await Promise.all(Array.from({ length: Math.min(4, parentGroups.length) }, async () => {
+while (nextParentGroup < parentGroups.length) {
+const [parentId, groupIds] = parentGroups[nextParentGroup++];
+try {
+const children = await apiList(parentId === 'root' ? '' : parentId, 1000);
+if (children._pkNotFound) continue;
+const presentIds = new Set(children.map(item => String(item.id)));
+groupIds.forEach(id => {
+if (presentIds.has(id)) pendingRestoreIds.delete(id);
+});
+updateRestoreVerification();
+} catch (error) {}
+}
+}));
+const restoreIdsToInspect = [...pendingRestoreIds];
+for (let i = 0; i < restoreIdsToInspect.length; i += 6) {
+await Promise.all(restoreIdsToInspect.slice(i, i + 6).map(async id => {
 try {
 const meta = await apiGet(id);
 const parentId = resolveKnownRealParentId(meta, null);
-if (parentId === null) return;
-restoreFinalParentByItemId.set(String(id), parentId);
+if (parentId !== null) {
+restoreFinalParentByItemId.set(id, parentId);
 affectedParentIds.add(parentId);
 attachFolderMutationTarget(restoreMutation, parentId);
-} catch (e) {}
+}
+} catch (error) {}
+pendingRestoreIds.delete(id);
+updateRestoreVerification();
 }));
 }
 
@@ -71814,9 +75148,14 @@ restoreCompleted = true;
 showToast(formatI18nCount(L.msg_restore_done, { n: total }));
 
 } catch(e) {
-showAlert(`${L.str_error}: ${formatCloudErrorMessage(e)}`);
+showToast(formatCloudErrorMessage(e), 'warning');
 if (isManagerViewContextCurrent(restoreStartViewContext)) load(false, true);
 } finally {
+restoreTaskIds.forEach(taskId => {
+const record = S.cloudTargetWatches && S.cloudTargetWatches.get(String(taskId));
+if (record) record.foregroundPolling = false;
+});
+if (restoreDeferred) scheduleCloudTargetWatch(1000);
 const restoreIdsByParent = new Map();
 restoreFinalParentByItemId.forEach((parentId, itemId) => {
 if (!restoreIdsByParent.has(parentId)) restoreIdsByParent.set(parentId, []);
@@ -71831,6 +75170,12 @@ if (progressTask) progressTask.destroy();
 isGUISensitive = false;
 scheduleBackgroundResume();
 }
+} catch (error) {
+showToast(formatCloudErrorMessage(error), 'warning');
+} finally {
+restoreOperationInProgress = false;
+UI.btnRestore.disabled = !S.trashMode || getOperationTargetIds().length === 0;
+}
 };
 
 UI.btnDelForever.onclick = async () => {
@@ -71842,10 +75187,14 @@ ensureItemMap();
 
 if (!await showConfirm(formatI18nCount(L.msg_del_forever_confirm, { n: count }))) return;
 
+try {
 await executeBatchDelete(ids, {
 hardDelete: true,
 silent: false
 });
+} catch (error) {
+showToast(formatCloudErrorMessage(error), 'warning');
+}
 };
 
 UI.btnEmptyTrash.onclick = async () => {
@@ -72002,7 +75351,7 @@ if (k.startsWith('pk_duration_')) return 'history';
 const cacheKeys = ['pk_captured_captcha', 'pk_i18n_manifest', 'pk_script_update_cache', 'pk_potplayer_launch_state', 'pk_potplayer_protocol_state', 'pk_ghost_files', 'pk_migration_stub', 'pk_cfg_sync_last_remote_hash', 'pk_cfg_sync_last_local_hash', 'pk_cfg_sync_last_conflict_hash', 'pk_cfg_sync_last_sync_at', 'pk_cfg_sync_last_report'];
 if (k.startsWith('pk_fmod_') || k.startsWith('pk_i18n_') || k.startsWith(CONF.scriptUpdateDismissPrefix) || cacheKeys.includes(k)) return 'cache';
 
-const ruleKeys =['pk_blacklist', 'pk_blacklist_folders', 'pk_downloader_type', 'pk_downloader_prefer_original_video_link', 'pk_idm_export_mode', 'pk_idm_url_export_type', 'pk_idm_exe_path', 'pk_idm_bat_root', 'pk_idm_bat_keep_structure', 'pk_idm_bat_add_queue', 'pk_idm_bat_start_queue', 'pk_aria2_url', 'pk_aria2_token', 'pk_aria2_dir', 'pk_aria2_keep_structure', 'pk_gopeed_url', 'pk_gopeed_token', 'pk_gopeed_dir', 'pk_gopeed_keep_structure', 'pk_abdm_url', 'pk_abdm_dir', 'pk_download_accel_enable', 'pk_download_accel_domain', 'pk_download_accel_mode', 'pk_download_accel_query_param', 'pk_download_accel_apply_browser', 'pk_download_accel_apply_downloader', 'pk_download_accel_apply_potplayer', 'pk_download_accel_apply_vlc', 'pk_download_accel_apply_m3u', 'pk_dl_filter_ext', 'pk_dl_filter_name', 'pk_dl_filter_size_min', 'pk_dl_filter_size_max', 'pk_dl_filter_size_unit', 'pk_search_engine', 'pk_search_share_phrase_prompt', 'pk_search_history', 'pk_expired_shares', 'pk_share_limits', 'pk_share_update_times', 'pk_bn_find_hist', 'pk_bn_rep_hist', 'pk_skip_bl_on_del', 'pk_potplayer_custom_path'];
+const ruleKeys =['pk_blacklist', 'pk_blacklist_folders', 'pk_downloader_type', 'pk_downloader_prefer_original_video_link', 'pk_idm_export_mode', 'pk_idm_url_export_type', 'pk_idm_exe_path', 'pk_idm_bat_root', 'pk_idm_bat_keep_structure', 'pk_idm_bat_add_queue', 'pk_idm_bat_start_queue', 'pk_aria2_url', 'pk_aria2_token', 'pk_aria2_dir', 'pk_aria2_keep_structure', 'pk_gopeed_url', 'pk_gopeed_token', 'pk_gopeed_dir', 'pk_gopeed_keep_structure', 'pk_abdm_url', 'pk_abdm_token', 'pk_abdm_dir', 'pk_download_accel_enable', 'pk_download_accel_domain', 'pk_download_accel_mode', 'pk_download_accel_query_param', 'pk_download_accel_apply_browser', 'pk_download_accel_apply_downloader', 'pk_download_accel_apply_potplayer', 'pk_download_accel_apply_vlc', 'pk_download_accel_apply_m3u', 'pk_dl_filter_ext', 'pk_dl_filter_name', 'pk_dl_filter_size_min', 'pk_dl_filter_size_max', 'pk_dl_filter_size_unit', 'pk_search_engine', 'pk_search_share_phrase_prompt', 'pk_search_history', 'pk_expired_shares', 'pk_share_limits', 'pk_share_update_times', 'pk_bn_find_hist', 'pk_bn_rep_hist', 'pk_skip_bl_on_del', 'pk_potplayer_custom_path'];
 if (ruleKeys.includes(k) || k.startsWith('pk_scan_last_') || k.startsWith('pk_analyze_last_') || k === 'pk_dup_strictness') return 'rules';
 
 return 'pref';
@@ -72057,6 +75406,7 @@ const curGopeedToken = gmGet('pk_gopeed_token', '');
 const curGopeedDir = normalizeGopeedDownloadDir(gmGet('pk_gopeed_dir', CONF.gopeedDownloadDir));
 const curGopeedKeepStructure = curDownloaderKeepStructure;
 const curAbdmUrl = getStoredAbdmUrlForSettings();
+const curAbdmToken = gmGet('pk_abdm_token', '');
 const curAbdmDir = normalizeAbdmDownloadDir(gmGet('pk_abdm_dir', CONF.abdmDownloadDir));
 const curAbdmKeepStructure = curDownloaderKeepStructure;
 const curIdmExportMode = normalizeIdmExportMode(gmGet('pk_idm_export_mode', CONF.idmExportMode));
@@ -72588,6 +75938,10 @@ const m = showLargeModal(`
             </div>
         </div>
 
+        <div style="position:relative; transform: translate(0);">
+            <input type="password" id="set_abdm_token" value="${esc(curAbdmToken)}" placeholder="${L.label_abdm_token}" autocomplete="off" spellcheck="false" style="width:100%; height:44px; padding:0 12px; border:2px solid var(--pk-bd); border-radius:8px; background:var(--pk-bg); color:var(--pk-fg); box-sizing:border-box;">
+            <div class="pk-select-label">${L.label_abdm_token}</div>
+        </div>
         <div style="position:relative; transform: translate(0); -webkit-transform: translate(0);">
             <input type="text" id="set_abdm_dir" value="${esc(curAbdmDir)}" placeholder="${L.ph_abdm_dir}"
                     autocomplete="off" spellcheck="false" readonly onfocus="this.removeAttribute('readonly');"
@@ -72860,6 +76214,7 @@ setOpenConfigCloudSettingsBusy(false);
 }
 if (pullResult && pullResult.ok === true && pullResult.conflict !== true) {
 gmSet('pk_cfg_auto_sync_enabled', true);
+configCloudEditTrackingActive = true;
 cfgCloudAutoSyncInput.checked = true;
 startConfigCloudAutoSync();
 scheduleConfigCloudAutoUpload(1500);
@@ -73043,6 +76398,7 @@ const gopeedTxt = m.querySelector('#gopeed_test_txt');
 const gopeedBox = m.querySelector('#gopeed_test_res');
 const gopeedGroup = m.querySelector('#pk_gopeed_group');
 const abdmInp = m.querySelector('#set_abdm_url');
+const abdmToken = m.querySelector('#set_abdm_token');
 const abdmDir = m.querySelector('#set_abdm_dir');
 const abdmKeepStructure = m.querySelector('#set_abdm_keep_structure');
 const abdmDirClear = m.querySelector('#btn_abdm_dir_clear');
@@ -73074,7 +76430,7 @@ const syncDownloaderKeepStructureInputs = (checked) => keepStructureInputs.forEa
 const isDownloaderKeepStructureCustomized = () => getDownloaderKeepStructureChecked() !== CONF.aria2KeepFolderStructure;
 const updateAriaGroupBorder = () => { if (ariaGroup) ariaGroup.classList.toggle('pk-inner-active', !!(ariaInp.value.trim() || ariaTok.value.trim() || ariaDir.value.trim() || isDownloaderKeepStructureCustomized() || isDownloaderPreferOriginalVideoLinkCustomized())); };
 const updateGopeedGroupBorder = () => { if (gopeedGroup) gopeedGroup.classList.toggle('pk-inner-active', !!(gopeedInp.value.trim() || gopeedTok.value.trim() || (!isMobileDownloaderConfig && (gopeedDir.value.trim() || isDownloaderKeepStructureCustomized())) || isDownloaderPreferOriginalVideoLinkCustomized())); };
-const updateAbdmGroupBorder = () => { if (abdmGroup) abdmGroup.classList.toggle('pk-inner-active', !!(abdmInp.value.trim() || abdmDir.value.trim() || isDownloaderKeepStructureCustomized() || isDownloaderPreferOriginalVideoLinkCustomized())); };
+const updateAbdmGroupBorder = () => { if (abdmGroup) abdmGroup.classList.toggle('pk-inner-active', !!(abdmInp.value.trim() || abdmToken.value.trim() || abdmDir.value.trim() || isDownloaderKeepStructureCustomized() || isDownloaderPreferOriginalVideoLinkCustomized())); };
 const updateIdmGroupBorder = () => { if (idmGroup) idmGroup.classList.toggle('pk-inner-active', !!(selectedIdmExportMode !== CONF.idmExportMode || selectedIdmUrlExportType !== CONF.idmUrlExportType || (idmExePath && idmExePath.value.trim()) || (idmBatRoot && idmBatRoot.value.trim()) || isDownloaderKeepStructureCustomized() || isDownloaderPreferOriginalVideoLinkCustomized())); };
 let ariaTimer = null;
 let gopeedTimer = null;
@@ -73228,7 +76584,7 @@ return;
 }
 
 try {
-await testAbdmConnection(testUrl, 3000);
+await testAbdmConnection(testUrl, 3000, abdmToken.value.trim());
 abdmDot.className = 'pk-aria-dot ok';
 abdmTxt.textContent = L.str_connected;
 abdmBox.onclick = null;
@@ -73328,6 +76684,7 @@ updateAbdmGroupBorder();
 debouncedAbdmTest();
 };
 }
+if (abdmToken) abdmToken.oninput = debouncedAbdmTest;
 if (abdmDir) {
 abdmDir.oninput = (e) => {
 e.target.value = normalizeAbdmDownloadDir(e.target.value);
@@ -73580,6 +76937,7 @@ bindConfigLiveInputLimits(m, [
 ['#set_gopeed_token', 'pk_gopeed_token'],
 ['#set_gopeed_dir', 'pk_gopeed_dir'],
 ['#set_abdm_url', 'pk_abdm_url'],
+['#set_abdm_token', 'pk_abdm_token'],
 ['#set_abdm_dir', 'pk_abdm_dir'],
 ['#set_idm_exe_path', 'pk_idm_exe_path'],
 ['#set_idm_bat_root', 'pk_idm_bat_root']
@@ -74104,7 +77462,7 @@ const exportPrefixKeys = [
 'pk_duration_'
 ];
 
-const alwaysExportKeys = new Set(['pk_downloader_type', 'pk_downloader_prefer_original_video_link', 'pk_idm_export_mode', 'pk_idm_url_export_type', 'pk_idm_exe_path', 'pk_idm_bat_root', 'pk_idm_bat_keep_structure', 'pk_gopeed_url', 'pk_gopeed_token', 'pk_gopeed_dir', 'pk_gopeed_keep_structure', 'pk_abdm_url', 'pk_abdm_dir', 'pk_potplayer_custom_path']);
+const alwaysExportKeys = new Set(['pk_downloader_type', 'pk_downloader_prefer_original_video_link', 'pk_idm_export_mode', 'pk_idm_url_export_type', 'pk_idm_exe_path', 'pk_idm_bat_root', 'pk_idm_bat_keep_structure', 'pk_gopeed_url', 'pk_gopeed_token', 'pk_gopeed_dir', 'pk_gopeed_keep_structure', 'pk_abdm_url', 'pk_abdm_token', 'pk_abdm_dir', 'pk_potplayer_custom_path']);
 const isWhitelistedExportKey = (k) => !isCapacityProbeStorageKey(k) && (exportExactKeys.has(k) || exportPrefixKeys.some(prefix => k.startsWith(prefix)));
 
 const readStoredValue = (k) => {
@@ -74124,7 +77482,7 @@ const getCatWeight = (k) => {
 if (k.startsWith('pk_archive_pwd_') || k === 'pk_pwd_vault' || k === 'pk_pwd_try_count' || k === 'pk_share_limits') return 3;
 if (k.startsWith('pk_duration_')) return 4;
 
-const ruleKeys = ['pk_blacklist', 'pk_blacklist_folders', 'pk_downloader_type', 'pk_downloader_prefer_original_video_link', 'pk_idm_export_mode', 'pk_idm_url_export_type', 'pk_idm_exe_path', 'pk_idm_bat_root', 'pk_idm_bat_keep_structure', 'pk_idm_bat_add_queue', 'pk_idm_bat_start_queue', 'pk_aria2_url', 'pk_aria2_token', 'pk_aria2_dir', 'pk_aria2_keep_structure', 'pk_gopeed_url', 'pk_gopeed_token', 'pk_gopeed_dir', 'pk_gopeed_keep_structure', 'pk_abdm_url', 'pk_abdm_dir', 'pk_download_accel_enable', 'pk_download_accel_domain', 'pk_download_accel_mode', 'pk_download_accel_query_param', 'pk_download_accel_apply_browser', 'pk_download_accel_apply_downloader', 'pk_download_accel_apply_potplayer', 'pk_download_accel_apply_vlc', 'pk_download_accel_apply_m3u', 'pk_dl_filter_ext', 'pk_dl_filter_name', 'pk_dl_filter_size_min', 'pk_dl_filter_size_max', 'pk_dl_filter_size_unit', 'pk_search_engine', 'pk_search_share_phrase_prompt', 'pk_search_history', 'pk_expired_shares', 'pk_share_limits', 'pk_share_update_times', 'pk_bn_find_hist', 'pk_bn_rep_hist', 'pk_dup_strictness', 'pk_skip_bl_on_del', 'pk_clipboard_magnet_focus', 'pk_potplayer_custom_path'];
+const ruleKeys = ['pk_blacklist', 'pk_blacklist_folders', 'pk_downloader_type', 'pk_downloader_prefer_original_video_link', 'pk_idm_export_mode', 'pk_idm_url_export_type', 'pk_idm_exe_path', 'pk_idm_bat_root', 'pk_idm_bat_keep_structure', 'pk_idm_bat_add_queue', 'pk_idm_bat_start_queue', 'pk_aria2_url', 'pk_aria2_token', 'pk_aria2_dir', 'pk_aria2_keep_structure', 'pk_gopeed_url', 'pk_gopeed_token', 'pk_gopeed_dir', 'pk_gopeed_keep_structure', 'pk_abdm_url', 'pk_abdm_token', 'pk_abdm_dir', 'pk_download_accel_enable', 'pk_download_accel_domain', 'pk_download_accel_mode', 'pk_download_accel_query_param', 'pk_download_accel_apply_browser', 'pk_download_accel_apply_downloader', 'pk_download_accel_apply_potplayer', 'pk_download_accel_apply_vlc', 'pk_download_accel_apply_m3u', 'pk_dl_filter_ext', 'pk_dl_filter_name', 'pk_dl_filter_size_min', 'pk_dl_filter_size_max', 'pk_dl_filter_size_unit', 'pk_search_engine', 'pk_search_share_phrase_prompt', 'pk_search_history', 'pk_expired_shares', 'pk_share_limits', 'pk_share_update_times', 'pk_bn_find_hist', 'pk_bn_rep_hist', 'pk_dup_strictness', 'pk_skip_bl_on_del', 'pk_clipboard_magnet_focus', 'pk_potplayer_custom_path'];
 if (ruleKeys.includes(k) || k.startsWith('pk_scan_last_') || k.startsWith('pk_analyze_last_')) return 2;
 
 return 1;
@@ -74154,6 +77512,7 @@ else if (k === 'pk_gopeed_token') v = '';
 else if (k === 'pk_gopeed_dir') v = normalizeGopeedDownloadDir(CONF.gopeedDownloadDir);
 else if (k === 'pk_gopeed_keep_structure') v = CONF.aria2KeepFolderStructure;
 else if (k === 'pk_abdm_url') v = normalizeAbdmApiUrl(CONF.abdmApiUrl);
+else if (k === 'pk_abdm_token') v = '';
 else if (k === 'pk_abdm_dir') v = normalizeAbdmDownloadDir(CONF.abdmDownloadDir);
 }
 v = normalizeConfigValue(k, v, 'localWrite');
@@ -74560,6 +77919,7 @@ const newGopeedDir = normalizeGopeedDownloadDir(m.querySelector('#set_gopeed_dir
 const newGopeedKeepStructure = newAriaKeepStructure;
 const rawAbdmUrl = m.querySelector('#set_abdm_url').value.trim();
 const newAbdmUrl = rawAbdmUrl ? normalizeAbdmApiUrl(rawAbdmUrl) : '';
+const newAbdmToken = m.querySelector('#set_abdm_token').value.trim();
 const newAbdmDir = normalizeAbdmDownloadDir(m.querySelector('#set_abdm_dir').value);
 const newIdmExportMode = normalizeIdmExportMode(selectedIdmExportMode);
 const newIdmUrlExportType = normalizeIdmUrlExportType(selectedIdmUrlExportType);
@@ -74600,8 +77960,8 @@ const storedDownloaderTypeRaw = String(gmGet('pk_downloader_type', CONF.download
 const oldDownloaderType = normalizeDownloaderType(storedDownloaderTypeRaw);
 const downloaderTypeNeedsNormalize = !isMobileDownloaderConfig && storedDownloaderTypeRaw && storedDownloaderTypeRaw !== oldDownloaderType;
 const oldKeepStructure = getDownloaderKeepStructurePref();
-const oldSig = JSON.stringify([curLang, oldTurbo, oldDownloaderType, gmGet('pk_aria2_url', ''), gmGet('pk_aria2_token', ''), normalizeAriaDownloadDir(gmGet('pk_aria2_dir', CONF.aria2DownloadDir)), oldKeepStructure, curGopeedUrl, gmGet('pk_gopeed_token', ''), normalizeGopeedDownloadDir(gmGet('pk_gopeed_dir', CONF.gopeedDownloadDir)), oldKeepStructure, curAbdmUrl, normalizeAbdmDownloadDir(gmGet('pk_abdm_dir', CONF.abdmDownloadDir)), oldKeepStructure, getBoolPref('pk_downloader_prefer_original_video_link', CONF.downloaderPreferOriginalVideoLink), getBoolPref('pk_download_accel_enable', CONF.downloadAccelEnable), oldDownloadAccelDomainForSig, oldDownloadAccelModeForSig, normalizeDownloadAccelQueryParam(gmGet('pk_download_accel_query_param', CONF.downloadAccelQueryParam)), getBoolPref('pk_download_accel_apply_browser', CONF.downloadAccelApplyBrowser), getBoolPref('pk_download_accel_apply_downloader', CONF.downloadAccelApplyDownloader), curDownloadAccelApplyExternal, getBoolPref('pk_download_accel_apply_m3u', CONF.downloadAccelApplyM3U), gmGet('pk_blur_scope', gmGet('pk_blur_thumb', false) ? 'list' : 'off'), gmGet('pk_hide_button_text', false), curThemeFollowSystem, curConfigCloudAutoSync, gmGet('pk_keep_pos', true), gmGet('pk_skip_bl_on_del', true), officialMagnetFilterMode, gmGet('pk_magnet_auto_filter_recorded', false), gmGet(PK_MAGNET_COMPANION_TIP_KEY, false) === true, curSearchSharePhrasePrompt, gmGet('pk_clipboard_magnet_focus', true), gmGet('pk_comic_mode', true), gmGet('pk_sort_independent', false) ? 'indep' : 'global', gmGet('pk_view_independent', false) ? 'indep' : 'global', curEngine, curDefaultOpenPlayer, curDefaultVideoQuality, curVideoLoadProgressCache, curVisualMediaContinuousBrowse, gmGet('pk_dl_filter_ext', ''), gmGet('pk_dl_filter_size_min', ''), gmGet('pk_dl_filter_size_max', ''), gmGet('pk_dl_filter_size_unit', 'MB'), gmGet('pk_dl_filter_name', '')]);
-const newSig = JSON.stringify([selectedLang, newTurbo, newDownloaderType, newUrl, newToken, newAriaDir, newAriaKeepStructure, newGopeedUrl, newGopeedToken, newGopeedDir, newAriaKeepStructure, newAbdmUrl, newAbdmDir, newAriaKeepStructure, newDownloaderPreferOriginalVideoLink, newDownloadAccelEnable, newDownloadAccelDomain, newDownloadAccelMode, newDownloadAccelQueryParam, newDownloadAccelApplyBrowser, newDownloadAccelApplyDownloader, newDownloadAccelApplyExternal, newDownloadAccelApplyM3U, newBlurScope, newHideButtonText, newThemeFollowSystem, newConfigCloudAutoSync, newKeepPos, newSkipBl, newOfficialMagnetFilterMode, newMagnetAutoFilterRecorded, newMagnetCompanionTipDismissed, newSearchSharePhrasePrompt, newClipboardMagnetFocus, newComicMode, sortPref, viewPref, selectedEngine, normalizeDefaultOpenPlayerForEnvironment(selectedDefaultOpenPlayer, isMobileExternalPlayerConfig), normalizeDefaultVideoQuality(selectedDefaultVideoQuality), !!m.querySelector('#set_video_load_progress_cache').checked, !!m.querySelector('#set_visual_media_continuous_browse').checked, m.querySelector('#set_dl_filter_ext').value.trim(), m.querySelector('#set_dl_filter_size_min').value.trim(), m.querySelector('#set_dl_filter_size_max').value.trim(), m.querySelector('#cs_set_dl_size_unit .pk-select-item.act') ? m.querySelector('#cs_set_dl_size_unit .pk-select-item.act').dataset.val : 'MB', m.querySelector('#set_dl_filter_name').value.trim()]);
+const oldSig = JSON.stringify([curLang, oldTurbo, oldDownloaderType, gmGet('pk_aria2_url', ''), gmGet('pk_aria2_token', ''), normalizeAriaDownloadDir(gmGet('pk_aria2_dir', CONF.aria2DownloadDir)), oldKeepStructure, curGopeedUrl, gmGet('pk_gopeed_token', ''), normalizeGopeedDownloadDir(gmGet('pk_gopeed_dir', CONF.gopeedDownloadDir)), oldKeepStructure, curAbdmUrl, curAbdmToken, normalizeAbdmDownloadDir(gmGet('pk_abdm_dir', CONF.abdmDownloadDir)), oldKeepStructure, getBoolPref('pk_downloader_prefer_original_video_link', CONF.downloaderPreferOriginalVideoLink), getBoolPref('pk_download_accel_enable', CONF.downloadAccelEnable), oldDownloadAccelDomainForSig, oldDownloadAccelModeForSig, normalizeDownloadAccelQueryParam(gmGet('pk_download_accel_query_param', CONF.downloadAccelQueryParam)), getBoolPref('pk_download_accel_apply_browser', CONF.downloadAccelApplyBrowser), getBoolPref('pk_download_accel_apply_downloader', CONF.downloadAccelApplyDownloader), curDownloadAccelApplyExternal, getBoolPref('pk_download_accel_apply_m3u', CONF.downloadAccelApplyM3U), gmGet('pk_blur_scope', gmGet('pk_blur_thumb', false) ? 'list' : 'off'), gmGet('pk_hide_button_text', false), curThemeFollowSystem, curConfigCloudAutoSync, gmGet('pk_keep_pos', true), gmGet('pk_skip_bl_on_del', true), officialMagnetFilterMode, gmGet('pk_magnet_auto_filter_recorded', false), gmGet(PK_MAGNET_COMPANION_TIP_KEY, false) === true, curSearchSharePhrasePrompt, gmGet('pk_clipboard_magnet_focus', true), gmGet('pk_comic_mode', true), gmGet('pk_sort_independent', false) ? 'indep' : 'global', gmGet('pk_view_independent', false) ? 'indep' : 'global', curEngine, curDefaultOpenPlayer, curDefaultVideoQuality, curVideoLoadProgressCache, curVisualMediaContinuousBrowse, gmGet('pk_dl_filter_ext', ''), gmGet('pk_dl_filter_size_min', ''), gmGet('pk_dl_filter_size_max', ''), gmGet('pk_dl_filter_size_unit', 'MB'), gmGet('pk_dl_filter_name', '')]);
+const newSig = JSON.stringify([selectedLang, newTurbo, newDownloaderType, newUrl, newToken, newAriaDir, newAriaKeepStructure, newGopeedUrl, newGopeedToken, newGopeedDir, newAriaKeepStructure, newAbdmUrl, newAbdmToken, newAbdmDir, newAriaKeepStructure, newDownloaderPreferOriginalVideoLink, newDownloadAccelEnable, newDownloadAccelDomain, newDownloadAccelMode, newDownloadAccelQueryParam, newDownloadAccelApplyBrowser, newDownloadAccelApplyDownloader, newDownloadAccelApplyExternal, newDownloadAccelApplyM3U, newBlurScope, newHideButtonText, newThemeFollowSystem, newConfigCloudAutoSync, newKeepPos, newSkipBl, newOfficialMagnetFilterMode, newMagnetAutoFilterRecorded, newMagnetCompanionTipDismissed, newSearchSharePhrasePrompt, newClipboardMagnetFocus, newComicMode, sortPref, viewPref, selectedEngine, normalizeDefaultOpenPlayerForEnvironment(selectedDefaultOpenPlayer, isMobileExternalPlayerConfig), normalizeDefaultVideoQuality(selectedDefaultVideoQuality), !!m.querySelector('#set_video_load_progress_cache').checked, !!m.querySelector('#set_visual_media_continuous_browse').checked, m.querySelector('#set_dl_filter_ext').value.trim(), m.querySelector('#set_dl_filter_size_min').value.trim(), m.querySelector('#set_dl_filter_size_max').value.trim(), m.querySelector('#cs_set_dl_size_unit .pk-select-item.act') ? m.querySelector('#cs_set_dl_size_unit .pk-select-item.act').dataset.val : 'MB', m.querySelector('#set_dl_filter_name').value.trim()]);
 const oldIdmSig = JSON.stringify([normalizeIdmExportMode(gmGet('pk_idm_export_mode', CONF.idmExportMode)), normalizeIdmUrlExportType(gmGet('pk_idm_url_export_type', CONF.idmUrlExportType)), normalizeIdmExePath(gmGet('pk_idm_exe_path', CONF.idmExePath)), normalizeIdmBatDownloadRoot(gmGet('pk_idm_bat_root', CONF.idmBatDownloadRoot)), oldKeepStructure]);
 const newIdmSig = JSON.stringify([newIdmExportMode, newIdmUrlExportType, newIdmExePath, newIdmBatRoot, newAriaKeepStructure]);
 const hasSettingsChanged = oldSig !== newSig || oldIdmSig !== newIdmSig || downloaderTypeNeedsNormalize || officialMagnetFilterDirty;
@@ -74626,6 +77986,7 @@ gmSet('pk_hide_button_text', newHideButtonText);
 gmSet('pk_theme_follow_system', newThemeFollowSystem);
 if (newThemeFollowSystem) syncThemeToSystem();
 gmSet('pk_cfg_auto_sync_enabled', newConfigCloudAutoSync);
+configCloudEditTrackingActive = newConfigCloudAutoSync;
 if (newConfigCloudAutoSync) {
 startConfigCloudAutoSync();
 scheduleConfigCloudAutoUpload(1500);
@@ -74657,7 +78018,7 @@ const isViewIndep = (viewPref === 'indep');
 gmSet('pk_view_independent', isViewIndep);
 persistViewPreference();
 
-await gmSetAsync('pk_lang', selectedLang);
+if (curLang !== selectedLang) await gmSetAsync('pk_lang', selectedLang);
 gmSet('pk_search_engine', selectedEngine);
 if (isMobileExternalPlayerConfig) {
 gmSet('pk_mobile_default_open_player', normalizeMobileDefaultOpenPlayer(selectedDefaultOpenPlayer));
@@ -74707,6 +78068,7 @@ gmSet('pk_aria2_keep_structure', newAriaKeepStructure);
 gmSet('pk_gopeed_dir', newGopeedDir);
 gmSet('pk_gopeed_keep_structure', newGopeedKeepStructure);
 gmSet('pk_abdm_url', newAbdmUrl);
+gmSet('pk_abdm_token', newAbdmToken);
 gmSet('pk_abdm_dir', newAbdmDir);
 gmSet('pk_idm_export_mode', newIdmExportMode);
 gmSet('pk_idm_url_export_type', newIdmUrlExportType);
@@ -74759,7 +78121,15 @@ return;
 }
 }
 
+try {
 await applyChangesAndClose();
+} catch (e) {
+console.warn('[Settings] Save failed:', e);
+saveBtn.dataset.pkSaving = '0';
+saveBtn.disabled = false;
+saveBtn.textContent = L.btn_save;
+showToast(e && e.message ? `${L.btn_save}: ${e.message}` : L.msg_settings_save_failed_retry, 'error');
+}
 return;
 };
 };
@@ -75062,7 +78432,7 @@ if (cachedProp.isDone) clearInterval(timer);
 
 const btnLocate = ctx.querySelector('#ctx-locate');
 if (btnLocate) {
-btnLocate.onclick = async () => {
+const onLocate = async () => {
 const id = S.mobileLocateTargetId || getContextMenuTargetIds()[0];
 ctx.style.display = 'none';
 S.mobileLocateTargetId = '';
@@ -75071,9 +78441,20 @@ if (!id) return;
 let item = S.itemMap.get(id);
 if (!item) return;
 
+if (S.shareParseMode && S.shareParseInsightMode && item._isShareInsightItem && item.kind !== 'drive#folder') {
+const path = Array.isArray(item._sharePath) && item._sharePath.length ? S.cloneShareParsePath(item._sharePath) : buildShareParseRootPath();
+const folder = path[path.length - 1];
+const parentId = String(item._shareParentId || item.parent_id || (folder && folder.id) || '');
+S.shareParseLocateTarget = { id: String(item.id), parentId };
+const loaded = await loadShareParseFolder(folder && !folder._shareRoot ? { id: parentId, name: folder.name || '', _sharePath: path } : null, { append: false });
+if (!loaded && S.shareParseLocateTarget && S.shareParseLocateTarget.id === String(item.id)) S.shareParseLocateTarget = null;
+return;
+}
+
 setLoad(true);
 updateLoadTxt(L.str_loc_tracing);
 
+let locateSyncStarted = false;
 try {
 if (item.kind === 'drive#task' || S.recentMode || S.uploadMode) {
 const lookupId = (item.kind === 'drive#task' || S.uploadMode) ? item.file_id : item.id;
@@ -75268,6 +78649,7 @@ const locateTargetViewMode = (typeof resolvePreferredViewMode === 'function')
 : (gmGet('pk_file_view_mode', 'grid') === 'list' ? 'list' : 'grid');
 const shouldHoldLocateViewSync = needsRestoreGlobalCheck && (locateTargetViewMode === 'grid' || locatingFromTaskMode);
 if (shouldHoldLocateViewSync) {
+locateSyncStarted = true;
 S._folderViewSyncHold = true;
 S._locateViewSyncPending = true;
 beginFolderViewSync();
@@ -75313,6 +78695,7 @@ requestAnimationFrame(() => {
         const hd = UI.win && UI.win.querySelector('.pk-grid-hd');
         if (hd) hd.style.visibility = '';
 
+        if (UI.win) UI.win.classList.remove('pk-folder-view-syncing');
         S._folderViewSyncing = false;
     });
 });
@@ -75413,8 +78796,20 @@ else stopTracking();
 }, 200);
 
 } catch (e) {
-console.error(e);
+ if (!isFolderMergeWriteLockError(e)) console.error(e);
 showAlert(`${L.str_error}: ${formatCloudErrorMessage(e)}`);
+if (locateSyncStarted) {
+S._folderViewSyncHold = false;
+S._locateViewSyncPending = false;
+S._folderViewSyncing = false;
+if (UI.win) UI.win.classList.remove('pk-folder-view-syncing');
+if (UI.vp) {
+UI.vp.style.visibility = '';
+UI.vp.style.pointerEvents = '';
+}
+const hd = UI.win && UI.win.querySelector('.pk-grid-hd');
+if (hd) hd.style.visibility = '';
+}
 if (UI.vp) UI.vp.style.opacity = '1';
 } finally {
 setLoad(false);
@@ -75425,6 +78820,9 @@ UI.vp.style.opacity = '1';
 }, 100);
 }
 };
+btnLocate.onclick = onLocate;
+const btnShareLocate = ctx.querySelector('#ctx-share-parse-locate');
+if (btnShareLocate) btnShareLocate.onclick = onLocate;
 }
 
 ctx.querySelector('#ctx-ext-play').onclick = () => {
@@ -75574,6 +78972,7 @@ const chunkSet = new Set(chunk.map(id => String(id || '')));
 
 starTask.update(`${starProgressText} ${Math.min(i + BATCH_SIZE, total)} / ${total}`);
 
+    await assertFolderMergeWriteAllowed(chunk);
 const res = await fetch(url, {
 method: 'POST', headers: headers,
 body: JSON.stringify({ "ids": chunk })
@@ -76244,6 +79643,7 @@ const gcid = detail.gcid || detail.hash || detail.md5_checksum || "";
 const pickedFiles = Array.isArray(archiveFiles) ? archiveFiles.filter(Boolean).map(f => Object.assign({}, f, { checked: true })) : [];
 const payload = { file_id: file.id, files: pickedFiles, password: password || "", default_parent: true, gcid: gcid };
 
+await assertFolderMergeWriteAllowed([file.parent_id || file.id]);
 const res = await fetch(`https://api-drive.mypikpak.com/decompress/v1/decompress`, {
 method: 'POST', headers: getHeaders(), body: JSON.stringify(payload)
 });
@@ -80472,6 +83872,7 @@ migrationTargetId = resolveCloudTargetFolderId('', true, '');
 const migrationBaseline = migrationTargetId ? getRealFolderCacheSignature(migrationTargetId) : '';
 migrationRestoreMutation = beginFolderMutation([migrationTargetId || ''], 'migration_restore');
 
+await assertFolderMergeWriteAllowed([migrationTargetId || 'root']);
 const saveRes = await fetch(`https://api-drive.mypikpak.com/drive/v1/share/restore`, {
 method: 'POST',
 headers: getHeaders(),
@@ -80882,6 +84283,8 @@ folders: Number(progress.folders || 0),
 files: Number(progress.files || 0),
 currentConcurrency: Number(progress.currentConcurrency || 0),
 cacheHits: Number(progress.cacheHits || 0),
+discoveredFolders: Number(progress.discoveredFolders || 0),
+pagesRead: Number(progress.pagesRead || 0),
 retries: Number(progress.retries || 0),
 isRetrying: progress.isRetrying === true,
 failedFolders: Math.max(Number(progress.failedFolders || 0), run.failed.size),
@@ -81268,6 +84671,12 @@ globalParentIndex.set(f.id, { id: pId, name: pName });
 }
 };
 
+const durationProbeAudioExtensions = new Set(['mp3','wav','flac','aac','m4a','ogg','opus','ape','wma','amr','m4b','alac','aiff','aif','mid','midi','ra','dts','ac3','dsf','dff']);
+const durationProbeVideoExtensions = new Set(['mp4','mkv','avi','mov','wmv','flv','webm','ts','m4v','3gp']);
+const getDurationProbeExtension = item => String(item?.name || '').toLowerCase().match(/\.([^.\/\\]+)$/)?.[1] || '';
+const isDurationProbeAudioItem = item => !!item && !item.isHeader && item.kind !== 'drive#folder' && (String(item.mime_type || '').toLowerCase().startsWith('audio/') || durationProbeAudioExtensions.has(getDurationProbeExtension(item)));
+const isDurationProbeVideoItem = item => !!item && !item.isHeader && item.kind !== 'drive#folder' && !isDurationProbeAudioItem(item) && (String(item.mime_type || '').toLowerCase().startsWith('video/') || durationProbeVideoExtensions.has(getDurationProbeExtension(item)));
+
 const DurationProber = (() => {
 let queue = [];
 let queuedIds = new Set();
@@ -81278,7 +84687,8 @@ let probeAudio = null;
 let loopTimer = null;
 let runToken = 0;
 let activeId = '';
-
+const retryAttempts = new Map();
+const retryTimers = new Map();
 const parseDuration = (value) => {
 const n = Number(value || 0);
 return Number.isFinite(n) && n > 0 ? Math.round(n) : 0;
@@ -81288,19 +84698,83 @@ const getProbeId = (item) => String((item && item.id) || '');
 
 const getKnownDuration = (item) => {
 const id = getProbeId(item);
+const state = pkState;
 return parseDuration((item && item.params && item.params.duration) || 0) ||
-parseDuration(id && S.durationMap && S.durationMap.get(id)) ||
+parseDuration(id && state && state.durationMap && state.durationMap.get(id)) ||
 parseDuration(id && gmGet('pk_duration_' + id, 0));
 };
 
-const isProbeAudio = (item) => typeof isAudioLikeItem === 'function' && isAudioLikeItem(item);
-const isProbeVideo = (item) => typeof isVideoLikeItem === 'function' && isVideoLikeItem(item);
+const getProbeAccount = () => {
+try {
+for (let i = 0; i < localStorage.length; i++) {
+const key = localStorage.key(i);
+if (!key || !key.startsWith('credentials')) continue;
+const value = JSON.parse(localStorage.getItem(key) || '{}');
+if (value && value.access_token && value.sub) return String(value.sub);
+}
+} catch (e) {}
+return '';
+};
+const getProbeFingerprint = item => JSON.stringify([
+String(item && item.size != null ? item.size : ''),
+String(item && (item.hash || item.gcid || item.md5_checksum) || ''),
+String(item && item.modified_time || '')
+]);
+const getProbeRecord = (prefix, item) => {
+const id = getProbeId(item);
+const account = getProbeAccount();
+if (!id || !account) return null;
+let record;
+try { record = JSON.parse(gmGet(prefix + id, '') || 'null'); } catch (e) { return null; }
+if (!record || record.v !== 1 || record.account !== account || record.fingerprint !== getProbeFingerprint(item) || !(Number(record.until) > Date.now())) return null;
+return record;
+};
+const getPersistentProbeSkip = item => {
+if (getKnownDuration(item) > 0) return null;
+const cloud = getProbeRecord('pk_duration_probe_skip_', item);
+if (cloud) return cloud;
+const local = getProbeRecord('pk_duration_probe_local_', item);
+if (local && (local.count >= 2 || local.reason === 'media_error_4' && local.count >= 1)) {
+if (local.reason === 'media_error_4') gmSet('pk_duration_probe_skip_' + getProbeId(item), JSON.stringify(local));
+return local;
+}
+return getProbeRecord('pk_duration_probe_cooldown_', item);
+};
+const clearProbeRecords = id => {
+if (!id) return;
+removeStoredConfigKey('pk_duration_probe_skip_' + id);
+removeStoredConfigKey('pk_duration_probe_local_' + id);
+removeStoredConfigKey('pk_duration_probe_cooldown_' + id);
+};
+const recordProbeFailure = (item, reason) => {
+const id = getProbeId(item);
+const account = getProbeAccount();
+const longLived = ['not_m3u8_playlist', 'playlist_too_large'].includes(reason);
+const transient = ['request_error', 'missing_url', 'metadata_timeout', 'playlist_incomplete'].includes(reason) || /abort|timeout|fetch|network|^playlist_http_5/i.test(reason);
+if (id && account && transient) {
+const record = { v: 1, account, fingerprint: getProbeFingerprint(item), reason, count: 0, until: Date.now() + 15 * 60000 };
+gmSet('pk_duration_probe_cooldown_' + id, JSON.stringify(record));
+return;
+}
+if (!id || !account || !longLived && reason !== 'media_error_4') return;
+const key = 'pk_duration_probe_local_' + id;
+const previous = getProbeRecord('pk_duration_probe_local_', item);
+const count = previous && previous.reason === reason ? Math.min(2, Number(previous.count || 0) + 1) : 1;
+const record = { v: 1, account, fingerprint: getProbeFingerprint(item), reason, count, until: Date.now() + (longLived ? 30 : 7) * 86400000 };
+gmSet(key, JSON.stringify(record));
+if (count >= (reason === 'media_error_4' ? 1 : 2)) {
+gmSet('pk_duration_probe_skip_' + id, JSON.stringify(record));
+}
+};
+
+const isProbeAudio = (item) => isDurationProbeAudioItem(item);
+const isProbeVideo = (item) => isDurationProbeVideoItem(item);
 const isProbeMedia = (item) => isProbeAudio(item) || isProbeVideo(item);
 
 const shouldProbe = (item, isBackground = false) => {
 const id = getProbeId(item);
 if (!item || !id || item._pkSkipDurationProbe || item.isHeader || item.kind === 'drive#folder') return false;
-if (isBackground || failedDurationProbeSet.has(id) || getKnownDuration(item) > 0) return false;
+if (isBackground || failedDurationProbeSet.has(id) || getKnownDuration(item) > 0 || getPersistentProbeSkip(item)) return false;
 return isProbeMedia(item);
 };
 
@@ -81336,6 +84810,22 @@ const id = getProbeId(item);
 if (id) failedDurationProbeSet.add(id);
 };
 
+const scheduleRetry = (item, token) => {
+const id = getProbeId(item);
+const attempt = retryAttempts.get(id) || 0;
+if (!id || token !== runToken || attempt >= 1 || getKnownDuration(item) > 0) return false;
+retryAttempts.set(id, attempt + 1);
+const timer = setTimeout(() => {
+retryTimers.delete(id);
+if (token !== runToken || !shouldProbe(item, false) || queuedIds.has(id) || activeId === id) return;
+queue.unshift(item);
+queuedIds.add(id);
+if (!isRunning && !document.hidden) { isRunning = true; startNext(); }
+}, 5000);
+retryTimers.set(id, timer);
+return true;
+};
+
 const syncDurationToItem = (target, id, dur) => {
 if (!target || target.id !== id) return;
 if (!target.params) target.params = {};
@@ -81344,13 +84834,11 @@ target.params.duration = dur;
 
 const syncDurationEverywhere = (id, dur) => {
 if (!id || !(dur > 0)) return;
-if (S.durationMap) S.durationMap.set(id, dur);
-if (S.itemMap && S.itemMap.get(id)) syncDurationToItem(S.itemMap.get(id), id, dur);
-[S.items, S.display].forEach(list => Array.isArray(list) && list.forEach(i => syncDurationToItem(i, id, dur)));
-if (typeof pkState !== 'undefined' && pkState) {
-if (pkState.itemMap && pkState.itemMap.get(id)) syncDurationToItem(pkState.itemMap.get(id), id, dur);
-[pkState.items, pkState.display].forEach(list => Array.isArray(list) && list.forEach(i => syncDurationToItem(i, id, dur)));
-}
+const state = pkState;
+if (!state) return;
+if (state.durationMap) state.durationMap.set(id, dur);
+if (state.itemMap && state.itemMap.get(id)) syncDurationToItem(state.itemMap.get(id), id, dur);
+[state.items, state.display].forEach(list => Array.isArray(list) && list.forEach(i => syncDurationToItem(i, id, dur)));
 };
 
 const notifyDurationSaved = (id, dur) => {
@@ -81359,8 +84847,73 @@ document.dispatchEvent(new CustomEvent('pk-duration-saved', { detail: { id, dura
 } catch (e) {}
 };
 
+const readPlaylistText = async (url) => {
+const maxBytes = 1048576;
+const controller = new AbortController();
+const timeout = setTimeout(() => controller.abort(), 15000);
+try {
+const response = await fetch(url, { headers: { Range: `bytes=0-${maxBytes - 1}` }, signal: controller.signal });
+if (!response.ok) throw new Error(`playlist_http_${response.status}`);
+const contentLength = Number(response.headers.get('Content-Length') || 0);
+if (contentLength > maxBytes) throw new Error('playlist_too_large');
+const contentRange = response.headers.get('Content-Range') || '';
+const rangeMatch = contentRange.match(/^bytes\s+(\d+)-(\d+)\/(\d+|\*)$/i);
+const totalLength = Number(rangeMatch && rangeMatch[3] !== '*' ? rangeMatch[3] : 0);
+if (totalLength > maxBytes) throw new Error('playlist_too_large');
+if (response.status === 206 && rangeMatch && Number(rangeMatch[1]) !== 0) throw new Error('playlist_incomplete');
+const isIncomplete = bytes => response.status === 206 && (rangeMatch
+? Number(rangeMatch[2]) + 1 !== bytes || totalLength !== bytes
+: bytes >= maxBytes);
+if (!response.body || !response.body.getReader) {
+const text = await response.text();
+const bytes = new TextEncoder().encode(text).byteLength;
+if (bytes > maxBytes) throw new Error('playlist_too_large');
+if (isIncomplete(bytes)) throw new Error('playlist_incomplete');
+if (!/^\s*#EXTM3U\b/i.test(text)) throw new Error('not_m3u8_playlist');
+return text;
+}
+const reader = response.body.getReader();
+const decoder = new TextDecoder();
+let text = '';
+let bytes = 0;
+while (true) {
+const chunk = await reader.read();
+if (chunk.done) break;
+bytes += chunk.value.byteLength;
+if (bytes > maxBytes) { await reader.cancel(); throw new Error('playlist_too_large'); }
+text += decoder.decode(chunk.value, { stream: true });
+}
+if (isIncomplete(bytes)) throw new Error('playlist_incomplete');
+if (!/^\s*#EXTM3U\b/i.test(text)) throw new Error('not_m3u8_playlist');
+return text + decoder.decode();
+} finally {
+clearTimeout(timeout);
+controller.abort();
+}
+};
+
+const getPlaylistDuration = async (url) => {
+const origin = new URL(url).origin;
+let nextUrl = url;
+for (let depth = 0; depth < 3; depth++) {
+const text = await readPlaylistText(nextUrl);
+let total = 0;
+for (const match of text.matchAll(/^#EXTINF:\s*([\d.]+)/gim)) total += Number(match[1]) || 0;
+if (total > 0) return Math.round(total);
+const lines = text.split(/\r?\n/);
+const variantIndex = lines.findIndex(line => /^\s*#EXT-X-STREAM-INF\s*:/i.test(line));
+if (variantIndex < 0) throw new Error('playlist_no_duration');
+const variant = lines.slice(variantIndex + 1).find(line => line.trim() && !line.trim().startsWith('#'));
+if (!variant) throw new Error('playlist_missing_variant');
+nextUrl = new URL(variant.trim(), nextUrl).href;
+if (new URL(nextUrl).origin !== origin) throw new Error('playlist_cross_origin_variant');
+}
+throw new Error('playlist_too_deep');
+};
+
 const startNext = async () => {
 if (!isRunning || queue.length === 0) { isRunning = false; return; }
+if (document.hidden) { isRunning = false; return; }
 
 const currentToken = runToken;
 
@@ -81386,7 +84939,7 @@ let watchdog = null;
 let cleaned = false;
 const currentMedia = probeEl;
 
-const cleanup = (failed = false) => {
+const cleanup = (failed = false, reason = '', retryable = false) => {
 if (cleaned) return;
 cleaned = true;
 if (watchdog) clearTimeout(watchdog);
@@ -81395,11 +84948,22 @@ currentMedia.removeEventListener('loadedmetadata', onLoaded);
 currentMedia.removeEventListener('error', onError);
 clearProbeElement(currentMedia);
 }
-if (failed) markFailed(item);
-activeId = '';
+if (failed && currentToken === runToken && !(retryable && scheduleRetry(item, currentToken))) {
+markFailed(item);
+recordProbeFailure(item, reason);
+}
+if (currentToken === runToken && activeId === itemId) activeId = '';
 if (isRunning && currentToken === runToken) {
 loopTimer = setTimeout(startNext, 1500);
 }
+};
+
+const pauseForVisibility = () => {
+if (cleaned || currentToken !== runToken) return;
+queue.unshift(item);
+if (itemId) queuedIds.add(itemId);
+isRunning = false;
+cleanup();
 };
 
 const saveAndNotify = (targetItem, dur) => {
@@ -81409,8 +84973,10 @@ const seconds = parseDuration(dur);
 if (!id || !(seconds > 0)) return;
 
 gmSet('pk_duration_' + id, seconds);
+clearProbeRecords(id);
 syncDurationEverywhere(id, seconds);
 notifyDurationSaved(id, seconds);
+retryAttempts.delete(id);
 
 if (typeof pkState !== 'undefined' && pkState) {
 if (pkState.historyMode) return;
@@ -81427,7 +84993,7 @@ durCol.textContent = fmtDur(seconds);
 setTimeout(() => { if(durCol) durCol.style.color = ''; }, 2000);
 }
 }
-if (typeof renderVisible === 'function') renderVisible();
+if (typeof pkState.refreshDurationView === 'function') pkState.refreshDurationView();
 }
 };
 
@@ -81440,10 +85006,10 @@ cleanup(false);
 return;
 }
 }
-cleanup(true);
+cleanup(true, 'invalid_duration');
 };
 
-const onError = () => { cleanup(true); };
+const onError = () => { if (document.hidden) { pauseForVisibility(); return; } const code = currentMedia && currentMedia.error && currentMedia.error.code; cleanup(true, `media_error_${code || 0}`, true); };
 
 currentMedia.addEventListener('loadedmetadata', onLoaded);
 currentMedia.addEventListener('error', onError);
@@ -81451,11 +85017,12 @@ currentMedia.addEventListener('error', onError);
 try {
 const res = await apiGet(item.id);
 
-if (currentToken !== runToken) { cleanup(); return; }
+if (currentToken !== runToken || cleaned) { cleanup(); return; }
+if (document.hidden) { pauseForVisibility(); return; }
 const url = isAudioProbe && typeof getAudioDirectUrl === 'function'
 ? getAudioDirectUrl(res)
 : (res && res.web_content_link);
-if (!res || !url) { cleanup(true); return; }
+if (!res || !url) { cleanup(true, 'missing_url', true); return; }
 
 const nameLower = (item.name || '').toLowerCase();
 const urlLower = url.toLowerCase();
@@ -81468,20 +85035,17 @@ const isMkv = nameLower.endsWith('.mkv') || urlLower.includes('.mkv');
 const isRmvb = nameLower.endsWith('.rmvb') || urlLower.includes('.rmvb') || nameLower.endsWith('.rm') || urlLower.includes('.rm');
 
 if (!isAudioProbe && isM3u8) {
-const fetchOptions = window.AbortSignal ? { signal: AbortSignal.timeout(15000) } : {};
-const text = await fetch(url, fetchOptions).then(r => r.text());
-let saved = false;
-
-if (currentToken === runToken) {
-const matches = text.matchAll(/#EXTINF:([\d.]+)/g);
-let total = 0;
-for (const m of matches) total += parseFloat(m[1]);
-if (total > 0) {
-saveAndNotify(item, Math.round(total));
-saved = true;
+try {
+const seconds = await getPlaylistDuration(url);
+if (currentToken !== runToken) { cleanup(); return; }
+saveAndNotify(item, seconds);
+cleanup(false);
+} catch (e) {
+const reason = String(e && e.message || e);
+if (currentToken !== runToken || cleaned) { cleanup(); return; }
+if (document.hidden) { pauseForVisibility(); return; }
+cleanup(true, reason, /abort|timeout|fetch|network|playlist_http_5/i.test(reason));
 }
-}
-cleanup(!saved);
 }
 else if (!isAudioProbe && (isWmv || isAvi || isFlv || isMkv || isRmvb)) {
 const rangeEnd = isMkv ? 65535 : 8191;
@@ -81587,24 +85151,61 @@ cleanup(!saved);
 }
 else {
 if (document.hidden) {
-queue.unshift(item);
-if (itemId) queuedIds.add(itemId);
-isRunning = false;
-cleanup();
+pauseForVisibility();
 return;
 }
 
 watchdog = setTimeout(() => {
-cleanup(true);
+if (document.hidden) { pauseForVisibility(); return; }
+cleanup(true, 'metadata_timeout', true);
 }, 15000);
 
 currentMedia.src = url;
 currentMedia.load();
 }
 } catch(e) {
-cleanup(true);
+if (currentToken !== runToken || cleaned) { cleanup(); return; }
+if (document.hidden) { pauseForVisibility(); return; }
+cleanup(true, 'request_error', true);
 }
 };
+
+const findDebugItem = (id) => {
+const key = String(id || '');
+if (!key) return null;
+const state = pkState;
+return queue.find(item => getProbeId(item) === key) ||
+(state && state.itemMap && state.itemMap.get(key)) ||
+(state && [state.items, state.display].flatMap(list => Array.isArray(list) ? list : []).find(item => getProbeId(item) === key)) || null;
+};
+
+const debugApi = Object.freeze({
+status: () => ({ running: isRunning, activeId, queued: queue.length, pendingRetries: retryTimers.size, failed: failedDurationProbeSet.size, backgroundPaused: document.hidden || isPkBackgroundPaused() }),
+inspect: id => {
+const key = String(id || '');
+const item = findDebugItem(key);
+const persistentSkip = item && getPersistentProbeSkip(item);
+return { id: key, found: !!item, name: item && item.name || '', mimeType: item && item.mime_type || '', extension: item ? getDurationProbeExtension(item) : '', mediaType: item ? (isProbeAudio(item) ? 'audio' : isProbeVideo(item) ? 'video' : 'other') : 'unknown', knownDuration: item ? getKnownDuration(item) : parseDuration(key && gmGet('pk_duration_' + key, 0)), queued: queuedIds.has(key), active: activeId === key, pendingRetry: retryTimers.has(key), retryAttempts: retryAttempts.get(key) || 0, failed: failedDurationProbeSet.has(key), persistentSkip: persistentSkip ? { reason: persistentSkip.reason, scope: getProbeRecord('pk_duration_probe_skip_', item) ? 'cloud' : getProbeRecord('pk_duration_probe_cooldown_', item) ? 'cooldown' : 'local', until: persistentSkip.until } : null, skipped: !!(item && item._pkSkipDurationProbe) };
+},
+retry: id => {
+const key = String(id || '');
+const item = findDebugItem(key);
+if (!item) return { ok: false, reason: 'item_not_loaded', id: key };
+if (!isProbeMedia(item)) return { ok: false, reason: 'not_media', id: key };
+if (getKnownDuration(item) > 0) return { ok: false, reason: 'duration_known', id: key, seconds: getKnownDuration(item) };
+if (queuedIds.has(key) || activeId === key) return { ok: false, reason: 'already_queued', id: key };
+if (retryTimers.has(key)) { clearTimeout(retryTimers.get(key)); retryTimers.delete(key); }
+retryAttempts.delete(key);
+failedDurationProbeSet.delete(key);
+clearProbeRecords(key);
+DurationProber.add(item);
+return { ok: true, id: key };
+},
+help: () => ({ status: 'pkDurationProbeDebug.status()', inspect: 'pkDurationProbeDebug.inspect("文件ID")', retry: 'pkDurationProbeDebug.retry("文件ID")' })
+});
+try { if (typeof unsafeWindow !== 'undefined' && unsafeWindow) unsafeWindow.pkDurationProbeDebug = debugApi; } catch (e) {}
+window.pkDurationProbeDebug = debugApi;
+document.addEventListener('visibilitychange', () => { if (!document.hidden) DurationProber.checkAndRun(); });
 
 return {
 add: (item, isBackground = false) => {
@@ -81617,16 +85218,19 @@ queue.push(item);
 queue.unshift(item);
 }
 queuedIds.add(id);
-if (!isRunning) { isRunning = true; startNext(); }
+if (!isRunning && !document.hidden) { isRunning = true; startNext(); }
 },
 checkAndRun: () => {
-if (!isRunning && queue.length > 0) {
+if (!document.hidden && !isRunning && queue.length > 0) {
 isRunning = true;
 startNext();
 }
 },
 reset: () => {
 runToken++;
+retryTimers.forEach(timer => clearTimeout(timer));
+retryTimers.clear();
+retryAttempts.clear();
 queue = [];
 queuedIds = new Set();
 failedDurationProbeSet = new Set();
@@ -81673,8 +85277,8 @@ const localFMod = gmGet('pk_fmod_' + id);
 if (localFMod) final_modified_time = localFMod;
 }
 if (!duration && kind === 'drive#file' && !skipNewDurationProbe) {
-const probeItem = { id, name, kind, mime_type, parent_id, size };
-if ((typeof isVideoLikeItem === 'function' && isVideoLikeItem(probeItem)) || (typeof isAudioLikeItem === 'function' && isAudioLikeItem(probeItem))) {
+const probeItem = { id, name, kind, mime_type, parent_id, size, hash, gcid, md5_checksum, modified_time: f.modified_time };
+if (isDurationProbeVideoItem(probeItem) || isDurationProbeAudioItem(probeItem)) {
 setTimeout(() => DurationProber.add(probeItem, isBackground), 3000);
 }
 }
