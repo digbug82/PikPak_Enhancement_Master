@@ -324,6 +324,10 @@ So if files do not appear after pasting, the most common reason is a capacity li
 
 ## Changelog
 
+### V5.4.1
+
+* Improved **file duplicate results**: exact, duration-similar, and name-similar groups now appear by default, so the list is not empty when only similar matches exist.
+
 ### V5.4.0
 
 * Added **folder deduplication and merging**, with previews, a choice of which folder to keep, staged processing, and recovery checks after interruptions.

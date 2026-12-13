@@ -324,6 +324,10 @@ Jadi jika file tidak muncul setelah tempel, penyebab paling umum adalah batas ka
 
 ## Catatan Perubahan
 
+### V5.4.1
+
+* Meningkatkan **tampilan hasil file duplikat**: kecocokan persis, kemiripan durasi, dan kemiripan nama kini ditampilkan secara bawaan, sehingga daftar tidak kosong saat hanya ada hasil serupa.
+
 ### V5.4.0
 
 * Menambahkan **deduplikasi dan penggabungan folder**, dengan pratinjau, pilihan folder yang dipertahankan, proses bertahap, serta pemeriksaan dan pemulihan setelah terhenti.

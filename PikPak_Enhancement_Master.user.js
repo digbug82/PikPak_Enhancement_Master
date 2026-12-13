@@ -8,7 +8,7 @@
 // @name:id            PikPak Enhancement Master
 // @name:ms            PikPak Enhancement Master
 // @namespace          https://github.com/digbug82/
-// @version            5.4.0
+// @version            5.4.1
 // @author             digbug82
 // @license            AGPL-3.0-or-later
 // @description        PikPak 网盘增强：集成 Aria2/Gopeed/ABDM/IDM 下载、下载加速、下载过滤、分享链接解析、文件/文件夹查重、批量重命名、资源清理、批量解压、PotPlayer 直达、M3U 导出、排序与搜索增强、TXT 磁链提取、云归档、数据迁移、目录树导出、以图搜图、视音频播放增强等。
@@ -15708,7 +15708,7 @@ if (e.cancelable) e.preventDefault();
 
 const mkLbl = (id, txt, shortTxt, tip) => {
 const tipAttr = tip ? ` data-pk-tip="${tip}"` : '';
-const checkedAttr = id === 'pk-chk-hash' ? ' checked' : '';
+const checkedAttr = ' checked';
 return `<label class="pk-dup-chk"${tipAttr}><input type="checkbox" id="${id}"${checkedAttr}> <span class="pk-txt-long">${txt}</span><span class="pk-txt-short">${shortTxt}</span></label>`;
 };
 
@@ -29686,8 +29686,8 @@ if (UI.searchHist) UI.searchHist.style.display = 'none';
 S.dupBuckets = dupBuckets;
 S.dupRawGroups = dupBuckets.all;
 
-if (UI.chkName) UI.chkName.checked = false;
-if (UI.chkSim) UI.chkSim.checked = false;
+if (UI.chkName) UI.chkName.checked = true;
+if (UI.chkSim) UI.chkSim.checked = true;
 if (UI.chkHash) UI.chkHash.checked = true;
 
 const applyDupSelection = () => {

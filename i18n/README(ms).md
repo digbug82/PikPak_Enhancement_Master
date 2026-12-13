@@ -324,6 +324,10 @@ Jadi jika fail tidak muncul selepas tampal, sebab paling biasa ialah had kapasit
 
 ## Log Kemas Kini
 
+### V5.4.1
+
+* Menambah baik **paparan hasil fail pendua**: padanan tepat, tempoh serupa dan nama serupa kini dipaparkan secara lalai, supaya senarai tidak kosong apabila hanya ada hasil serupa.
+
 ### V5.4.0
 
 * Menambah **nyahpendua dan gabung folder**, dengan pratonton, pilihan folder yang dikekalkan, proses berperingkat serta semakan dan pemulihan selepas gangguan.
